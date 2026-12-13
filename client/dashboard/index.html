@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client Dashboard — SYQORVA TECHNOLOGIES</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/jpeg" href="/assets/images/syqorva-mark.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" id="ambient-bg" data-universe-state="fallback" aria-hidden="true"><div class="ambient-gradient"></div><div class="ambient-grid"></div><canvas id="universe-3d-canvas" class="universe-3d-canvas"></canvas></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-link">
+        <span class="brand-mark-frame"><img src="/assets/images/syqorva-mark.jpg" alt="SYQORVA TECHNOLOGIES" class="brand-mark" width="44" height="44" /></span>
+        <span class="brand-text"><span class="brand-name">SYQORVA</span><span class="brand-sub">CLIENT PORTAL</span></span>
+      </a>
+      <div class="header-controls">
+        <button type="button" class="icon-pill-btn" id="theme-toggle-btn" data-active-theme="dark"><span class="theme-toggle-label">Light</span></button>
+        <a href="/" class="icon-pill-btn">Public Site</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="subpage-main">
+    <div class="container">
+      <div class="portal-config-notice glass-card" id="client-config-notice" hidden>
+        <strong>Supabase Backend Not Connected Yet:</strong> Run <code>supabase/schema.sql</code> and add <code>SUPABASE_URL</code> and <code>SUPABASE_ANON_KEY</code> in <code>assets/js/config.js</code> to activate live client authentication and project tracking.
+      </div>
+
+      <section class="portal-auth-card glass-card" id="client-auth-card">
+        <p class="section-kicker">Client Access</p>
+        <h1 class="section-title">Client Project Portal</h1>
+        <p class="section-subtitle">Sign in to view your assigned projects, milestones, updates, and shared documents.</p>
+
+        <div class="portal-tabs">
+          <button type="button" class="portal-tab is-active" id="client-tab-login">Sign In</button>
+          <button type="button" class="portal-tab" id="client-tab-signup">Create Account</button>
+        </div>
+
+        <form id="client-login-form" class="portal-form">
+          <div class="form-field"><label for="client-login-email">Email</label><input type="email" id="client-login-email" name="email" required placeholder="client@company.com" /></div>
+          <div class="form-field"><label for="client-login-pass">Password</label><input type="password" id="client-login-pass" name="password" required placeholder="Enter password" /></div>
+          <button type="submit" class="btn btn-3d btn-primary">Sign In</button>
+        </form>
+
+        <form id="client-signup-form" class="portal-form" hidden>
+          <div class="form-field"><label for="client-signup-name">Full Name</label><input type="text" id="client-signup-name" name="fullName" required placeholder="Your full name" /></div>
+          <div class="form-field"><label for="client-signup-company">Company</label><input type="text" id="client-signup-company" name="companyName" placeholder="Company name" /></div>
+          <div class="form-field"><label for="client-signup-email">Email</label><input type="email" id="client-signup-email" name="email" required placeholder="client@company.com" /></div>
+          <div class="form-field"><label for="client-signup-pass">Password</label><input type="password" id="client-signup-pass" name="password" minlength="6" required placeholder="Minimum 6 characters" /></div>
+          <button type="submit" class="btn btn-3d btn-primary">Create Client Account</button>
+        </form>
+
+        <p class="form-feedback is-error" id="client-auth-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="client-workspace" hidden>
+        <div class="portal-dash-bar">
+          <div>
+            <p class="section-kicker">Assigned Projects</p>
+            <h1 class="section-title" id="client-user-badge">Client Dashboard</h1>
+          </div>
+          <button type="button" class="btn-preview" id="client-signout-btn">Sign Out</button>
+        </div>
+
+        <div id="client-projects-container" class="portal-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="/assets/js/client-dashboard.js"></script>
+</body>
+</html>

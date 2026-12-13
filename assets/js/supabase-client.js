@@ -1,0 +1,440 @@
+/**
+ * SYQORVA TECHNOLOGIES — Full Supabase REST, Auth & Private Storage Client
+ * Supports all 14+ tables, role verification, and private resume/document uploads.
+ */
+
+import { APP_CONFIG } from "./config.js";
+
+const SESSION_STORAGE_KEY = "syqorva_supabase_session";
+
+let localBackendAvailable = false;
+let backendDetectionPromise = null;
+
+function hasCloudConfig() {
+  return Boolean(
+    (APP_CONFIG.SUPABASE_URL || "").trim() &&
+      (APP_CONFIG.SUPABASE_ANON_KEY || "").trim()
+  );
+}
+
+export async function initBackendDetection() {
+  if (hasCloudConfig()) return true;
+  if (backendDetectionPromise) return backendDetectionPromise;
+
+  backendDetectionPromise = fetch("/api/health", { cache: "no-store" })
+    .then(async (res) => {
+      if (!res.ok) return false;
+      const data = await res.json();
+      localBackendAvailable = Boolean(data && data.localBackend);
+      return localBackendAvailable;
+    })
+    .catch(() => {
+      localBackendAvailable = false;
+      return false;
+    });
+
+  return backendDetectionPromise;
+}
+
+function getBaseUrl() {
+  if (hasCloudConfig()) {
+    return (APP_CONFIG.SUPABASE_URL || "").trim().replace(/\/+$/, "");
+  }
+  return localBackendAvailable ? window.location.origin : "";
+}
+
+function getAnonKey() {
+  if (hasCloudConfig()) {
+    return (APP_CONFIG.SUPABASE_ANON_KEY || "").trim();
+  }
+  return localBackendAvailable ? "local-anon" : "";
+}
+
+export function isSupabaseConfigured() {
+  return Boolean(getBaseUrl() && getAnonKey());
+}
+
+export function getStoredSession() {
+  try {
+    const raw = localStorage.getItem(SESSION_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || !parsed.access_token) return null;
+    if (parsed.expires_at && Date.now() > parsed.expires_at * 1000) {
+      localStorage.removeItem(SESSION_STORAGE_KEY);
+      return null;
+    }
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function saveSession(session) {
+  if (!session) {
+    localStorage.removeItem(SESSION_STORAGE_KEY);
+    return;
+  }
+  const expiresAt =
+    session.expires_at ||
+    Math.floor(Date.now() / 1000) + Number(session.expires_in || 3600);
+  localStorage.setItem(
+    SESSION_STORAGE_KEY,
+    JSON.stringify({ ...session, expires_at: expiresAt })
+  );
+}
+
+async function sbFetch(path, options = {}) {
+  if (!isSupabaseConfigured()) {
+    throw new Error("SUPABASE_NOT_CONFIGURED");
+  }
+
+  const session = getStoredSession();
+  const token =
+    options.useUserToken && session ? session.access_token : getAnonKey();
+
+  const headers = {
+    apikey: getAnonKey(),
+    Authorization: `Bearer ${token}`,
+    ...(options.isBinary ? {} : { "Content-Type": "application/json" }),
+    ...(options.headers || {}),
+  };
+
+  const response = await fetch(`${getBaseUrl()}${path}`, {
+    method: options.method || "GET",
+    headers,
+    body: options.isBinary
+      ? options.body
+      : options.body
+        ? JSON.stringify(options.body)
+        : undefined,
+  });
+
+  const text = await response.text();
+  let data = null;
+  try {
+    data = text ? JSON.parse(text) : null;
+  } catch {
+    data = text;
+  }
+
+  if (!response.ok) {
+    const message =
+      (data && (data.msg || data.message || data.error_description || data.error)) ||
+      `Request failed (${response.status})`;
+    const err = new Error(message);
+    err.status = response.status;
+    err.code = data && data.code;
+    throw err;
+  }
+
+  return data;
+}
+
+/* --- Auth --- */
+export async function signInWithEmail(email, password) {
+  const data = await sbFetch("/auth/v1/token?grant_type=password", {
+    method: "POST",
+    body: { email, password },
+  });
+  saveSession(data);
+  return data;
+}
+
+export async function signUpWithEmail(email, password, metadata = {}) {
+  const data = await sbFetch("/auth/v1/signup", {
+    method: "POST",
+    body: { email, password, data: metadata },
+  });
+  if (data && data.access_token) saveSession(data);
+  return data;
+}
+
+export async function signOut() {
+  const session = getStoredSession();
+  if (session && isSupabaseConfigured()) {
+    try {
+      await sbFetch("/auth/v1/logout", { method: "POST", useUserToken: true });
+    } catch {
+      // Ignore remote logout errors
+    }
+  }
+  saveSession(null);
+}
+
+export async function updateOwnPassword(password) {
+  return sbFetch("/auth/v1/user", {
+    method: "POST",
+    useUserToken: true,
+    body: { password },
+  });
+}
+
+export async function getCurrentProfile() {
+  const session = getStoredSession();
+  if (!session || !session.user) return null;
+  const rows = await sbFetch(
+    `/rest/v1/profiles?id=eq.${encodeURIComponent(session.user.id)}&select=*`,
+    { useUserToken: true }
+  );
+  return Array.isArray(rows) && rows[0] ? rows[0] : null;
+}
+
+/* --- Public Read Endpoints --- */
+export async function fetchPublishedServices() {
+  return sbFetch("/rest/v1/services?select=*&order=sort_order.asc");
+}
+
+export async function fetchPortfolioProjects(includeUnpublished = false) {
+  const query = includeUnpublished
+    ? "/rest/v1/portfolio_projects?select=*&order=sort_order.asc"
+    : "/rest/v1/portfolio_projects?is_published=eq.true&select=*&order=sort_order.asc";
+  return sbFetch(query, { useUserToken: includeUnpublished });
+}
+
+export async function fetchPricingData() {
+  const [settings, features] = await Promise.all([
+    sbFetch("/rest/v1/pricing_settings?select=*"),
+    sbFetch("/rest/v1/pricing_features?select=*&order=sort_order.asc"),
+  ]);
+  return { settings: settings || [], features: features || [] };
+}
+
+export async function fetchCareerOpenings(includeInactive = false) {
+  const query = includeInactive
+    ? "/rest/v1/career_openings?select=*&order=created_at.desc"
+    : "/rest/v1/career_openings?is_active=eq.true&select=*&order=created_at.desc";
+  return sbFetch(query, { useUserToken: includeInactive });
+}
+
+export async function fetchChatbotFaqs() {
+  return sbFetch("/rest/v1/chatbot_faq?is_active=eq.true&select=*&order=sort_order.asc");
+}
+
+export async function fetchSiteSettings() {
+  return sbFetch("/rest/v1/site_settings?select=*");
+}
+
+/* --- Public Write Endpoints --- */
+export async function insertEnquiry(payload) {
+  return sbFetch("/rest/v1/enquiries", {
+    method: "POST",
+    headers: { Prefer: "return=representation" },
+    body: payload,
+  });
+}
+
+export async function insertContactMessage(payload) {
+  return sbFetch("/rest/v1/contact_messages", {
+    method: "POST",
+    headers: { Prefer: "return=representation" },
+    body: payload,
+  });
+}
+
+export async function insertNewsletterSubscriber(email, language = "en") {
+  return sbFetch("/rest/v1/newsletter_subscribers", {
+    method: "POST",
+    headers: { Prefer: "return=minimal" },
+    body: { email, language },
+  });
+}
+
+export async function uploadPrivateFile(bucket, path, file, useUserToken = false) {
+  return sbFetch(`/storage/v1/object/${bucket}/${encodeURIComponent(path).replace(/%2F/g, "/")}`, {
+    method: "POST",
+    useUserToken,
+    isBinary: true,
+    headers: {
+      "Content-Type": file.type || "application/octet-stream",
+      "x-upsert": "true",
+    },
+    body: file,
+  });
+}
+
+export async function createSignedDownloadUrl(bucket, path, expiresIn = 300) {
+  const data = await sbFetch(
+    `/storage/v1/object/sign/${bucket}/${encodeURIComponent(path).replace(/%2F/g, "/")}`,
+    {
+      method: "POST",
+      useUserToken: true,
+      body: { expiresIn },
+    }
+  );
+  return data?.signedURL ? `${getBaseUrl()}/storage/v1${data.signedURL}` : null;
+}
+
+export async function insertCareerApplication(payload) {
+  return sbFetch("/rest/v1/career_applications", {
+    method: "POST",
+    headers: { Prefer: "return=representation" },
+    body: payload,
+  });
+}
+
+/* --- Client & Admin Authenticated Endpoints --- */
+export async function fetchProjects() {
+  return sbFetch("/rest/v1/projects?select=*&order=updated_at.desc", {
+    useUserToken: true,
+  });
+}
+
+export async function fetchProjectDetails(projectId) {
+  const id = encodeURIComponent(projectId);
+  const [milestones, updates, documents] = await Promise.all([
+    sbFetch(`/rest/v1/project_milestones?project_id=eq.${id}&order=sort_order.asc`, {
+      useUserToken: true,
+    }),
+    sbFetch(`/rest/v1/project_updates?project_id=eq.${id}&order=created_at.desc`, {
+      useUserToken: true,
+    }),
+    sbFetch(`/rest/v1/project_documents?project_id=eq.${id}&order=created_at.desc`, {
+      useUserToken: true,
+    }),
+  ]);
+  return { milestones, updates, documents };
+}
+
+export async function insertProjectUpdate(payload) {
+  return sbFetch("/rest/v1/project_updates", {
+    method: "POST",
+    useUserToken: true,
+    headers: { Prefer: "return=representation" },
+    body: payload,
+  });
+}
+
+export async function insertProjectMilestone(payload) {
+  return sbFetch("/rest/v1/project_milestones", {
+    method: "POST",
+    useUserToken: true,
+    headers: { Prefer: "return=representation" },
+    body: payload,
+  });
+}
+
+export async function insertProjectDocumentRecord(payload) {
+  return sbFetch("/rest/v1/project_documents", {
+    method: "POST",
+    useUserToken: true,
+    headers: { Prefer: "return=representation" },
+    body: payload,
+  });
+}
+
+export async function fetchAllProfiles() {
+  return sbFetch("/rest/v1/profiles?select=*&order=created_at.desc", {
+    useUserToken: true,
+  });
+}
+
+export async function fetchEnquiries() {
+  return sbFetch("/rest/v1/enquiries?select=*&order=created_at.desc", {
+    useUserToken: true,
+  });
+}
+
+export async function updateEnquiry(id, fields) {
+  return sbFetch(`/rest/v1/enquiries?id=eq.${encodeURIComponent(id)}`, {
+    method: "PATCH",
+    useUserToken: true,
+    headers: { Prefer: "return=representation" },
+    body: fields,
+  });
+}
+
+export async function upsertProject(project) {
+  if (project.id) {
+    return sbFetch(`/rest/v1/projects?id=eq.${encodeURIComponent(project.id)}`, {
+      method: "PATCH",
+      useUserToken: true,
+      headers: { Prefer: "return=representation" },
+      body: { ...project, updated_at: new Date().toISOString() },
+    });
+  }
+  return sbFetch("/rest/v1/projects", {
+    method: "POST",
+    useUserToken: true,
+    headers: { Prefer: "return=representation" },
+    body: project,
+  });
+}
+
+export async function fetchCareerApplications() {
+  return sbFetch("/rest/v1/career_applications?select=*&order=created_at.desc", {
+    useUserToken: true,
+  });
+}
+
+export async function updateCareerApplication(id, fields) {
+  return sbFetch(`/rest/v1/career_applications?id=eq.${encodeURIComponent(id)}`, {
+    method: "PATCH",
+    useUserToken: true,
+    headers: { Prefer: "return=representation" },
+    body: fields,
+  });
+}
+
+export async function upsertCareerOpening(opening) {
+  return sbFetch("/rest/v1/career_openings", {
+    method: "POST",
+    useUserToken: true,
+    headers: { Prefer: "resolution=merge-duplicates,return=representation" },
+    body: opening,
+  });
+}
+
+export async function upsertPricingSetting(setting) {
+  return sbFetch("/rest/v1/pricing_settings", {
+    method: "POST",
+    useUserToken: true,
+    headers: { Prefer: "resolution=merge-duplicates,return=representation" },
+    body: { ...setting, updated_at: new Date().toISOString() },
+  });
+}
+
+export async function upsertPricingFeature(feature) {
+  return sbFetch("/rest/v1/pricing_features", {
+    method: "POST",
+    useUserToken: true,
+    headers: { Prefer: "resolution=merge-duplicates,return=representation" },
+    body: feature,
+  });
+}
+
+export async function upsertPortfolioProject(proj) {
+  return sbFetch("/rest/v1/portfolio_projects", {
+    method: "POST",
+    useUserToken: true,
+    headers: { Prefer: "resolution=merge-duplicates,return=representation" },
+    body: proj,
+  });
+}
+
+export async function upsertService(svc) {
+  return sbFetch("/rest/v1/services", {
+    method: "POST",
+    useUserToken: true,
+    headers: { Prefer: "resolution=merge-duplicates,return=representation" },
+    body: svc,
+  });
+}
+
+export async function upsertChatbotFaq(faq) {
+  return sbFetch("/rest/v1/chatbot_faq", {
+    method: "POST",
+    useUserToken: true,
+    headers: { Prefer: "resolution=merge-duplicates,return=representation" },
+    body: faq,
+  });
+}
+
+export async function upsertSiteSetting(key, value) {
+  return sbFetch("/rest/v1/site_settings", {
+    method: "POST",
+    useUserToken: true,
+    headers: { Prefer: "resolution=merge-duplicates,return=representation" },
+    body: { key, value, updated_at: new Date().toISOString() },
+  });
+}

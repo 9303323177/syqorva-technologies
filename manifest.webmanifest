@@ -1,0 +1,16 @@
+{
+  "name": "SYQORVA TECHNOLOGIES",
+  "short_name": "SYQORVA",
+  "description": "Shaping the Future Through Technology. Full-Service IT & Software Development Company.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#040b18",
+  "theme_color": "#0066ff",
+  "icons": [
+    {
+      "src": "/assets/images/syqorva-mark.jpg",
+      "sizes": "320x320",
+      "type": "image/jpeg"
+    }
+  ]
+}

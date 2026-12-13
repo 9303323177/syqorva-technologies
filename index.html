@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SYQORVA TECHNOLOGIES — Shaping the Future Through Technology.</title>
+  <meta
+    name="description"
+    content="SYQORVA TECHNOLOGIES — Full-Service IT & Software Development Company. Transforming Ideas Into Powerful Digital Solutions across websites, mobile apps, custom software, CRM/ERP, AI automation, and SaaS."
+  />
+  <meta property="og:title" content="SYQORVA TECHNOLOGIES — Shaping the Future Through Technology." />
+  <meta property="og:description" content="Website Development, Software Development, Mobile Apps, AI Automation, SaaS & IT Services." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./assets/images/syqorva-logo-tight.jpg" />
+  <link rel="icon" type="image/jpeg" href="./assets/images/syqorva-mark.jpg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Interactive Futuristic 3D Universe Background -->
+  <div class="ambient-bg" id="ambient-bg" data-universe-state="fallback" aria-hidden="true">
+    <div class="ambient-gradient"></div>
+    <div class="ambient-grid"></div>
+    <div class="ambient-orb ambient-orb-1" data-parallax="0.08"></div>
+    <div class="ambient-orb ambient-orb-2" data-parallax="-0.06"></div>
+    <div class="ambient-orb ambient-orb-3" data-parallax="0.05"></div>
+    <canvas id="universe-3d-canvas" class="universe-3d-canvas"></canvas>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="/" class="brand-link" aria-label="SYQORVA TECHNOLOGIES Home">
+        <span class="brand-mark-frame">
+          <img src="./assets/images/syqorva-mark.jpg" alt="SYQORVA TECHNOLOGIES emblem" class="brand-mark" width="44" height="44" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">SYQORVA</span>
+          <span class="brand-sub">TECHNOLOGIES</span>
+        </span>
+      </a>
+
+      <div class="header-controls">
+        <button type="button" class="icon-pill-btn" id="lang-toggle-btn" aria-label="भाषा हिंदी में बदलें">हिंदी</button>
+        <button type="button" class="icon-pill-btn" id="theme-toggle-btn" data-active-theme="dark" aria-label="Switch to Light Theme">
+          <span class="theme-toggle-label">Light</span>
+        </button>
+        <a href="/client/dashboard/" class="icon-pill-btn portal-pill-btn" data-i18n="nav.portal">Client Portal</a>
+        <a href="/admin/" class="icon-pill-btn" data-i18n="nav.admin">Admin</a>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link" data-i18n="nav.home">Home</a></li>
+          <li><a href="/services/" class="nav-link" data-i18n="nav.services">Services</a></li>
+          <li><a href="/portfolio/" class="nav-link" data-i18n="nav.portfolio">Portfolio</a></li>
+          <li><a href="#calculator" class="nav-link" data-i18n="nav.calculator">Estimator</a></li>
+          <li><a href="#careers" class="nav-link" data-i18n="nav.careers">Careers</a></li>
+          <li><a href="#founder" class="nav-link" data-i18n="nav.founder">About Founder</a></li>
+          <li><a href="#contact" class="nav-link nav-cta" data-i18n="nav.cta">Start Your Project</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Section 1: Hero Section + Interactive 3D Digital Globe -->
+    <section class="hero-section" id="home">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="hero-brand-strip">
+            <span class="hero-logo-pill">
+              <img src="./assets/images/syqorva-mark.jpg" alt="SYQORVA TECHNOLOGIES logo mark" width="28" height="28" />
+            </span>
+            <div class="hero-brand-meta">
+              <span class="eyebrow-company">SYQORVA TECHNOLOGIES</span>
+              <span class="eyebrow-tagline" data-i18n="hero.tagline">Shaping the Future Through Technology.</span>
+            </div>
+          </div>
+
+          <h1 class="hero-title">
+            <span data-i18n="hero.titleMain">Transforming Ideas Into</span>
+            <span class="hero-title-accent" data-i18n="hero.titleAccent">Powerful Digital Solutions</span>
+          </h1>
+
+          <p class="hero-lead" data-i18n="hero.lead">
+            We design, develop and deliver innovative digital experiences that help
+            businesses grow in a connected world.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#services" class="btn btn-3d btn-primary">
+              <span data-i18n="hero.btnServices">Explore Our Services</span>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" class="btn-icon">
+                <path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-3d btn-glass" data-i18n="hero.btnStart">
+              Start Your Project
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-globe-column">
+          <div
+            class="globe-stage"
+            id="globe-stage"
+            data-globe-state="fallback"
+            aria-label="Interactive 3D digital globe displaying SYQORVA TECHNOLOGIES capabilities"
+          >
+            <div class="globe-aura" aria-hidden="true"></div>
+            <canvas id="hero-globe-canvas" class="globe-canvas" aria-hidden="true"></canvas>
+
+            <div class="globe-static-fallback" aria-hidden="true">
+              <svg viewBox="0 0 360 360" fill="none" class="static-globe-svg">
+                <defs>
+                  <radialGradient id="globeCoreGrad" cx="40%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="#0d3b7a" />
+                    <stop offset="60%" stop-color="#071d45" />
+                    <stop offset="100%" stop-color="#030d24" />
+                  </radialGradient>
+                </defs>
+                <circle cx="180" cy="180" r="102" fill="url(#globeCoreGrad)" stroke="#00c8ff" stroke-opacity="0.45" stroke-width="1.5" />
+                <ellipse cx="180" cy="180" rx="102" ry="38" stroke="#00d8ff" stroke-opacity="0.32" />
+                <ellipse cx="180" cy="180" rx="44" ry="102" stroke="#00d8ff" stroke-opacity="0.3" />
+                <ellipse cx="180" cy="180" rx="154" ry="54" transform="rotate(-22 180 180)" stroke="#00d8ff" stroke-opacity="0.35" stroke-width="1.4" />
+                <circle cx="136" cy="150" r="3" fill="#00e5ff" />
+                <circle cx="222" cy="142" r="3.5" fill="#00e5ff" />
+                <path d="M136 150 Q180 112 222 142" stroke="#00e5ff" stroke-opacity="0.65" stroke-width="1.2" />
+              </svg>
+            </div>
+
+            <div class="orbit-layer" aria-label="Technology domains orbiting the globe">
+              <div class="orbit-icon" data-orbit-icon="0" data-service-slug="website-development" role="link" tabindex="0" title="Explore Website Development">
+                <span class="orbit-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.75" /><path d="M3 9h18M8 14h6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" /></svg></span>
+                <span class="orbit-icon-label">Web Development</span>
+              </div>
+              <div class="orbit-icon" data-orbit-icon="1" data-service-slug="mobile-app-development" role="link" tabindex="0" title="Explore Mobile App Development">
+                <span class="orbit-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="7" y="2.5" width="10" height="19" rx="2" stroke="currentColor" stroke-width="1.75" /><path d="M11 18h2" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" /></svg></span>
+                <span class="orbit-icon-label">Mobile Applications</span>
+              </div>
+              <div class="orbit-icon" data-orbit-icon="2" data-service-slug="ai-chatbot-automation" role="link" tabindex="0" title="Explore AI Chatbot &amp; Automation">
+                <span class="orbit-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v3m0 12v3M4.93 4.93l2.12 2.12m9.9 9.9 2.12 2.12M3 12h3m12 0h3" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" /><circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.75" /></svg></span>
+                <span class="orbit-icon-label">AI &amp; Automation</span>
+              </div>
+              <div class="orbit-icon" data-orbit-icon="3" data-service-slug="cloud-database-solutions" role="link" tabindex="0" title="Explore Cloud &amp; Database Solutions">
+                <span class="orbit-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 18h10a4 4 0 0 0 .8-7.92A5.5 5.5 0 0 0 7.2 8.7 3.75 3.75 0 0 0 7 18z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" /></svg></span>
+                <span class="orbit-icon-label">Cloud Computing</span>
+              </div>
+              <div class="orbit-icon" data-orbit-icon="4" data-service-slug="custom-software-development" role="link" tabindex="0" title="Explore Custom Software Development">
+                <span class="orbit-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 9l-3 3 3 3M16 9l3 3-3 3M13 7l-2 10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                <span class="orbit-icon-label">Software Development</span>
+              </div>
+              <div class="orbit-icon" data-orbit-icon="5" data-service-slug="cloud-database-solutions" role="link" tabindex="0" title="Explore Database Architecture">
+                <span class="orbit-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="6" rx="7" ry="2.8" stroke="currentColor" stroke-width="1.75" /><path d="M5 6v6c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8V6M5 12v6c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8v-6" stroke="currentColor" stroke-width="1.75" /></svg></span>
+                <span class="orbit-icon-label">Database</span>
+              </div>
+              <div class="orbit-icon" data-orbit-icon="6" data-service-slug="it-support-maintenance" role="link" tabindex="0" title="Explore Security &amp; Maintenance">
+                <span class="orbit-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.42-2.98 8.37-7 9.75C7.98 19.37 5 15.42 5 11V6l7-3z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" /><path d="M9.5 12l1.75 1.75L15 10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                <span class="orbit-icon-label">Cybersecurity</span>
+              </div>
+              <div class="orbit-icon" data-orbit-icon="7" data-service-slug="seo-digital-marketing" role="link" tabindex="0" title="Explore SEO &amp; Digital Marketing">
+                <span class="orbit-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18l5-5 4 3 7-8" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /><path d="M16 8h4v4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                <span class="orbit-icon-label">Digital Marketing</span>
+              </div>
+            </div>
+
+            <button type="button" class="globe-pause-btn" id="globe-pause-btn">Pause 3D</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Trusted Digital Solutions Introduction -->
+    <section class="intro-section" id="trusted-intro" aria-labelledby="intro-heading">
+      <div class="container">
+        <div class="intro-banner glass-card" data-reveal>
+          <div>
+            <p class="section-kicker" data-i18n="intro.kicker">Trusted Digital Solutions</p>
+            <h2 class="section-title" id="intro-heading" data-i18n="intro.title">
+              Engineering Reliable Software &amp; Web Platforms for Real Businesses
+            </h2>
+            <p class="section-subtitle" data-i18n="intro.subtitle">
+              SYQORVA TECHNOLOGIES is an Udyam-registered IT &amp; software development company
+              (UDYAM-UP-37-0038248) serving Indian and international clients across websites,
+              apps, SaaS, and automation.
+            </p>
+          </div>
+          <div class="intro-facts">
+            <div class="intro-fact-box">
+              <span class="stat-kicker">Enterprise Registration</span>
+              <strong class="stat-value-code">UDYAM-UP-37-0038248</strong>
+            </div>
+            <div class="intro-fact-box">
+              <span class="stat-kicker">Core Services</span>
+              <strong class="stat-value-code">12 Service Tracks</strong>
+            </div>
+            <div class="intro-fact-box">
+              <span class="stat-kicker">Client Portfolio</span>
+              <strong class="stat-value-code">3 Completed Client Projects</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Services Overview (12 Categories linking to dedicated detail pages) -->
+    <section class="services-section" id="services" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-header section-header-center" data-reveal>
+          <p class="section-kicker" data-i18n="services.kicker">SYQORVA TECHNOLOGIES &ndash; Our Services</p>
+          <h2 class="section-title" id="services-heading" data-i18n="services.title">
+            12 Core IT &amp; Software Capabilities
+          </h2>
+          <p class="section-subtitle" data-i18n="services.subtitle">
+            Click any service card to view its dedicated detail page with features, benefits, process, and FAQs.
+          </p>
+        </div>
+
+        <div class="service-filters" role="group" aria-label="Filter SYQORVA services by category">
+          <button type="button" class="filter-btn is-active" data-svc-filter="all" aria-pressed="true">All Services (12)</button>
+          <button type="button" class="filter-btn" data-svc-filter="web" aria-pressed="false">Web &amp; Design</button>
+          <button type="button" class="filter-btn" data-svc-filter="software" aria-pressed="false">Apps &amp; Software</button>
+          <button type="button" class="filter-btn" data-svc-filter="growth" aria-pressed="false">AI, Cloud &amp; Growth</button>
+        </div>
+
+        <div class="services-grid" id="home-services-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section 4: Featured Projects (Real Completed Paid Client Projects) -->
+    <section class="portfolio-section" id="portfolio" aria-labelledby="portfolio-heading">
+      <div class="container">
+        <div class="portfolio-header" data-reveal>
+          <div class="section-header section-header-center">
+            <p class="section-kicker" data-i18n="portfolio.kicker">Featured Projects</p>
+            <h2 class="section-title" id="portfolio-heading" data-i18n="portfolio.title">Our Work, Our Commitment</h2>
+            <p class="section-subtitle" data-i18n="portfolio.subtitle">
+              Real projects. Real businesses. Digital solutions built with purpose.
+            </p>
+          </div>
+
+          <div class="portfolio-filters" role="group" aria-label="Filter client projects by category">
+            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All Projects</button>
+            <button type="button" class="filter-btn" data-filter="engineering" aria-pressed="false">Engineering</button>
+            <button type="button" class="filter-btn" data-filter="beauty-lifestyle" aria-pressed="false">Beauty &amp; Lifestyle</button>
+          </div>
+
+          <p class="portfolio-count" id="portfolio-status" aria-live="polite">
+            Showing all 3 completed client projects
+          </p>
+        </div>
+
+        <div class="portfolio-grid" id="portfolio-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section 5: Why Choose SYQORVA -->
+    <section class="why-section" id="why-syqorva" aria-labelledby="why-heading">
+      <div class="container">
+        <div class="section-header section-header-center" data-reveal>
+          <p class="section-kicker" data-i18n="why.kicker">Why Choose SYQORVA</p>
+          <h2 class="section-title" id="why-heading" data-i18n="why.title">
+            Built With Direct Ownership, Security &amp; Clarity
+          </h2>
+        </div>
+
+        <div class="why-grid">
+          <article class="service-card glass-card" data-tilt data-reveal>
+            <h3>Direct Technical Ownership</h3>
+            <p>Work directly with the Founder &amp; Web Solutions Developer from architecture through final launch.</p>
+          </article>
+          <article class="service-card glass-card" data-tilt data-reveal>
+            <h3>Database &amp; Role Security</h3>
+            <p>Row Level Security (RLS), private storage buckets, and server-side role verification keep client data isolated.</p>
+          </article>
+          <article class="service-card glass-card" data-tilt data-reveal>
+            <h3>Transparent Estimation</h3>
+            <p>No surprise hidden fees—configure your exact requirements with our 5-step estimator or request a custom quote.</p>
+          </article>
+          <article class="service-card glass-card" data-tilt data-reveal>
+            <h3>Performance &amp; Mobile First</h3>
+            <p>Lazy-loaded 3D graphics, reduced-motion fallbacks, clean semantic HTML, and fast mobile rendering.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Development Process -->
+    <section class="timeline-section" id="process" aria-labelledby="process-heading">
+      <div class="container">
+        <div class="section-header section-header-center" data-reveal>
+          <p class="section-kicker" data-i18n="process.kicker">Development Process</p>
+          <h2 class="section-title" id="process-heading" data-i18n="process.title">
+            How We Design, Build &amp; Launch
+          </h2>
+        </div>
+
+        <ol class="tech-timeline">
+          <li class="timeline-step glass-card" data-reveal>
+            <span class="timeline-node">01</span>
+            <h3>Discovery &amp; Architecture</h3>
+            <p>Mapping business workflows, user roles, and technical scope before writing code.</p>
+          </li>
+          <li class="timeline-step glass-card" data-reveal>
+            <span class="timeline-node">02</span>
+            <h3>UI/UX &amp; 3D Prototyping</h3>
+            <p>Designing responsive dark/light interfaces, interactive 3D visuals, and accessible navigation.</p>
+          </li>
+          <li class="timeline-step glass-card" data-reveal>
+            <span class="timeline-node">03</span>
+            <h3>Full-Stack &amp; Database Build</h3>
+            <p>Implementing application logic, Supabase authentication, PostgreSQL schemas, and API endpoints.</p>
+          </li>
+          <li class="timeline-step glass-card" data-reveal>
+            <span class="timeline-node">04</span>
+            <h3>QA Testing &amp; Security</h3>
+            <p>Testing desktop/mobile layouts, permission policies, and form validation before launch.</p>
+          </li>
+          <li class="timeline-step glass-card" data-reveal>
+            <span class="timeline-node">05</span>
+            <h3>Deployment &amp; Support</h3>
+            <p>Deploying on reliable cloud hosting with ongoing maintenance, backups, and upgrades.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Section 7: Technology Stack -->
+    <section class="stack-section" id="tech-stack" aria-labelledby="stack-heading">
+      <div class="container">
+        <div class="section-header section-header-center" data-reveal>
+          <p class="section-kicker" data-i18n="stack.kicker">Technology Stack</p>
+          <h2 class="section-title" id="stack-heading" data-i18n="stack.title">
+            Modern Frameworks, 3D Graphics &amp; Cloud Databases
+          </h2>
+        </div>
+
+        <div class="stack-groups">
+          <div class="stack-card glass-card" data-reveal>
+            <h3>Frontend &amp; 3D Web</h3>
+            <div class="stack-pills">
+              <span class="glass-tag">HTML5 &amp; Modern CSS3</span>
+              <span class="glass-tag">JavaScript / TypeScript</span>
+              <span class="glass-tag">React &amp; Next.js</span>
+              <span class="glass-tag">Three.js / WebGL</span>
+            </div>
+          </div>
+          <div class="stack-card glass-card" data-reveal>
+            <h3>Backend, Auth &amp; Database</h3>
+            <div class="stack-pills">
+              <span class="glass-tag">Supabase Auth &amp; RLS</span>
+              <span class="glass-tag">PostgreSQL</span>
+              <span class="glass-tag">Node.js Serverless APIs</span>
+              <span class="glass-tag">Private Cloud Storage</span>
+            </div>
+          </div>
+          <div class="stack-card glass-card" data-reveal>
+            <h3>Automation, SEO &amp; Cloud</h3>
+            <div class="stack-pills">
+              <span class="glass-tag">AI &amp; FAQ Assistants</span>
+              <span class="glass-tag">WhatsApp Workflows</span>
+              <span class="glass-tag">Technical SEO &amp; PWA</span>
+              <span class="glass-tag">Vercel / Netlify</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: Smart 5-Step Project Cost Calculator & Enquiry CTA -->
+    <section class="calculator-section" id="calculator" aria-labelledby="calculator-heading">
+      <div class="container">
+        <div class="section-header section-header-center" data-reveal>
+          <p class="section-kicker" data-i18n="calc.kicker">Smart Project Cost Calculator</p>
+          <h2 class="section-title" id="calculator-heading" data-i18n="calc.title">
+            5-Step Project Scope &amp; Estimate Builder
+          </h2>
+          <p class="section-subtitle" data-i18n="calc.subtitle">
+            Select your project type, requirements, complexity, and add-ons. Pricing reflects admin-configured rates or prompts a Custom Quote.
+          </p>
+        </div>
+
+        <div class="calculator-grid glass-card" id="cost-calculator-app" data-reveal>
+          <div class="calc-inputs">
+            <div class="calc-step-block">
+              <span class="calc-step-label">Step 1: Select Project Type</span>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="calc-project-type">Project Type</label>
+                  <select id="calc-project-type"></select>
+                </div>
+                <div class="form-field">
+                  <label for="calc-complexity">Step 3: Project Complexity</label>
+                  <select id="calc-complexity">
+                    <option value="Basic">Basic</option>
+                    <option value="Standard">Standard</option>
+                    <option value="Advanced">Advanced</option>
+                    <option value="Enterprise">Enterprise</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="calc-step-block">
+              <span class="calc-step-label">Step 2: Select Requirements</span>
+              <div class="form-field" id="calc-pages-wrap">
+                <div class="range-label-row">
+                  <label for="calc-pages">Number of Pages</label>
+                  <span id="calc-pages-value" class="range-value">5 pages</span>
+                </div>
+                <input type="range" id="calc-pages" min="1" max="30" value="5" class="calc-range" />
+              </div>
+              <div class="calc-addons-grid" id="calc-requirements-list"></div>
+            </div>
+
+            <div class="calc-step-block">
+              <span class="calc-step-label">Step 4: Additional Requirements</span>
+              <div class="calc-addons-grid" id="calc-addons-list"></div>
+            </div>
+          </div>
+
+          <aside class="calc-output">
+            <span class="calc-output-kicker">Step 5: Estimated Budget</span>
+            <strong class="calc-estimate-value" id="calc-estimate-range">Request a Custom Quote</strong>
+            <p class="calc-estimate-meta">
+              Delivery Duration: <strong id="calc-estimate-duration">Confirmed after requirement review</strong>
+            </p>
+            <p class="calc-estimate-summary" id="calc-selected-summary"></p>
+
+            <ul class="calc-breakdown-list" id="calc-breakdown-list"></ul>
+
+            <p class="calc-disclaimer">
+              This is an indicative estimate, not a final quotation. Final pricing depends on project requirements.
+            </p>
+
+            <div class="calc-actions">
+              <button type="button" class="btn btn-3d btn-primary" id="calc-request-quote-btn">
+                Request Detailed Quote
+              </button>
+              <a
+                id="calc-whatsapp-btn"
+                href="https://wa.me/919303323177"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-3d btn-whatsapp"
+              >
+                Send on WhatsApp
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- About the Founder -->
+    <section class="founder-section" id="founder" aria-labelledby="founder-heading">
+      <div class="container founder-layout">
+        <div class="founder-card-visual glass-card" data-tilt data-reveal>
+          <div class="founder-badge-frame">
+            <img src="./assets/images/syqorva-mark.jpg" alt="SYQORVA TECHNOLOGIES hexagon mark" class="founder-mark" width="320" height="320" loading="lazy" />
+            <div class="founder-identity">
+              <p class="founder-company">SYQORVA TECHNOLOGIES</p>
+              <p class="founder-name">Sakshi Yadav</p>
+              <p class="founder-role-label">Founder &amp; Web Solutions Developer</p>
+            </div>
+          </div>
+
+          <div class="founder-registration">
+            <span class="reg-label">Udyam Registration Number</span>
+            <strong class="reg-number">UDYAM-UP-37-0038248</strong>
+          </div>
+
+          <ul class="founder-focus-list">
+            <li>Website Development</li>
+            <li>Web Applications</li>
+            <li>Digital Solutions for Businesses</li>
+          </ul>
+        </div>
+
+        <div class="founder-content" data-reveal>
+          <p class="section-kicker" data-i18n="founder.kicker">About the Founder</p>
+          <h2 class="founder-heading" id="founder-heading" data-i18n="founder.heading">
+            Sakshi Yadav &mdash; Founder &amp; Web Solutions Developer
+          </h2>
+          <p class="founder-subheading">SYQORVA TECHNOLOGIES</p>
+          <p class="founder-text">
+            Founded by Sakshi Yadav, SYQORVA TECHNOLOGIES is an Udyam-registered enterprise
+            (UDYAM-UP-37-0038248) built with direct technical ownership&mdash;combining
+            structured website development, custom software, mobile apps, and automation
+            tailored to how real businesses operate.
+          </p>
+          <div class="founder-tagline-callout">
+            <span class="callout-accent" aria-hidden="true"></span>
+            <p>&ldquo;Shaping the Future Through Technology.&rdquo;</p>
+          </div>
+          <div class="founder-cta-row">
+            <button type="button" class="btn btn-3d btn-primary" id="download-profile-btn">
+              Download Company Profile
+            </button>
+            <a
+              href="https://wa.me/919303323177?text=Hello%20SYQORVA%20TECHNOLOGIES%2C%20I%20would%20like%20to%20discuss%20a%20digital%20project."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-3d btn-glass"
+            >
+              Chat on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 9: Careers Preview & Application Portal -->
+    <section class="careers-section" id="careers" aria-labelledby="careers-heading">
+      <div class="container careers-layout">
+        <div class="careers-intro" data-reveal>
+          <p class="section-kicker" data-i18n="careers.kicker">Careers &amp; Internships</p>
+          <h2 class="section-title" id="careers-heading" data-i18n="careers.title">
+            Build Your Future With SYQORVA
+          </h2>
+          <p class="section-subtitle" data-i18n="careers.subtitle">
+            Learn, create and grow with meaningful technology projects.
+          </p>
+
+          <h3 class="detail-subheading">Active Opportunities (Admin Managed)</h3>
+          <div class="career-tracks" id="career-openings-list"></div>
+        </div>
+
+        <form class="careers-form glass-card" id="careers-form" data-reveal novalidate>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="career-name">Full Name</label>
+              <input type="text" id="career-name" name="applicantName" placeholder="Your full name" required />
+            </div>
+            <div class="form-field">
+              <label for="career-email">Email</label>
+              <input type="email" id="career-email" name="email" placeholder="you@example.com" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="career-phone">Phone Number</label>
+              <input type="tel" id="career-phone" name="phone" placeholder="+91 ..." required />
+            </div>
+            <div class="form-field">
+              <label for="career-location">Location</label>
+              <input type="text" id="career-location" name="location" placeholder="City, State" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="career-education">Education</label>
+              <input type="text" id="career-education" name="education" placeholder="e.g. B.Tech CSE / BCA / MCA" required />
+            </div>
+            <div class="form-field">
+              <label for="career-skills">Skills</label>
+              <input type="text" id="career-skills" name="skills" placeholder="e.g. HTML, CSS, JavaScript, React, SQL" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="career-position">Position Applied For</label>
+              <select id="career-position" name="position" required></select>
+            </div>
+            <div class="form-field">
+              <label for="career-experience">Experience</label>
+              <input type="text" id="career-experience" name="experience" placeholder="e.g. Student / Fresher / 1 year" required />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="career-resume">Resume Upload (PDF, DOC, DOCX &bull; Max 5 MB)</label>
+            <input type="file" id="career-resume" name="resume" accept=".pdf,.doc,.docx" />
+          </div>
+
+          <div class="form-field">
+            <label for="career-cover">Cover Message</label>
+            <textarea id="career-cover" name="coverMessage" rows="3" placeholder="Tell us about your interests, projects, and availability..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-3d btn-primary">Submit Application</button>
+          <p class="form-feedback" id="careers-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Newsletter Subscription -->
+    <section class="newsletter-section" id="newsletter" aria-labelledby="newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box glass-card" data-reveal>
+          <div class="newsletter-copy">
+            <p class="section-kicker">Newsletter</p>
+            <h2 class="newsletter-title" id="newsletter-heading">Company Updates &amp; Insights</h2>
+            <p class="newsletter-subtitle">Subscribe to receive SYQORVA TECHNOLOGIES service and launch announcements.</p>
+          </div>
+          <form class="newsletter-form" id="newsletter-form" novalidate>
+            <div class="newsletter-input-row">
+              <label for="newsletter-email" class="sr-only">Email address</label>
+              <input type="email" id="newsletter-email" name="email" placeholder="Enter your email address" required />
+              <button type="submit" class="btn btn-3d btn-primary">Subscribe</button>
+            </div>
+            <p class="form-feedback" id="newsletter-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 10: Contact Section & Project Enquiry Form -->
+    <section class="contact-section" id="contact" aria-labelledby="contact-heading">
+      <div class="container contact-inner">
+        <div class="contact-intro" data-reveal>
+          <p class="section-kicker" data-i18n="contact.kicker">Contact Us</p>
+          <h2 class="section-title" id="contact-heading" data-i18n="contact.title">
+            Ready to Start Your Digital Project?
+          </h2>
+          <p class="section-subtitle">
+            Connect with SYQORVA TECHNOLOGIES to discuss your website, app, custom software, or automation project.
+          </p>
+
+          <ul class="contact-details">
+            <li class="contact-detail-item glass-card">
+              <span class="contact-detail-label">Phone / WhatsApp</span>
+              <a href="tel:+919303323177" class="contact-detail-value">+91 9303323177</a>
+            </li>
+            <li class="contact-detail-item glass-card">
+              <span class="contact-detail-label">Email</span>
+              <a href="mailto:sakshiydv788@gmail.com" class="contact-detail-value">sakshiydv788@gmail.com</a>
+            </li>
+            <li class="contact-detail-item glass-card">
+              <span class="contact-detail-label">Address</span>
+              <span class="contact-detail-value">Orai, Uttar Pradesh</span>
+            </li>
+            <li class="contact-detail-item glass-card">
+              <span class="contact-detail-label">Udyam Registration No.</span>
+              <span class="contact-detail-value">UDYAM-UP-37-0038248</span>
+            </li>
+          </ul>
+
+          <div class="contact-whatsapp-cta">
+            <a
+              href="https://wa.me/919303323177?text=Hello%20SYQORVA%20TECHNOLOGIES%2C%20I%20would%20like%20to%20discuss%20a%20project."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-3d btn-whatsapp"
+            >
+              WhatsApp (+91 9303323177)
+            </a>
+            <a href="tel:+919303323177" class="btn btn-3d btn-glass">
+              Call +91 9303323177
+            </a>
+          </div>
+        </div>
+
+        <form class="contact-form glass-card" id="inquiry-form" data-reveal novalidate>
+          <input type="hidden" id="enquiry-complexity" name="complexity" value="" />
+          <input type="hidden" id="enquiry-features" name="selectedFeatures" value="[]" />
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="client-name">Your Name</label>
+              <input type="text" id="client-name" name="name" autocomplete="name" placeholder="Enter your full name" required />
+            </div>
+            <div class="form-field">
+              <label for="business-name">Business / Organization</label>
+              <input type="text" id="business-name" name="business" autocomplete="organization" placeholder="Company or studio name" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="client-email">Email Address</label>
+              <input type="email" id="client-email" name="email" autocomplete="email" placeholder="you@company.com" required />
+            </div>
+            <div class="form-field">
+              <label for="client-phone">Phone / WhatsApp (Optional)</label>
+              <input type="tel" id="client-phone" name="phone" autocomplete="tel" placeholder="+91 ..." />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="project-type">Project Type / Service</label>
+              <select id="project-type" name="projectType" required>
+                <option value="">Select a service or project type</option>
+                <option value="Business Website">Business Website</option>
+                <option value="E-commerce Website">E-commerce Website</option>
+                <option value="Portfolio Website">Portfolio Website</option>
+                <option value="Landing Page">Landing Page</option>
+                <option value="Android App">Android App</option>
+                <option value="Custom Web Application">Custom Web Application</option>
+                <option value="CRM / ERP Software">CRM / ERP Software</option>
+                <option value="AI Chatbot">AI Chatbot</option>
+                <option value="SaaS Platform">SaaS Platform</option>
+                <option value="Custom Software">Custom Software</option>
+                <option value="UI/UX & Graphic Design">UI/UX &amp; Graphic Design</option>
+                <option value="SEO & Digital Marketing">SEO &amp; Digital Marketing</option>
+                <option value="Cloud & Database Solutions">Cloud &amp; Database Solutions</option>
+                <option value="IT Support & Maintenance">IT Support &amp; Maintenance</option>
+                <option value="API Development & Integration">API Development &amp; Integration</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="estimated-budget">Estimated Budget / Quote Reference</label>
+              <input type="text" id="estimated-budget" name="estimatedBudget" placeholder="e.g. Custom Quote" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="project-details">Project Requirements</label>
+            <textarea id="project-details" name="details" rows="4" placeholder="Describe your goals, required features, and timeline..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-3d btn-primary">Submit Project Enquiry</button>
+          <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Section 11: Professional Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo-frame">
+          <img src="./assets/images/syqorva-logo-tight.jpg" alt="SYQORVA TECHNOLOGIES — Shaping the Future Through Technology." class="footer-logo" width="704" height="560" loading="lazy" />
+        </div>
+        <p class="footer-tagline">
+          Website Development, Software Development, Mobile Apps, AI Automation, SaaS, Digital Solutions and IT Services.
+        </p>
+        <p class="footer-udyam">Udyam Registration No.: <strong>UDYAM-UP-37-0038248</strong></p>
+      </div>
+
+      <div class="footer-columns">
+        <div class="footer-col">
+          <h3>Platform</h3>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/services/">Services</a></li>
+            <li><a href="/portfolio/">Portfolio</a></li>
+            <li><a href="/#calculator">Cost Calculator</a></li>
+            <li><a href="/#careers">Careers</a></li>
+            <li><a href="/client/dashboard/">Client Dashboard</a></li>
+            <li><a href="/admin/">Admin Dashboard</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Client Websites</h3>
+          <ul>
+            <li><a href="https://prakash-engineering-pe-erp.vercel.app" target="_blank" rel="noopener noreferrer">Prakash Engineering Group</a></li>
+            <li><a href="https://whitelotusengineeringandhydraulicwork.netlify.app/" target="_blank" rel="noopener noreferrer">White Lotus Engineering &amp; Hydraulic Works</a></li>
+            <li><span class="footer-muted">Manglam Makeover (URL Pending)</span></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Contact</h3>
+          <ul>
+            <li><a href="tel:+919303323177">+91 9303323177</a></li>
+            <li><a href="mailto:sakshiydv788@gmail.com">sakshiydv788@gmail.com</a></li>
+            <li><a href="https://wa.me/919303323177?text=Hello%20SYQORVA%20TECHNOLOGIES%2C%20I%20have%20an%20enquiry." target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+            <li><span class="footer-muted">Orai, Uttar Pradesh</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; <span id="current-year">2026</span> SYQORVA TECHNOLOGIES. All rights reserved.</p>
+        <p>Sakshi Yadav &mdash; Founder &amp; Web Solutions Developer</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Dock: WhatsApp + SYQORVA AI -->
+  <div class="floating-dock" aria-label="Quick assistant and contact tools">
+    <a
+      href="https://wa.me/919303323177?text=Hello%20SYQORVA%20TECHNOLOGIES%2C%20I%20have%20an%20enquiry."
+      target="_blank"
+      rel="noopener noreferrer"
+      class="fab-btn fab-whatsapp"
+      aria-label="WhatsApp Enquiry (+91 9303323177)"
+      title="WhatsApp Enquiry"
+    >
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.79 13.5L3 21l4.65-1.18A9 9 0 1 0 12 3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /><path d="M9.5 8.8c.2-.4.45-.4.68-.4h.52c.18 0 .38.07.46.3l.64 1.5c.08.2.05.4-.08.55l-.45.52c.54.96 1.35 1.77 2.31 2.31l.52-.45c.15-.13.35-.16.55-.08l1.5.64c.23.08.3.28.3.46v.52c0 .23-.15.48-.4.68-.52.42-1.42.6-2.55.18-1.9-.7-3.6-2.4-4.3-4.3-.42-1.13-.24-2.03.18-2.55z" fill="currentColor" /></svg>
+    </a>
+    <button type="button" class="fab-btn fab-ai" id="ai-launcher-btn" aria-expanded="false" aria-controls="syqorva-ai-panel">
+      <span class="ai-pulse-dot" aria-hidden="true"></span>
+      <span>SYQORVA AI</span>
+    </button>
+  </div>
+
+  <!-- SYQORVA AI Chatbot Panel -->
+  <aside class="ai-panel glass-card" id="syqorva-ai-panel" aria-label="SYQORVA AI Assistant" hidden>
+    <header class="ai-panel-header">
+      <div>
+        <span class="ai-badge">SYQORVA AI</span>
+        <p class="ai-subtitle" id="ai-mode-label">FAQ Assistant Mode</p>
+      </div>
+      <div class="ai-head-actions">
+        <button type="button" class="ai-chip" id="ai-clear-btn">Clear</button>
+        <button type="button" class="preview-close-btn" id="ai-close-btn" aria-label="Close SYQORVA AI">&times;</button>
+      </div>
+    </header>
+    <div class="ai-messages" id="ai-messages" aria-live="polite"></div>
+    <p class="ai-typing" id="ai-typing" hidden>SYQORVA AI is typing...</p>
+    <div class="ai-quick-prompts">
+      <button type="button" class="ai-chip" data-ai-prompt="What services do you offer?">Services</button>
+      <button type="button" class="ai-chip" data-ai-prompt="How do I estimate project cost?">Cost Estimator</button>
+      <button type="button" class="ai-chip" data-ai-prompt="Show your portfolio">Portfolio</button>
+      <button type="button" class="ai-chip" data-ai-prompt="How can I contact Sakshi Yadav?">Contact</button>
+    </div>
+    <form class="ai-input-row" id="ai-form">
+      <label for="ai-input" class="sr-only">Ask SYQORVA AI</label>
+      <input type="text" id="ai-input" placeholder="Ask a question..." autocomplete="off" required />
+      <button type="submit" class="btn-3d btn-primary ai-send-btn">Send</button>
+    </form>
+  </aside>
+
+  <script type="module" src="./assets/js/main.js"></script>
+</body>
+</html>

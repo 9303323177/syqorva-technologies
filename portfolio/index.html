@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — SYQORVA TECHNOLOGIES</title>
+  <meta
+    name="description"
+    content="Explore real completed client projects built by SYQORVA TECHNOLOGIES: Prakash Engineering Group, White Lotus Engineering and Hydraulic Works, and Manglam Makeover."
+  />
+  <meta property="og:title" content="Portfolio — SYQORVA TECHNOLOGIES" />
+  <meta property="og:description" content="Our Work, Our Commitment — Real projects. Real businesses. Digital solutions built with purpose." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/jpeg" href="/assets/images/syqorva-mark.jpg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="ambient-bg" id="ambient-bg" data-universe-state="fallback" aria-hidden="true">
+    <div class="ambient-gradient"></div>
+    <div class="ambient-grid"></div>
+    <canvas id="universe-3d-canvas" class="universe-3d-canvas"></canvas>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-link" aria-label="SYQORVA TECHNOLOGIES Home">
+        <span class="brand-mark-frame">
+          <img src="/assets/images/syqorva-mark.jpg" alt="SYQORVA TECHNOLOGIES emblem" class="brand-mark" width="44" height="44" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">SYQORVA</span>
+          <span class="brand-sub">TECHNOLOGIES</span>
+        </span>
+      </a>
+
+      <div class="header-controls">
+        <button type="button" class="icon-pill-btn" id="lang-toggle-btn" aria-label="भाषा हिंदी में बदलें">हिंदी</button>
+        <button type="button" class="icon-pill-btn" id="theme-toggle-btn" data-active-theme="dark"><span class="theme-toggle-label">Light</span></button>
+        <a href="/client/dashboard/" class="icon-pill-btn portal-pill-btn">Client Portal</a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="/" class="nav-link">Home</a></li>
+          <li><a href="/services/" class="nav-link">Services</a></li>
+          <li><a href="/portfolio/" class="nav-link">Portfolio</a></li>
+          <li><a href="/#calculator" class="nav-link">Estimator</a></li>
+          <li><a href="/#careers" class="nav-link">Careers</a></li>
+          <li><a href="/#contact" class="nav-link nav-cta">Start Your Project</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="subpage-main">
+    <section class="subpage-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/portfolio/">Portfolio</a>
+          <span id="proj-breadcrumb-sep" aria-hidden="true" hidden>/</span>
+          <span id="proj-breadcrumb-current" hidden></span>
+        </nav>
+
+        <p class="section-kicker" id="proj-page-kicker">Client Portfolio</p>
+        <h1 class="section-title" id="proj-page-title">Our Work, Our Commitment</h1>
+        <p class="section-subtitle" id="proj-page-subtitle">
+          Real projects. Real businesses. Digital solutions built with purpose.
+        </p>
+      </div>
+    </section>
+
+    <!-- Individual Project Detail Page View -->
+    <section class="service-detail-section" id="project-detail-view" hidden>
+      <div class="container">
+        <div class="detail-layout">
+          <div class="detail-main glass-card">
+            <div class="preview-dialog-media">
+              <img id="proj-detail-img" src="" alt="" />
+            </div>
+            <h2 class="detail-heading" id="proj-detail-title"></h2>
+            <p class="preview-dialog-industry" id="proj-detail-meta"></p>
+            <p class="detail-description" id="proj-detail-desc"></p>
+
+            <h3 class="detail-subheading">Delivered Scope</h3>
+            <ul class="service-items detail-list" id="proj-detail-highlights"></ul>
+          </div>
+
+          <aside class="detail-sidebar glass-card">
+            <span class="finder-badge">Completed Client Project</span>
+            <h3>Project Actions</h3>
+            <p id="proj-detail-location"></p>
+            <div class="detail-sidebar-actions">
+              <a id="proj-detail-visit" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-3d btn-primary" hidden>
+                Visit Website
+              </a>
+              <span class="status-pending" id="proj-detail-pending" hidden>
+                <span class="pending-dot" aria-hidden="true"></span>
+                Website URL Pending
+              </span>
+              <a href="/#contact" class="btn btn-3d btn-glass">Start a Similar Project</a>
+              <a href="/portfolio/" class="btn btn-3d btn-glass">All Projects</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Portfolio Grid with Category Filters -->
+    <section class="portfolio-section">
+      <div class="container">
+        <div class="portfolio-header">
+          <div class="portfolio-filters" role="group" aria-label="Filter projects by category">
+            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All Projects</button>
+            <button type="button" class="filter-btn" data-filter="engineering" aria-pressed="false">Engineering</button>
+            <button type="button" class="filter-btn" data-filter="beauty-lifestyle" aria-pressed="false">Beauty &amp; Lifestyle</button>
+          </div>
+          <p class="portfolio-count" id="portfolio-status" aria-live="polite"></p>
+        </div>
+
+        <div class="portfolio-grid" id="portfolio-page-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom-inner">
+      <p>&copy; <span id="current-year">2026</span> SYQORVA TECHNOLOGIES. Udyam Reg: UDYAM-UP-37-0038248</p>
+      <p><a href="tel:+919303323177">+91 9303323177</a> &bull; <a href="mailto:sakshiydv788@gmail.com">sakshiydv788@gmail.com</a></p>
+    </div>
+  </footer>
+
+  <div class="floating-dock">
+    <a href="https://wa.me/919303323177" target="_blank" rel="noopener noreferrer" class="fab-btn fab-whatsapp" aria-label="WhatsApp Enquiry">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.79 13.5L3 21l4.65-1.18A9 9 0 1 0 12 3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /><path d="M9.5 8.8c.2-.4.45-.4.68-.4h.52c.18 0 .38.07.46.3l.64 1.5c.08.2.05.4-.08.55l-.45.52c.54.96 1.35 1.77 2.31 2.31l.52-.45c.15-.13.35-.16.55-.08l1.5.64c.23.08.3.28.3.46v.52c0 .23-.15.48-.4.68-.52.42-1.42.6-2.55.18-1.9-.7-3.6-2.4-4.3-4.3-.42-1.13-.24-2.03.18-2.55z" fill="currentColor" /></svg>
+    </a>
+    <button type="button" class="fab-btn fab-ai" id="ai-launcher-btn" aria-expanded="false" aria-controls="syqorva-ai-panel">
+      <span class="ai-pulse-dot" aria-hidden="true"></span>
+      <span>SYQORVA AI</span>
+    </button>
+  </div>
+
+  <aside class="ai-panel glass-card" id="syqorva-ai-panel" aria-label="SYQORVA AI Assistant" hidden>
+    <header class="ai-panel-header">
+      <div>
+        <span class="ai-badge">SYQORVA AI</span>
+        <p class="ai-subtitle" id="ai-mode-label">FAQ Assistant Mode</p>
+      </div>
+      <div class="ai-head-actions">
+        <button type="button" class="ai-chip" id="ai-clear-btn">Clear</button>
+        <button type="button" class="preview-close-btn" id="ai-close-btn" aria-label="Close SYQORVA AI">&times;</button>
+      </div>
+    </header>
+    <div class="ai-messages" id="ai-messages" aria-live="polite"></div>
+    <p class="ai-typing" id="ai-typing" hidden>SYQORVA AI is typing...</p>
+    <div class="ai-quick-prompts">
+      <button type="button" class="ai-chip" data-ai-prompt="What services do you offer?">Services</button>
+      <button type="button" class="ai-chip" data-ai-prompt="Show your client portfolio">Portfolio</button>
+      <button type="button" class="ai-chip" data-ai-prompt="How can I contact Sakshi Yadav?">Contact</button>
+    </div>
+    <form class="ai-input-row" id="ai-form">
+      <label for="ai-input" class="sr-only">Ask SYQORVA AI</label>
+      <input type="text" id="ai-input" placeholder="Ask a question..." autocomplete="off" required />
+      <button type="submit" class="btn-3d btn-primary ai-send-btn">Send</button>
+    </form>
+  </aside>
+
+  <script type="module">
+    import { PORTFOLIO_CATALOG } from "/assets/js/catalog-data.js";
+    import { initSharedPageChrome } from "/assets/js/shared-page.js";
+    import { fetchPortfolioProjects, initBackendDetection, isSupabaseConfigured } from "/assets/js/supabase-client.js";
+
+    async function renderPortfolioPage() {
+      await initBackendDetection();
+      let projects = PORTFOLIO_CATALOG;
+      if (isSupabaseConfigured()) {
+        try {
+          const remote = await fetchPortfolioProjects(false);
+          if (Array.isArray(remote) && remote.length) {
+            projects = remote.map((r) => ({
+              slug: r.slug,
+              title: r.title,
+              industry: r.industry,
+              category: r.category,
+              projectType: r.project_type,
+              location: r.location || "",
+              websiteUrl: r.website_url || "",
+              screenshotUrl: r.screenshot_url || "",
+              description: r.description,
+              highlights: r.highlights || [],
+            }));
+          }
+        } catch {
+          // keep catalog fallback
+        }
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get("project");
+      const active = slug ? projects.find((p) => p.slug === slug) : null;
+
+      if (active) {
+        document.title = `${active.title} — Portfolio | SYQORVA TECHNOLOGIES`;
+        document.getElementById("proj-breadcrumb-sep").hidden = false;
+        const bc = document.getElementById("proj-breadcrumb-current");
+        bc.hidden = false;
+        bc.textContent = active.title;
+
+        document.getElementById("proj-page-kicker").textContent = active.projectType;
+        document.getElementById("proj-page-title").textContent = active.title;
+        document.getElementById("proj-page-subtitle").textContent = active.industry;
+
+        const img = document.getElementById("proj-detail-img");
+        img.src = active.screenshotUrl;
+        img.alt = `${active.title} preview`;
+
+        document.getElementById("proj-detail-title").textContent = active.title;
+        document.getElementById("proj-detail-meta").textContent = `${active.industry}${active.location ? " • " + active.location : ""}`;
+        document.getElementById("proj-detail-desc").textContent = active.description;
+        document.getElementById("proj-detail-location").textContent = active.location ? `Location: ${active.location}` : `Industry: ${active.industry}`;
+
+        const hl = document.getElementById("proj-detail-highlights");
+        active.highlights.forEach((txt) => {
+          const li = document.createElement("li");
+          li.textContent = txt;
+          hl.appendChild(li);
+        });
+
+        const visit = document.getElementById("proj-detail-visit");
+        const pending = document.getElementById("proj-detail-pending");
+        if (active.websiteUrl && /^https?:\/\//i.test(active.websiteUrl)) {
+          visit.href = active.websiteUrl;
+          visit.hidden = false;
+          pending.hidden = true;
+        } else {
+          visit.hidden = true;
+          pending.hidden = false;
+        }
+        document.getElementById("project-detail-view").hidden = false;
+      }
+
+      const grid = document.getElementById("portfolio-page-grid");
+      const statusEl = document.getElementById("portfolio-status");
+
+      projects.forEach((p) => {
+        const card = document.createElement("article");
+        card.className = "project-card glass-card";
+        card.setAttribute("data-tilt", "");
+        card.dataset.category = p.category;
+
+        const hasUrl = Boolean(p.websiteUrl && /^https?:\/\//i.test(p.websiteUrl));
+
+        card.innerHTML = `
+          <div class="project-media-wrap">
+            <img src="${p.screenshotUrl}" alt="${p.title} preview" class="project-media" loading="lazy" />
+            <span class="project-status-badge">Completed Client Project</span>
+          </div>
+          <header class="project-header">
+            <div class="project-meta-row">
+              <span class="project-type-tag">${p.projectType}</span>
+              <span class="project-industry">${p.industry}${p.location ? " &bull; " + p.location : ""}</span>
+            </div>
+            <h3 class="project-title">${p.title}</h3>
+          </header>
+          <p class="project-description">${p.description}</p>
+          <footer class="project-footer">
+            ${hasUrl ? `<a href="${p.websiteUrl}" target="_blank" rel="noopener noreferrer" class="btn-3d btn-visit">Visit Website</a>` : `<span class="status-pending"><span class="pending-dot" aria-hidden="true"></span>Website URL Pending</span>`}
+            <a href="/portfolio/?project=${encodeURIComponent(p.slug)}" class="btn-preview">Case Study</a>
+          </footer>
+        `;
+        grid.appendChild(card);
+      });
+
+      const cards = Array.from(grid.querySelectorAll(".project-card"));
+      const btns = Array.from(document.querySelectorAll(".filter-btn"));
+      const applyFilter = (f) => {
+        let count = 0;
+        cards.forEach((c) => {
+          const show = f === "all" || c.dataset.category === f;
+          c.classList.toggle("is-hidden", !show);
+          if (show) count += 1;
+        });
+        btns.forEach((b) => {
+          const activeBtn = b.dataset.filter === f;
+          b.classList.toggle("is-active", activeBtn);
+          b.setAttribute("aria-pressed", String(activeBtn));
+        });
+        statusEl.textContent = `Showing ${count} completed client ${count === 1 ? "project" : "projects"}`;
+      };
+
+      btns.forEach((b) =>
+        b.addEventListener("click", () => applyFilter(b.dataset.filter || "all"))
+      );
+      applyFilter("all");
+      initSharedPageChrome();
+    }
+
+    renderPortfolioPage();
+  </script>
+</body>
+</html>

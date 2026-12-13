@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — SYQORVA TECHNOLOGIES</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/jpeg" href="/assets/images/syqorva-mark.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" id="ambient-bg" data-universe-state="fallback" aria-hidden="true"><div class="ambient-gradient"></div><div class="ambient-grid"></div><canvas id="universe-3d-canvas" class="universe-3d-canvas"></canvas></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-link">
+        <span class="brand-mark-frame"><img src="/assets/images/syqorva-mark.jpg" alt="SYQORVA TECHNOLOGIES" class="brand-mark" width="44" height="44" /></span>
+        <span class="brand-text"><span class="brand-name">SYQORVA</span><span class="brand-sub">ADMIN CONSOLE</span></span>
+      </a>
+      <div class="header-controls">
+        <button type="button" class="icon-pill-btn" id="theme-toggle-btn" data-active-theme="dark"><span class="theme-toggle-label">Light</span></button>
+        <a href="/" class="icon-pill-btn">Public Site</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="subpage-main">
+    <div class="container">
+      <div class="portal-config-notice glass-card" id="admin-config-notice" hidden>
+        <strong>Supabase Backend Not Connected Yet:</strong> Run <code>supabase/schema.sql</code> in Supabase, add <code>SUPABASE_URL</code> and <code>SUPABASE_ANON_KEY</code> in <code>assets/js/config.js</code>, and promote your founder account with <code>update public.profiles set role = 'admin' where email = 'sakshiydv788@gmail.com';</code>.
+      </div>
+
+      <!-- Secure Admin Sign In -->
+      <section class="portal-auth-card glass-card" id="admin-auth-card">
+        <p class="section-kicker">Protected Management Area</p>
+        <h1 class="section-title">Admin Sign In</h1>
+        <p class="section-subtitle">Server-verified Supabase Auth &amp; Row Level Security enforce admin permissions.</p>
+        <form id="admin-login-form" class="portal-form">
+          <div class="form-field">
+            <label for="admin-email">Admin Email</label>
+            <input type="email" id="admin-email" name="email" required placeholder="sakshiydv788@gmail.com" />
+          </div>
+          <div class="form-field">
+            <label for="admin-password">Password</label>
+            <input type="password" id="admin-password" name="password" required placeholder="Enter password" />
+          </div>
+          <button type="submit" class="btn btn-3d btn-primary">Sign In to Admin Dashboard</button>
+          <p class="form-feedback is-error" id="admin-auth-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <!-- Authenticated Admin Workspace -->
+      <section id="admin-workspace" hidden>
+        <div class="portal-dash-bar">
+          <div>
+            <p class="section-kicker">Management Overview</p>
+            <h1 class="section-title" id="admin-user-badge">Admin Workspace</h1>
+          </div>
+          <button type="button" class="btn-preview" id="admin-signout-btn">Sign Out</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card glass-card"><span class="stat-kicker">Total Enquiries</span><strong class="stat-value" id="stat-total-enquiries">0</strong></div>
+          <div class="stat-card glass-card"><span class="stat-kicker">New Enquiries</span><strong class="stat-value" id="stat-new-enquiries">0</strong></div>
+          <div class="stat-card glass-card"><span class="stat-kicker">Active Projects</span><strong class="stat-value" id="stat-active-projects">0</strong></div>
+          <div class="stat-card glass-card"><span class="stat-kicker">Completed Projects</span><strong class="stat-value" id="stat-completed-projects">0</strong></div>
+          <div class="stat-card glass-card"><span class="stat-kicker">Pending Applications</span><strong class="stat-value" id="stat-pending-apps">0</strong></div>
+        </div>
+
+        <div class="portal-tabs admin-tabs">
+          <button type="button" class="portal-tab is-active" data-admin-tab="enquiries">Enquiries</button>
+          <button type="button" class="portal-tab" data-admin-tab="projects">Projects</button>
+          <button type="button" class="portal-tab" data-admin-tab="clients">Clients</button>
+          <button type="button" class="portal-tab" data-admin-tab="pricing">Pricing</button>
+          <button type="button" class="portal-tab" data-admin-tab="portfolio">Portfolio</button>
+          <button type="button" class="portal-tab" data-admin-tab="services">Services</button>
+          <button type="button" class="portal-tab" data-admin-tab="careers">Careers</button>
+          <button type="button" class="portal-tab" data-admin-tab="settings">Chatbot &amp; Contact</button>
+        </div>
+
+        <div class="glass-card admin-panel-box" data-admin-panel="enquiries">
+          <h2>Enquiry Management</h2>
+          <div id="admin-enquiries-list" class="portal-list"></div>
+        </div>
+
+        <div class="glass-card admin-panel-box" data-admin-panel="projects" hidden>
+          <h2>Project Management</h2>
+          <form id="admin-new-project-form" class="portal-admin-form">
+            <input type="text" name="projectCode" placeholder="Project ID (e.g. SYQ-101)" required />
+            <input type="text" name="projectName" placeholder="Project Name" required />
+            <input type="email" name="clientEmail" placeholder="Client Email" required />
+            <input type="text" name="serviceCategory" placeholder="Service Category" required />
+            <input type="date" name="deliveryDate" />
+            <button type="submit" class="btn-3d btn-visit">Create Project</button>
+          </form>
+          <div id="admin-projects-list" class="portal-list"></div>
+        </div>
+
+        <div class="glass-card admin-panel-box" data-admin-panel="clients" hidden>
+          <h2>Client Accounts</h2>
+          <div id="admin-clients-list" class="portal-list"></div>
+        </div>
+
+        <div class="glass-card admin-panel-box" data-admin-panel="pricing" hidden>
+          <h2>Pricing Management</h2>
+          <p class="portal-item-meta">
+            Configure base rates and feature add-ons here to unlock live indicative estimates in the Cost Calculator. Unconfigured project types display &ldquo;Request a Custom Quote&rdquo;.
+          </p>
+          <form id="admin-pricing-form" class="portal-admin-form">
+            <select name="projectType" id="pricing-project-type"></select>
+            <input type="number" name="basePrice" placeholder="Base Price (INR)" required />
+            <input type="number" name="perPagePrice" placeholder="Per Page Price" value="0" />
+            <input type="number" name="discountPercent" placeholder="Discount %" value="0" />
+            <input type="number" name="maintenanceCharge" placeholder="Maintenance Charge" value="0" />
+            <input type="text" name="estimatedDays" placeholder="Est. Duration (e.g. 2-4 weeks)" />
+            <button type="submit" class="btn-3d btn-visit">Save Base Pricing</button>
+          </form>
+          <form id="admin-feature-price-form" class="portal-admin-form">
+            <select id="pricing-feature-key"></select>
+            <input type="number" name="featurePrice" placeholder="Feature Price (INR)" required />
+            <button type="submit" class="btn-preview">Save Feature Rate</button>
+          </form>
+          <p class="form-feedback" id="admin-pricing-feedback" role="status" aria-live="polite"></p>
+          <div id="admin-pricing-list" class="portal-list"></div>
+        </div>
+
+        <div class="glass-card admin-panel-box" data-admin-panel="portfolio" hidden>
+          <h2>Portfolio Management</h2>
+          <form id="admin-portfolio-form" class="portal-admin-form">
+            <input type="text" name="title" placeholder="Project Title" required />
+            <input type="text" name="industry" placeholder="Industry" required />
+            <select name="category"><option value="engineering">Engineering</option><option value="beauty-lifestyle">Beauty &amp; Lifestyle</option><option value="software">Software</option></select>
+            <input type="text" name="projectType" placeholder="Project Type" required />
+            <input type="url" name="websiteUrl" placeholder="Website URL (optional)" />
+            <input type="text" name="screenshotUrl" placeholder="Screenshot URL (or upload)" />
+            <input type="file" id="admin-portfolio-file" accept="image/*" />
+            <input type="text" name="description" placeholder="Short description" required />
+            <button type="submit" class="btn-3d btn-visit">Save Portfolio Project</button>
+          </form>
+          <div id="admin-portfolio-list" class="portal-list"></div>
+        </div>
+
+        <div class="glass-card admin-panel-box" data-admin-panel="services" hidden>
+          <h2>Service Management</h2>
+          <form id="admin-service-form" class="portal-admin-form">
+            <input type="text" name="title" placeholder="Service Title" required />
+            <input type="text" name="summary" placeholder="Short summary" required />
+            <input type="text" name="description" placeholder="Full description" required />
+            <button type="submit" class="btn-3d btn-visit">Save Service</button>
+          </form>
+          <div id="admin-services-list" class="portal-list"></div>
+        </div>
+
+        <div class="glass-card admin-panel-box" data-admin-panel="careers" hidden>
+          <h2>Careers &amp; Application Management</h2>
+          <form id="admin-opening-form" class="portal-admin-form">
+            <select name="title" id="opening-title"></select>
+            <input type="text" name="location" placeholder="Location" value="Remote / Hybrid" />
+            <input type="text" name="type" placeholder="Type" value="Internship" />
+            <input type="text" name="description" placeholder="Role description" required />
+            <button type="submit" class="btn-3d btn-visit">Publish Opening</button>
+          </form>
+          <div id="admin-openings-list" class="portal-list"></div>
+          <h3 class="case-study-subheading">Submitted Applications</h3>
+          <div id="admin-applications-list" class="portal-list"></div>
+        </div>
+
+        <div class="glass-card admin-panel-box" data-admin-panel="settings" hidden>
+          <h2>Chatbot FAQ &amp; Contact Settings</h2>
+          <form id="admin-faq-form" class="portal-admin-form">
+            <input type="text" name="keywords" placeholder="Keywords (comma-separated)" required />
+            <input type="text" name="question" placeholder="FAQ Question" required />
+            <input type="text" name="answer" placeholder="FAQ Answer" required />
+            <button type="submit" class="btn-3d btn-visit">Save Chatbot FAQ</button>
+          </form>
+          <div id="admin-faq-list" class="portal-list"></div>
+          <h3 class="case-study-subheading">Website Contact Details</h3>
+          <form id="admin-contact-settings-form" class="portal-admin-form">
+            <input type="text" name="phone" value="+91 9303323177" placeholder="Phone" />
+            <input type="text" name="whatsapp" value="919303323177" placeholder="WhatsApp digits" />
+            <input type="email" name="email" value="sakshiydv788@gmail.com" placeholder="Email" />
+            <input type="text" name="udyam" value="UDYAM-UP-37-0038248" placeholder="Udyam Number" />
+            <button type="submit" class="btn-preview">Save Contact Details</button>
+          </form>
+
+          <h3 class="case-study-subheading">Change Admin Password</h3>
+          <form id="admin-change-password-form" class="portal-admin-form">
+            <input type="password" name="newPassword" minlength="6" placeholder="New password (min 6 chars)" required />
+            <button type="submit" class="btn-preview">Update Password</button>
+          </form>
+          <p class="form-feedback" id="admin-password-feedback" role="status" aria-live="polite"></p>
+
+          <h3 class="case-study-subheading">Cloud Backend &amp; Deployment Readiness</h3>
+          <div id="admin-deploy-status" class="portal-list"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="/assets/js/admin.js"></script>
+</body>
+</html>

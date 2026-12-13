@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services — SYQORVA TECHNOLOGIES</title>
+  <meta
+    name="description"
+    content="Explore SYQORVA TECHNOLOGIES' 12 IT & software services including Website Development, E-commerce, Mobile Apps, Custom Software, CRM/ERP, AI Automation, SaaS, Cloud, and API Integration."
+  />
+  <meta property="og:title" content="Services — SYQORVA TECHNOLOGIES" />
+  <meta property="og:description" content="Full-Service IT & Software Development Services by SYQORVA TECHNOLOGIES." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/jpeg" href="/assets/images/syqorva-mark.jpg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="ambient-bg" id="ambient-bg" data-universe-state="fallback" aria-hidden="true">
+    <div class="ambient-gradient"></div>
+    <div class="ambient-grid"></div>
+    <canvas id="universe-3d-canvas" class="universe-3d-canvas"></canvas>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-link" aria-label="SYQORVA TECHNOLOGIES Home">
+        <span class="brand-mark-frame">
+          <img src="/assets/images/syqorva-mark.jpg" alt="SYQORVA TECHNOLOGIES emblem" class="brand-mark" width="44" height="44" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">SYQORVA</span>
+          <span class="brand-sub">TECHNOLOGIES</span>
+        </span>
+      </a>
+
+      <div class="header-controls">
+        <button type="button" class="icon-pill-btn" id="lang-toggle-btn" aria-label="भाषा हिंदी में बदलें">हिंदी</button>
+        <button type="button" class="icon-pill-btn" id="theme-toggle-btn" data-active-theme="dark"><span class="theme-toggle-label">Light</span></button>
+        <a href="/client/dashboard/" class="icon-pill-btn portal-pill-btn">Client Portal</a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="/" class="nav-link">Home</a></li>
+          <li><a href="/services/" class="nav-link">Services</a></li>
+          <li><a href="/portfolio/" class="nav-link">Portfolio</a></li>
+          <li><a href="/#calculator" class="nav-link">Estimator</a></li>
+          <li><a href="/#careers" class="nav-link">Careers</a></li>
+          <li><a href="/#contact" class="nav-link nav-cta">Request Quote</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="subpage-main">
+    <section class="subpage-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/services/">Services</a>
+          <span id="service-breadcrumb-sep" aria-hidden="true" hidden>/</span>
+          <span id="service-breadcrumb-current" hidden></span>
+        </nav>
+
+        <p class="section-kicker" id="service-page-kicker">SYQORVA TECHNOLOGIES – Services</p>
+        <h1 class="section-title" id="service-page-title">12 Core IT &amp; Software Development Services</h1>
+        <p class="section-subtitle" id="service-page-subtitle">
+          Select any service below to explore key features, business benefits, development process, and FAQs.
+        </p>
+      </div>
+    </section>
+
+    <!-- Individual Service Detail View -->
+    <section class="service-detail-section" id="service-detail-view" hidden>
+      <div class="container">
+        <div class="detail-layout">
+          <div class="detail-main glass-card">
+            <h2 class="detail-heading">Service Overview</h2>
+            <p class="detail-description" id="detail-description"></p>
+
+            <h3 class="detail-subheading">Key Features</h3>
+            <ul class="service-items detail-list" id="detail-features"></ul>
+
+            <h3 class="detail-subheading">Business Benefits</h3>
+            <ul class="service-items detail-list" id="detail-benefits"></ul>
+
+            <h3 class="detail-subheading">Development Process</h3>
+            <ol class="detail-process-list" id="detail-process"></ol>
+
+            <h3 class="detail-subheading">Frequently Asked Questions</h3>
+            <div class="faq-list detail-faq-list" id="detail-faqs"></div>
+          </div>
+
+          <aside class="detail-sidebar glass-card">
+            <span class="finder-badge">Service Action</span>
+            <h3 id="detail-cta-title">Ready to Build?</h3>
+            <p>Get an indicative estimate in our 5-Step Smart Project Cost Calculator or request a custom quotation directly.</p>
+            <div class="detail-sidebar-actions">
+              <a href="/#calculator" class="btn btn-3d btn-primary" id="detail-quote-btn">Request a Quote</a>
+              <a href="https://wa.me/919303323177" target="_blank" rel="noopener noreferrer" class="btn btn-3d btn-whatsapp" id="detail-whatsapp-btn">
+                WhatsApp Enquiry
+              </a>
+              <a href="/services/" class="btn btn-3d btn-glass">All 12 Services</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- All 12 Services Directory -->
+    <section class="services-section" id="services-directory">
+      <div class="container">
+        <div class="services-grid" id="services-directory-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom-inner">
+      <p>&copy; <span id="current-year">2026</span> SYQORVA TECHNOLOGIES. Udyam Reg: UDYAM-UP-37-0038248</p>
+      <p><a href="tel:+919303323177">+91 9303323177</a> &bull; <a href="mailto:sakshiydv788@gmail.com">sakshiydv788@gmail.com</a></p>
+    </div>
+  </footer>
+
+  <!-- Floating SYQORVA AI & WhatsApp -->
+  <div class="floating-dock">
+    <a href="https://wa.me/919303323177" target="_blank" rel="noopener noreferrer" class="fab-btn fab-whatsapp" aria-label="WhatsApp Enquiry">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.79 13.5L3 21l4.65-1.18A9 9 0 1 0 12 3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /><path d="M9.5 8.8c.2-.4.45-.4.68-.4h.52c.18 0 .38.07.46.3l.64 1.5c.08.2.05.4-.08.55l-.45.52c.54.96 1.35 1.77 2.31 2.31l.52-.45c.15-.13.35-.16.55-.08l1.5.64c.23.08.3.28.3.46v.52c0 .23-.15.48-.4.68-.52.42-1.42.6-2.55.18-1.9-.7-3.6-2.4-4.3-4.3-.42-1.13-.24-2.03.18-2.55z" fill="currentColor" /></svg>
+    </a>
+    <button type="button" class="fab-btn fab-ai" id="ai-launcher-btn" aria-expanded="false" aria-controls="syqorva-ai-panel">
+      <span class="ai-pulse-dot" aria-hidden="true"></span>
+      <span>SYQORVA AI</span>
+    </button>
+  </div>
+
+  <aside class="ai-panel glass-card" id="syqorva-ai-panel" aria-label="SYQORVA AI Assistant" hidden>
+    <header class="ai-panel-header">
+      <div>
+        <span class="ai-badge">SYQORVA AI</span>
+        <p class="ai-subtitle" id="ai-mode-label">FAQ Assistant Mode</p>
+      </div>
+      <div class="ai-head-actions">
+        <button type="button" class="ai-chip" id="ai-clear-btn">Clear</button>
+        <button type="button" class="preview-close-btn" id="ai-close-btn" aria-label="Close SYQORVA AI">&times;</button>
+      </div>
+    </header>
+    <div class="ai-messages" id="ai-messages" aria-live="polite"></div>
+    <p class="ai-typing" id="ai-typing" hidden>SYQORVA AI is typing...</p>
+    <div class="ai-quick-prompts">
+      <button type="button" class="ai-chip" data-ai-prompt="What services do you offer?">Services</button>
+      <button type="button" class="ai-chip" data-ai-prompt="How can I calculate project cost?">Cost Estimator</button>
+      <button type="button" class="ai-chip" data-ai-prompt="How can I contact Sakshi Yadav?">Contact</button>
+    </div>
+    <form class="ai-input-row" id="ai-form">
+      <label for="ai-input" class="sr-only">Ask SYQORVA AI</label>
+      <input type="text" id="ai-input" placeholder="Ask a question..." autocomplete="off" required />
+      <button type="submit" class="btn-3d btn-primary ai-send-btn">Send</button>
+    </form>
+  </aside>
+
+  <script type="module">
+    import { SERVICES_CATALOG } from "/assets/js/catalog-data.js";
+    import { buildWhatsAppUrl } from "/assets/js/features.js";
+    import { initSharedPageChrome } from "/assets/js/shared-page.js";
+    import { fetchPublishedServices, initBackendDetection, isSupabaseConfigured } from "/assets/js/supabase-client.js";
+
+    async function renderServicesPage() {
+      await initBackendDetection();
+      let services = SERVICES_CATALOG;
+      if (isSupabaseConfigured()) {
+        try {
+          const remote = await fetchPublishedServices();
+          if (Array.isArray(remote) && remote.length) {
+            services = remote.map((r, i) => ({
+              slug: r.slug,
+              num: String(i + 1).padStart(2, "0"),
+              title: r.title,
+              summary: r.summary,
+              description: r.description,
+              features: r.features || [],
+              benefits: r.benefits || [],
+              process: r.process_steps || [],
+              faqs: r.faqs || [],
+            }));
+          }
+        } catch {
+          // keep catalog fallback
+        }
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const activeSlug = params.get("service");
+      const active = activeSlug ? services.find((s) => s.slug === activeSlug) : null;
+
+      if (active) {
+        document.title = `${active.title} — SYQORVA TECHNOLOGIES`;
+        document.getElementById("service-breadcrumb-sep").hidden = false;
+        const bc = document.getElementById("service-breadcrumb-current");
+        bc.hidden = false;
+        bc.textContent = active.title;
+
+        document.getElementById("service-page-kicker").textContent = `Service ${active.num}`;
+        document.getElementById("service-page-title").textContent = active.title;
+        document.getElementById("service-page-subtitle").textContent = active.summary;
+
+        document.getElementById("detail-description").textContent = active.description;
+
+        const featEl = document.getElementById("detail-features");
+        active.features.forEach((f) => {
+          const li = document.createElement("li");
+          li.textContent = f;
+          featEl.appendChild(li);
+        });
+
+        const benEl = document.getElementById("detail-benefits");
+        active.benefits.forEach((b) => {
+          const li = document.createElement("li");
+          li.textContent = b;
+          benEl.appendChild(li);
+        });
+
+        const procEl = document.getElementById("detail-process");
+        active.process.forEach((p) => {
+          const li = document.createElement("li");
+          li.textContent = p;
+          procEl.appendChild(li);
+        });
+
+        const faqEl = document.getElementById("detail-faqs");
+        active.faqs.forEach((item) => {
+          const det = document.createElement("details");
+          det.className = "faq-item glass-card";
+          const sum = document.createElement("summary");
+          sum.textContent = item.q;
+          const p = document.createElement("p");
+          p.textContent = item.a;
+          det.appendChild(sum);
+          det.appendChild(p);
+          faqEl.appendChild(det);
+        });
+
+        document.getElementById("detail-cta-title").textContent = `Request a Quote for ${active.title}`;
+        document.getElementById("detail-whatsapp-btn").href = buildWhatsAppUrl(
+          `Hello SYQORVA TECHNOLOGIES, I would like a quote for ${active.title}.`
+        );
+        document.getElementById("service-detail-view").hidden = false;
+      }
+
+      const grid = document.getElementById("services-directory-grid");
+      services.forEach((s) => {
+        const card = document.createElement("article");
+        card.className = "service-card glass-card";
+        card.setAttribute("data-tilt", "");
+        card.innerHTML = `
+          <div class="service-card-top">
+            <span class="service-num">${s.num}</span>
+            <a href="/services/?service=${encodeURIComponent(s.slug)}" class="btn-preview">View Details</a>
+          </div>
+          <h3>${s.title}</h3>
+          <p class="service-summary-text">${s.summary}</p>
+        `;
+        grid.appendChild(card);
+      });
+
+      initSharedPageChrome();
+    }
+
+    renderServicesPage();
+  </script>
+</body>
+</html>

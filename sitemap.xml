@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>/</loc></url>
+  <url><loc>/services/</loc></url>
+  <url><loc>/services/?service=website-development</loc></url>
+  <url><loc>/services/?service=ecommerce-development</loc></url>
+  <url><loc>/services/?service=mobile-app-development</loc></url>
+  <url><loc>/services/?service=custom-software-development</loc></url>
+  <url><loc>/services/?service=crm-erp-development</loc></url>
+  <url><loc>/services/?service=ai-chatbot-automation</loc></url>
+  <url><loc>/services/?service=saas-product-development</loc></url>
+  <url><loc>/services/?service=ui-ux-graphic-design</loc></url>
+  <url><loc>/services/?service=seo-digital-marketing</loc></url>
+  <url><loc>/services/?service=cloud-database-solutions</loc></url>
+  <url><loc>/services/?service=it-support-maintenance</loc></url>
+  <url><loc>/services/?service=api-development-integration</loc></url>
+  <url><loc>/portfolio/</loc></url>
+  <url><loc>/portfolio/?project=prakash-engineering-group</loc></url>
+  <url><loc>/portfolio/?project=white-lotus-engineering</loc></url>
+  <url><loc>/portfolio/?project=manglam-makeover</loc></url>
+</urlset>
