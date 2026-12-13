@@ -8,6 +8,6 @@ export const APP_CONFIG = {
   UDYAM_NUMBER: "UDYAM-UP-37-0038248",
   WHATSAPP_NUMBER: "919303323177",
   CONTACT_EMAIL: "sakshiydv788@gmail.com",
-  SUPABASE_URL: "",
-  SUPABASE_ANON_KEY: "",
+  SUPABASE_URL: "https://mxqdtvqstbanakhinphq.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_yloaNAeEeqUX9qlIgFFiEg_ETX-Nhjc",
 };

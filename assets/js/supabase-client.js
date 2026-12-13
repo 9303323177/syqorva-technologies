@@ -95,7 +95,9 @@ async function sbFetch(path, options = {}) {
 
   const headers = {
     apikey: getAnonKey(),
-    Authorization: `Bearer ${token}`,
+    ...(token && !token.startsWith("sb_publishable_")
+      ? { Authorization: `Bearer ${token}` }
+      : {}),
     ...(options.isBinary ? {} : { "Content-Type": "application/json" }),
     ...(options.headers || {}),
   };
