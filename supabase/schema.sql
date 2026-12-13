@@ -543,6 +543,31 @@ create policy "Only admins upload portfolio screenshots"
   with check (bucket_id = 'portfolio-assets' and public.is_admin());
 
 -- ============================================================================
+-- Explicit Schema, Table & Function Privileges for anon / authenticated roles
+-- (Required on Supabase projects where default public schema grants are restricted;
+--  row-level authorization remains strictly enforced by RLS policies above.)
+-- ============================================================================
+grant usage on schema public to anon, authenticated;
+
+grant select on public.services, public.portfolio_projects, public.pricing_settings,
+  public.pricing_features, public.career_openings, public.chatbot_faq,
+  public.site_settings to anon;
+
+grant insert on public.enquiries, public.contact_messages,
+  public.newsletter_subscribers, public.career_applications to anon;
+
+grant select, insert, update, delete on
+  public.profiles, public.services, public.portfolio_projects, public.enquiries,
+  public.projects, public.project_milestones, public.project_updates,
+  public.project_documents, public.pricing_settings, public.pricing_features,
+  public.career_openings, public.career_applications, public.chatbot_faq,
+  public.contact_messages, public.newsletter_subscribers, public.site_settings
+  to authenticated;
+
+grant execute on function public.is_admin() to anon, authenticated;
+grant execute on function public.can_access_project(uuid) to anon, authenticated;
+
+-- ============================================================================
 -- Grant Founder Admin Role after creating user sakshiydv788@gmail.com:
 --   update public.profiles set role = 'admin' where email = 'sakshiydv788@gmail.com';
 -- ============================================================================
