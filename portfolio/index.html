@@ -42,7 +42,11 @@
       </a>
 
       <div class="header-controls">
-        <button type="button" class="icon-pill-btn" id="lang-toggle-btn" aria-label="भाषा हिंदी में बदलें">हिंदी</button>
+        <button type="button" class="icon-pill-btn lang-toggle-btn" id="lang-toggle-btn" aria-label="Switch language to Hindi" title="Translate (English / Hindi)">
+          <svg viewBox="0 0 24 24" fill="none" class="lang-icon-svg" aria-hidden="true">
+            <path d="M4 5h8M8 3v2m-2 0c.3 3.2 2.2 6.2 5 8m-7.5-.5C5.7 11.4 7.7 8.8 8.5 5M13.5 19l3.25-8.5L20 19m-5.5-2.2h4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
         <button type="button" class="icon-pill-btn" id="theme-toggle-btn" data-active-theme="dark"><span class="theme-toggle-label">Light</span></button>
         <a href="/client/dashboard/" class="icon-pill-btn portal-pill-btn">Client Portal</a>
         <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">

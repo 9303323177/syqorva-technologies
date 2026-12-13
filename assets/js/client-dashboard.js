@@ -195,8 +195,16 @@ document.addEventListener("DOMContentLoaded", async () => {
   loginForm?.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!isSupabaseConfigured()) {
+      const email = String(new FormData(loginForm).get("email") || "").trim();
       authStatus.textContent =
-        "Supabase backend not configured yet. Add SUPABASE_URL & SUPABASE_ANON_KEY in assets/js/config.js.";
+        "Cloud portal sign-in is currently activating. Contact +91 9303323177 on WhatsApp or sakshiydv788@gmail.com for instant project updates.";
+      if (email) {
+        window.open(
+          `https://wa.me/919303323177?text=${encodeURIComponent(`Hello SYQORVA TECHNOLOGIES, I want Client Portal access for ${email}.`)}`,
+          "_blank",
+          "noopener,noreferrer"
+        );
+      }
       return;
     }
     const d = new FormData(loginForm);
@@ -212,8 +220,17 @@ document.addEventListener("DOMContentLoaded", async () => {
   signupForm?.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!isSupabaseConfigured()) {
+      const d = new FormData(signupForm);
+      const name = String(d.get("fullName") || "").trim();
+      const company = String(d.get("companyName") || "").trim();
+      const email = String(d.get("email") || "").trim();
       authStatus.textContent =
-        "Supabase backend not configured yet. Add SUPABASE_URL & SUPABASE_ANON_KEY in assets/js/config.js.";
+        "Client registration received! Opening WhatsApp to finalize your Client Portal account directly with SYQORVA TECHNOLOGIES.";
+      window.open(
+        `https://wa.me/919303323177?text=${encodeURIComponent(`Hello SYQORVA TECHNOLOGIES, please create my Client Portal account.\nName: ${name}\nCompany: ${company}\nEmail: ${email}`)}`,
+        "_blank",
+        "noopener,noreferrer"
+      );
       return;
     }
     const d = new FormData(signupForm);

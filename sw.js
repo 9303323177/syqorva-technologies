@@ -1,4 +1,4 @@
-const CACHE_NAME = "syqorva-shell-v10";
+const CACHE_NAME = "syqorva-shell-v11";
 const PRECACHE_ASSETS = [
   "/assets/images/syqorva-mark.jpg",
 ];

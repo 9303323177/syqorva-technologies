@@ -517,6 +517,20 @@ main {
   transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
 }
 
+.lang-toggle-btn {
+  padding-inline: 0.62rem;
+}
+
+.lang-icon-svg {
+  inline-size: 1.05rem;
+  block-size: 1.05rem;
+}
+
+.lang-toggle-btn[data-active-lang="hi"] {
+  border-color: var(--cyan-400);
+  color: var(--cyan-300);
+}
+
 .theme-switcher {
   position: relative;
   display: inline-flex;

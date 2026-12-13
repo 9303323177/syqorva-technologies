@@ -149,10 +149,14 @@ export function applyLanguage(lang) {
 
   const btn = document.getElementById("lang-toggle-btn");
   if (btn) {
-    btn.textContent = safe === "hi" ? "EN" : "हिंदी";
+    btn.dataset.activeLang = safe;
     btn.setAttribute(
       "aria-label",
-      safe === "hi" ? "Switch language to English" : "भाषा हिंदी में बदलें"
+      safe === "hi" ? "Switch language to English" : "Switch language to Hindi"
+    );
+    btn.setAttribute(
+      "title",
+      safe === "hi" ? "Translate: Hindi Active (Click for English)" : "Translate: English Active (Click for Hindi)"
     );
   }
 
