@@ -11,9 +11,9 @@ import {
   CAREER_CATEGORIES,
   PORTFOLIO_CATALOG,
   SERVICES_CATALOG,
-} from "./catalog-data.js";
-import { APP_CONFIG } from "./config.js";
-import { applyLanguage, getSavedLanguage } from "./i18n.js";
+} from "./catalog-data.js?v=20261213b";
+import { APP_CONFIG } from "./config.js?v=20261213b";
+import { applyLanguage, getSavedLanguage } from "./i18n.js?v=20261213b";
 import {
   fetchCareerOpenings,
   fetchChatbotFaqs,
@@ -24,7 +24,7 @@ import {
   insertNewsletterSubscriber,
   isSupabaseConfigured,
   uploadPrivateFile,
-} from "./supabase-client.js";
+} from "./supabase-client.js?v=20261213b";
 
 const THEME_STORAGE_KEY = "syqorva_theme";
 const CHAT_HISTORY_KEY = "syqorva_ai_history";

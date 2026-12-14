@@ -19,7 +19,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <link rel="stylesheet" href="/assets/css/styles.css?v=20261213b" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -177,10 +177,10 @@
   </aside>
 
   <script type="module">
-    import { SERVICES_CATALOG } from "/assets/js/catalog-data.js";
-    import { buildWhatsAppUrl } from "/assets/js/features.js";
-    import { initSharedPageChrome } from "/assets/js/shared-page.js";
-    import { fetchPublishedServices, initBackendDetection, isSupabaseConfigured } from "/assets/js/supabase-client.js";
+    import { SERVICES_CATALOG } from "/assets/js/catalog-data.js?v=20261213b";
+    import { buildWhatsAppUrl } from "/assets/js/features.js?v=20261213b";
+    import { initSharedPageChrome } from "/assets/js/shared-page.js?v=20261213b";
+    import { fetchPublishedServices, initBackendDetection, isSupabaseConfigured } from "/assets/js/supabase-client.js?v=20261213b";
 
     async function renderServicesPage() {
       await initBackendDetection();

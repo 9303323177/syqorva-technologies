@@ -5,7 +5,7 @@
  * 5-step cost calculator, SYQORVA AI, careers portal, and PWA registration.
  */
 
-import { PORTFOLIO_CATALOG, SERVICES_CATALOG } from "./catalog-data.js";
+import { PORTFOLIO_CATALOG, SERVICES_CATALOG } from "./catalog-data.js?v=20261213b";
 import {
   initCareersPortal,
   initChatbot,
@@ -16,7 +16,7 @@ import {
   prefersReducedMotion,
   safeViewTransition,
   showToast,
-} from "./features.js";
+} from "./features.js?v=20261213b";
 import {
   initCardTiltAndSpotlight,
   initNavigation,
@@ -26,13 +26,13 @@ import {
   isLowEndEnvironment,
   setUniversePaused,
   supportsWebGL,
-} from "./shared-page.js";
+} from "./shared-page.js?v=20261213b";
 import {
   fetchPortfolioProjects,
   fetchPublishedServices,
   initBackendDetection,
   isSupabaseConfigured,
-} from "./supabase-client.js";
+} from "./supabase-client.js?v=20261213b";
 
 const FILTER_LABELS = {
   all: "all",

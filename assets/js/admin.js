@@ -3,9 +3,9 @@
  * Strictly verifies Supabase authentication and server-side profiles.role === 'admin'.
  */
 
-import { CALCULATOR_CONFIG, CAREER_CATEGORIES } from "./catalog-data.js";
-import { showToast } from "./features.js";
-import { initSharedPageChrome } from "./shared-page.js";
+import { CALCULATOR_CONFIG, CAREER_CATEGORIES } from "./catalog-data.js?v=20261213b";
+import { showToast } from "./features.js?v=20261213b";
+import { initSharedPageChrome } from "./shared-page.js?v=20261213b";
 import {
   createSignedDownloadUrl,
   fetchAllProfiles,
@@ -38,7 +38,7 @@ import {
   upsertProject,
   upsertService,
   upsertSiteSetting,
-} from "./supabase-client.js";
+} from "./supabase-client.js?v=20261213b";
 
 function textEl(tag, className, text) {
   const el = document.createElement(tag);

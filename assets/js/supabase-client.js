@@ -3,7 +3,7 @@
  * Supports all 14+ tables, role verification, and private resume/document uploads.
  */
 
-import { APP_CONFIG } from "./config.js";
+import { APP_CONFIG } from "./config.js?v=20261213b";
 
 const SESSION_STORAGE_KEY = "syqorva_supabase_session";
 

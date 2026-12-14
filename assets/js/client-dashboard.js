@@ -3,7 +3,7 @@
  * Enforces Supabase Auth and Row Level Security so clients only view their own projects.
  */
 
-import { initSharedPageChrome } from "./shared-page.js";
+import { initSharedPageChrome } from "./shared-page.js?v=20261213b";
 import {
   createSignedDownloadUrl,
   fetchProjectDetails,
@@ -16,7 +16,7 @@ import {
   signInWithEmail,
   signOut,
   signUpWithEmail,
-} from "./supabase-client.js";
+} from "./supabase-client.js?v=20261213b";
 
 function textEl(tag, className, text) {
   const el = document.createElement(tag);

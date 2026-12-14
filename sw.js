@@ -1,4 +1,4 @@
-const CACHE_NAME = "syqorva-shell-v12";
+const CACHE_NAME = "syqorva-shell-v13";
 const PRECACHE_ASSETS = [
   "/assets/images/syqorva-mark.jpg",
 ];
@@ -25,12 +25,18 @@ self.addEventListener("fetch", (event) => {
   if (
     event.request.mode === "navigate" ||
     url.pathname.startsWith("/api/") ||
+    url.pathname.startsWith("/assets/js/config.js") ||
     url.origin !== self.location.origin
   ) {
     return;
   }
 
+  const req =
+    url.pathname.endsWith(".js") || url.pathname.endsWith(".css")
+      ? new Request(event.request, { cache: "no-cache" })
+      : event.request;
+
   event.respondWith(
-    fetch(event.request).catch(() => caches.match(event.request))
+    fetch(req).catch(() => caches.match(event.request))
   );
 });

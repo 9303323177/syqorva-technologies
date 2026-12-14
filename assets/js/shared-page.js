@@ -8,7 +8,7 @@ import {
   initLanguageToggle,
   initThemeToggle,
   prefersReducedMotion,
-} from "./features.js";
+} from "./features.js?v=20261213b";
 
 export function initNavigation() {
   const toggle = document.querySelector(".nav-toggle");
