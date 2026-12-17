@@ -5,13 +5,13 @@ const rootDir = process.cwd();
 const outDir = path.join(rootDir, "mobile-www");
 
 const FILES_TO_COPY = [
-  "index.html",
   "404.html",
   "manifest.webmanifest",
 ];
 
 const DIRS_TO_COPY = [
   "assets",
+  "app",
   "services",
   "portfolio",
   "client",
@@ -35,6 +35,12 @@ for (const dir of DIRS_TO_COPY) {
   }
 }
 
+// Launch the Android APK straight into the Zoho-style SYQORVA Business Workspace App
+const appEntry = path.join(rootDir, "app", "index.html");
+if (fs.existsSync(appEntry)) {
+  fs.copyFileSync(appEntry, path.join(outDir, "index.html"));
+}
+
 // Ensure Three.js vendor files exist inside mobile-www/assets/vendor even on fresh CI clones
 const threeBuildDir = path.join(rootDir, "node_modules", "three", "build");
 const vendorOutDir = path.join(outDir, "assets", "vendor");
@@ -47,4 +53,4 @@ if (fs.existsSync(threeBuildDir)) {
   }
 }
 
-console.log("Built mobile-www bundle cleanly.");
+console.log("Built mobile-www Workspace App bundle cleanly.");

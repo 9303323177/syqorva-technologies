@@ -440,3 +440,177 @@ export async function upsertSiteSetting(key, value) {
     body: { key, value, updated_at: new Date().toISOString() },
   });
 }
+
+/* --- SYQORVA Business Workspace Endpoints --- */
+export async function createUserAccountWithoutSession(email, password, metadata = {}) {
+  return sbFetch("/auth/v1/signup", {
+    method: "POST",
+    body: { email, password, data: metadata },
+  });
+}
+
+export async function updateProfileById(id, fields) {
+  return sbFetch(`/rest/v1/profiles?id=eq.${encodeURIComponent(id)}`, {
+    method: "PATCH",
+    useUserToken: true,
+    headers: { Prefer: "return=representation" },
+    body: fields,
+  });
+}
+
+export async function fetchAttendanceLogs(workDate = "") {
+  const filter = workDate ? `&work_date=eq.${encodeURIComponent(workDate)}` : "";
+  return sbFetch(`/rest/v1/attendance_logs?select=*${filter}&order=check_in_at.desc`, {
+    useUserToken: true,
+  });
+}
+
+export async function clockInAttendance(payload) {
+  return sbFetch("/rest/v1/attendance_logs", {
+    method: "POST",
+    useUserToken: true,
+    headers: { Prefer: "resolution=merge-duplicates,return=representation" },
+    body: payload,
+  });
+}
+
+export async function clockOutAttendance(id, fields) {
+  return sbFetch(`/rest/v1/attendance_logs?id=eq.${encodeURIComponent(id)}`, {
+    method: "PATCH",
+    useUserToken: true,
+    headers: { Prefer: "return=representation" },
+    body: fields,
+  });
+}
+
+export async function fetchLeaveRequests() {
+  return sbFetch("/rest/v1/leave_requests?select=*&order=created_at.desc", {
+    useUserToken: true,
+  });
+}
+
+export async function submitLeaveRequest(payload) {
+  return sbFetch("/rest/v1/leave_requests", {
+    method: "POST",
+    useUserToken: true,
+    headers: { Prefer: "return=representation" },
+    body: payload,
+  });
+}
+
+export async function reviewLeaveRequest(id, fields) {
+  return sbFetch(`/rest/v1/leave_requests?id=eq.${encodeURIComponent(id)}`, {
+    method: "PATCH",
+    useUserToken: true,
+    headers: { Prefer: "return=representation" },
+    body: fields,
+  });
+}
+
+export async function fetchTeamGroups() {
+  return sbFetch("/rest/v1/team_groups?select=*&order=created_at.asc", {
+    useUserToken: true,
+  });
+}
+
+export async function createTeamGroup(payload) {
+  return sbFetch("/rest/v1/team_groups", {
+    method: "POST",
+    useUserToken: true,
+    headers: { Prefer: "return=representation" },
+    body: payload,
+  });
+}
+
+export async function fetchTeamGroupMembers(groupId = "") {
+  const filter = groupId ? `&group_id=eq.${encodeURIComponent(groupId)}` : "";
+  return sbFetch(`/rest/v1/team_group_members?select=*${filter}&order=joined_at.asc`, {
+    useUserToken: true,
+  });
+}
+
+export async function addTeamGroupMember(payload) {
+  return sbFetch("/rest/v1/team_group_members", {
+    method: "POST",
+    useUserToken: true,
+    headers: { Prefer: "resolution=merge-duplicates,return=representation" },
+    body: payload,
+  });
+}
+
+export async function removeTeamGroupMember(id) {
+  return sbFetch(`/rest/v1/team_group_members?id=eq.${encodeURIComponent(id)}`, {
+    method: "DELETE",
+    useUserToken: true,
+  });
+}
+
+export async function fetchTeamTasks(groupId = "") {
+  const filter = groupId ? `&group_id=eq.${encodeURIComponent(groupId)}` : "";
+  return sbFetch(`/rest/v1/team_tasks?select=*${filter}&order=created_at.desc`, {
+    useUserToken: true,
+  });
+}
+
+export async function upsertTeamTask(task) {
+  if (task.id) {
+    return sbFetch(`/rest/v1/team_tasks?id=eq.${encodeURIComponent(task.id)}`, {
+      method: "PATCH",
+      useUserToken: true,
+      headers: { Prefer: "return=representation" },
+      body: task,
+    });
+  }
+  return sbFetch("/rest/v1/team_tasks", {
+    method: "POST",
+    useUserToken: true,
+    headers: { Prefer: "return=representation" },
+    body: task,
+  });
+}
+
+export async function fetchTeamMessages(groupId) {
+  return sbFetch(
+    `/rest/v1/team_messages?group_id=eq.${encodeURIComponent(groupId)}&select=*&order=created_at.asc`,
+    { useUserToken: true }
+  );
+}
+
+export async function postTeamMessage(payload) {
+  return sbFetch("/rest/v1/team_messages", {
+    method: "POST",
+    useUserToken: true,
+    headers: { Prefer: "return=representation" },
+    body: payload,
+  });
+}
+
+export async function fetchQuotations() {
+  return sbFetch("/rest/v1/quotations?select=*&order=created_at.desc", {
+    useUserToken: true,
+  });
+}
+
+export async function upsertQuotation(quote) {
+  if (quote.id) {
+    return sbFetch(`/rest/v1/quotations?id=eq.${encodeURIComponent(quote.id)}`, {
+      method: "PATCH",
+      useUserToken: true,
+      headers: { Prefer: "return=representation" },
+      body: { ...quote, updated_at: new Date().toISOString() },
+    });
+  }
+  return sbFetch("/rest/v1/quotations", {
+    method: "POST",
+    useUserToken: true,
+    headers: { Prefer: "return=representation" },
+    body: quote,
+  });
+}
+
+export async function deleteQuotation(id) {
+  return sbFetch(`/rest/v1/quotations?id=eq.${encodeURIComponent(id)}`, {
+    method: "DELETE",
+    useUserToken: true,
+  });
+}

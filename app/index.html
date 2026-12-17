@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SYQORVA Workspace — Team, Attendance &amp; Quotations</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/jpeg" href="/assets/images/syqorva-mark.jpg" />
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+  <meta name="theme-color" content="#071226" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="/app/manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/assets/css/workspace-app.css?v=20261217a" />
+</head>
+<body>
+  <!-- Auth Gate -->
+  <div class="ws-auth-shell" id="ws-auth-screen">
+    <div class="ws-auth-card">
+      <div class="ws-auth-brand">
+        <img src="/assets/images/syqorva-mark.jpg" alt="SYQORVA" class="ws-brand-logo" width="52" height="52" />
+        <div>
+          <span class="ws-brand-title">SYQORVA</span>
+          <span class="ws-brand-sub">BUSINESS WORKSPACE</span>
+        </div>
+      </div>
+
+      <h1>Team &amp; Operations App</h1>
+      <p class="ws-muted">
+        Sign in with your SYQORVA staff or founder account for Attendance, User Management, Team Groups, and Quotations.
+      </p>
+
+      <form id="ws-login-form" class="ws-form">
+        <label class="ws-field">
+          <span>Work Email</span>
+          <input type="email" id="ws-login-email" name="email" placeholder="sakshiydv788@gmail.com" autocomplete="email" required />
+        </label>
+        <label class="ws-field">
+          <span>Password</span>
+          <input type="password" id="ws-login-password" name="password" placeholder="Enter password" autocomplete="current-password" required />
+        </label>
+        <button type="submit" class="ws-btn ws-btn-primary ws-btn-block" id="ws-login-btn">
+          Sign In to Workspace
+        </button>
+        <p class="ws-feedback" id="ws-auth-feedback" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="ws-auth-links">
+        <a href="/client/dashboard/">Client Portal</a>
+        <a href="/">Public Website</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-Staff Redirect Notice (if a client logs in) -->
+  <div class="ws-auth-shell" id="ws-client-notice" hidden>
+    <div class="ws-auth-card">
+      <h2>Staff Workspace Access Required</h2>
+      <p class="ws-muted">
+        Your account is currently registered as a <strong>Client</strong>. Use the Client Portal to view your assigned projects, or ask your Admin to upgrade your workspace role.
+      </p>
+      <div class="ws-row-actions">
+        <a href="/client/dashboard/" class="ws-btn ws-btn-primary">Open Client Portal</a>
+        <button type="button" class="ws-btn ws-btn-ghost" id="ws-client-signout">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Zoho-Style App Shell -->
+  <div class="ws-shell" id="ws-app-shell" hidden>
+    <!-- Top App Bar -->
+    <header class="ws-topbar">
+      <div class="ws-topbar-left">
+        <img src="/assets/images/syqorva-mark.jpg" alt="SYQORVA" class="ws-topbar-logo" width="36" height="36" />
+        <div>
+          <span class="ws-topbar-name">SYQORVA Workspace</span>
+          <span class="ws-topbar-user" id="ws-user-meta">Loading...</span>
+        </div>
+      </div>
+
+      <div class="ws-topbar-right">
+        <span class="ws-punch-pill" id="ws-top-punch-pill">Off Shift</span>
+        <button type="button" class="ws-icon-btn" id="ws-theme-btn" title="Switch Theme">Light</button>
+        <button type="button" class="ws-icon-btn" id="ws-refresh-btn" title="Sync Data">Sync</button>
+        <button type="button" class="ws-icon-btn ws-btn-danger-soft" id="ws-signout-btn">Logout</button>
+      </div>
+    </header>
+
+    <!-- Desktop Sidebar + Mobile Bottom Tab Bar -->
+    <nav class="ws-nav" id="ws-nav" aria-label="Workspace Modules">
+      <button type="button" class="ws-nav-item is-active" data-ws-tab="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="3" width="8" height="5" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="10" width="8" height="11" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span>Home</span>
+      </button>
+      <button type="button" class="ws-nav-item" data-ws-tab="attendance">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>Attendance</span>
+      </button>
+      <button type="button" class="ws-nav-item" data-ws-tab="groups">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16 18v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="7" r="3.5" stroke="currentColor" stroke-width="1.8"/><path d="M22 18v-1a3.5 3.5 0 0 0-2.8-3.4M16.5 3.8a3.5 3.5 0 0 1 0 6.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>Teams</span>
+      </button>
+      <button type="button" class="ws-nav-item" data-ws-tab="quotations">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="1.8"/><path d="M14 2v6h6M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>Quotes</span>
+      </button>
+      <button type="button" class="ws-nav-item" data-ws-tab="users">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4 20c0-3.3 3.6-5.5 8-5.5s8 2.2 8 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>Users</span>
+      </button>
+      <button type="button" class="ws-nav-item" data-ws-tab="crm">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>CRM</span>
+      </button>
+    </nav>
+
+    <!-- Main Content Viewport -->
+    <main class="ws-main">
+      <!-- 1. DASHBOARD VIEW -->
+      <section class="ws-view" data-ws-view="dashboard">
+        <div class="ws-page-head">
+          <div>
+            <h2>Good Day, <span id="ws-greet-name">Team</span></h2>
+            <p class="ws-muted" id="ws-today-date">--</p>
+          </div>
+        </div>
+
+        <!-- Check-In / Check-Out Attendance Hero Card -->
+        <div class="ws-card ws-punch-card">
+          <div class="ws-punch-left">
+            <span class="ws-kicker">Daily Attendance</span>
+            <h3 id="ws-punch-headline">Ready to Check In</h3>
+            <p class="ws-muted" id="ws-punch-subtext">Record your check-in time and work mode.</p>
+            <div class="ws-punch-timer" id="ws-punch-timer">00:00:00</div>
+          </div>
+
+          <div class="ws-punch-controls">
+            <select id="ws-work-mode" class="ws-input">
+              <option value="Office">Office</option>
+              <option value="Remote">Remote</option>
+              <option value="Client Site">Client Site</option>
+            </select>
+            <input type="text" id="ws-punch-note" class="ws-input" placeholder="Today's focus or location note" />
+            <button type="button" class="ws-btn ws-btn-primary ws-btn-block" id="ws-punch-btn">
+              Check In
+            </button>
+          </div>
+        </div>
+
+        <!-- Real-Time KPI Summary -->
+        <div class="ws-kpi-grid">
+          <div class="ws-kpi ws-card"><span class="ws-kpi-label">Present Today</span><strong id="kpi-present">0</strong></div>
+          <div class="ws-kpi ws-card"><span class="ws-kpi-label">Team Members</span><strong id="kpi-staff">0</strong></div>
+          <div class="ws-kpi ws-card"><span class="ws-kpi-label">Open Tasks</span><strong id="kpi-tasks">0</strong></div>
+          <div class="ws-kpi ws-card"><span class="ws-kpi-label">Quotations</span><strong id="kpi-quotes">0</strong></div>
+          <div class="ws-kpi ws-card"><span class="ws-kpi-label">Pending Leaves</span><strong id="kpi-leaves">0</strong></div>
+          <div class="ws-kpi ws-card"><span class="ws-kpi-label">Enquiries</span><strong id="kpi-enquiries">0</strong></div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="ws-card">
+          <h3>Quick Actions</h3>
+          <div class="ws-quick-grid">
+            <button type="button" class="ws-quick-btn" data-jump-tab="attendance">Apply Leave / View Logs</button>
+            <button type="button" class="ws-quick-btn" data-jump-tab="groups">Team Group Chat &amp; Tasks</button>
+            <button type="button" class="ws-quick-btn" data-jump-tab="quotations">Create Client Quotation</button>
+            <button type="button" class="ws-quick-btn" data-jump-tab="users">Manage Users &amp; Staff</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ATTENDANCE & LEAVES VIEW -->
+      <section class="ws-view" data-ws-view="attendance" hidden>
+        <div class="ws-page-head">
+          <div>
+            <h2>Attendance &amp; Leave Tracker</h2>
+            <p class="ws-muted">Daily check-ins, team presence, and leave approvals.</p>
+          </div>
+        </div>
+
+        <div class="ws-subtabs">
+          <button type="button" class="ws-subtab is-active" data-att-panel="logs">Attendance Logs</button>
+          <button type="button" class="ws-subtab" data-att-panel="leaves">Leave Requests</button>
+        </div>
+
+        <div id="att-panel-logs">
+          <div class="ws-card">
+            <div class="ws-card-head">
+              <h3>Team Attendance Register</h3>
+              <input type="date" id="att-filter-date" class="ws-input ws-input-sm" />
+            </div>
+            <div id="ws-attendance-list" class="ws-list"></div>
+          </div>
+        </div>
+
+        <div id="att-panel-leaves" hidden>
+          <div class="ws-split">
+            <form id="ws-leave-form" class="ws-card ws-form">
+              <h3>Apply for Leave / WFH</h3>
+              <label class="ws-field">
+                <span>Leave Type</span>
+                <select name="leaveType" required>
+                  <option value="Casual Leave">Casual Leave</option>
+                  <option value="Sick Leave">Sick Leave</option>
+                  <option value="Paid Leave">Paid Leave</option>
+                  <option value="Work From Home">Work From Home</option>
+                </select>
+              </label>
+              <div class="ws-grid-2">
+                <label class="ws-field">
+                  <span>From Date</span>
+                  <input type="date" name="startDate" required />
+                </label>
+                <label class="ws-field">
+                  <span>To Date</span>
+                  <input type="date" name="endDate" required />
+                </label>
+              </div>
+              <label class="ws-field">
+                <span>Reason</span>
+                <textarea name="reason" rows="2" placeholder="Brief reason..." required></textarea>
+              </label>
+              <button type="submit" class="ws-btn ws-btn-primary">Submit Leave Request</button>
+            </form>
+
+            <div class="ws-card">
+              <h3>Leave Requests</h3>
+              <div id="ws-leaves-list" class="ws-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. TEAM GROUPS, TASKS & CHAT VIEW -->
+      <section class="ws-view" data-ws-view="groups" hidden>
+        <div class="ws-page-head">
+          <div>
+            <h2>Team Groups &amp; Collaboration</h2>
+            <p class="ws-muted">Department channels, group members, tasks, and team chat.</p>
+          </div>
+        </div>
+
+        <div class="ws-split">
+          <!-- Left: Group Directory & Create Group (Admin) -->
+          <div class="ws-stack">
+            <form id="ws-group-form" class="ws-card ws-form" data-admin-only>
+              <h3>Create Team Group</h3>
+              <label class="ws-field">
+                <span>Group Name</span>
+                <input type="text" name="name" placeholder="e.g. Web & App Dev Team" required />
+              </label>
+              <div class="ws-grid-2">
+                <label class="ws-field">
+                  <span>Department</span>
+                  <select name="department">
+                    <option value="Engineering">Engineering</option>
+                    <option value="Design & UI/UX">Design &amp; UI/UX</option>
+                    <option value="Sales & Client Relations">Sales &amp; Client Relations</option>
+                    <option value="Marketing & SEO">Marketing &amp; SEO</option>
+                    <option value="Operations">Operations</option>
+                  </select>
+                </label>
+                <label class="ws-field">
+                  <span>Description</span>
+                  <input type="text" name="description" placeholder="Group purpose" />
+                </label>
+              </div>
+              <button type="submit" class="ws-btn ws-btn-primary">Create Group</button>
+            </form>
+
+            <div class="ws-card">
+              <h3>Groups</h3>
+              <div id="ws-groups-list" class="ws-list"></div>
+            </div>
+          </div>
+
+          <!-- Right: Active Group Workspace -->
+          <div class="ws-card" id="ws-active-group-panel">
+            <div class="ws-card-head">
+              <div>
+                <h3 id="ws-active-group-title">Select a Team Group</h3>
+                <p class="ws-muted" id="ws-active-group-desc">Choose a group to view members, tasks, and chat.</p>
+              </div>
+            </div>
+
+            <div id="ws-group-workspace-body" hidden>
+              <!-- Members Row + Assign Member (Admin) -->
+              <div class="ws-section-box">
+                <div class="ws-card-head">
+                  <strong>Members</strong>
+                </div>
+                <div id="ws-group-members-chips" class="ws-chips"></div>
+                <form id="ws-add-member-form" class="ws-inline-form" data-admin-only>
+                  <select id="ws-member-select" name="userId" required></select>
+                  <select name="memberRole">
+                    <option value="Member">Member</option>
+                    <option value="Lead">Lead</option>
+                  </select>
+                  <button type="submit" class="ws-btn ws-btn-primary">Add Member</button>
+                </form>
+              </div>
+
+              <!-- Group Tasks -->
+              <div class="ws-section-box">
+                <strong>Group Tasks</strong>
+                <form id="ws-task-form" class="ws-inline-form">
+                  <input type="text" name="title" placeholder="New task title..." required />
+                  <select id="ws-task-assignee" name="assignedTo"></select>
+                  <select name="priority">
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                    <option value="Urgent">Urgent</option>
+                    <option value="Low">Low</option>
+                  </select>
+                  <input type="date" name="dueDate" />
+                  <button type="submit" class="ws-btn ws-btn-primary">Add Task</button>
+                </form>
+                <div id="ws-group-tasks-list" class="ws-list"></div>
+              </div>
+
+              <!-- Group Chat -->
+              <div class="ws-section-box">
+                <strong>Group Chat</strong>
+                <div id="ws-group-chat-list" class="ws-chat-feed"></div>
+                <form id="ws-chat-form" class="ws-inline-form">
+                  <input type="text" id="ws-chat-input" name="message" placeholder="Message your team group..." autocomplete="off" required />
+                  <button type="submit" class="ws-btn ws-btn-primary">Send</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. USER & EMPLOYEE MANAGEMENT SYSTEM -->
+      <section class="ws-view" data-ws-view="users" hidden>
+        <div class="ws-page-head">
+          <div>
+            <h2>User &amp; Employee Management</h2>
+            <p class="ws-muted">Manage staff roles, departments, client accounts, and access status.</p>
+          </div>
+          <input type="search" id="ws-user-search" class="ws-input ws-input-sm" placeholder="Search name or email..." />
+        </div>
+
+        <div class="ws-split">
+          <form id="ws-create-user-form" class="ws-card ws-form" data-admin-only>
+            <h3>Add Employee / User</h3>
+            <p class="ws-muted">Creates a verified login account cleanly without signing you out.</p>
+            <div class="ws-grid-2">
+              <label class="ws-field">
+                <span>Full Name</span>
+                <input type="text" name="fullName" placeholder="Employee name" required />
+              </label>
+              <label class="ws-field">
+                <span>Email</span>
+                <input type="email" name="email" placeholder="staff@company.com" required />
+              </label>
+            </div>
+            <div class="ws-grid-2">
+              <label class="ws-field">
+                <span>Temporary Password</span>
+                <input type="password" name="password" minlength="6" placeholder="Min 6 characters" required />
+              </label>
+              <label class="ws-field">
+                <span>Phone</span>
+                <input type="tel" name="phone" placeholder="+91 ..." />
+              </label>
+            </div>
+            <div class="ws-grid-3">
+              <label class="ws-field">
+                <span>Role</span>
+                <select name="role">
+                  <option value="employee">Employee</option>
+                  <option value="admin">Admin</option>
+                  <option value="client">Client</option>
+                </select>
+              </label>
+              <label class="ws-field">
+                <span>Department</span>
+                <input type="text" name="department" placeholder="Engineering" />
+              </label>
+              <label class="ws-field">
+                <span>Designation</span>
+                <input type="text" name="designation" placeholder="Web Developer" />
+              </label>
+            </div>
+            <div class="ws-grid-2">
+              <label class="ws-field">
+                <span>Employee Code</span>
+                <input type="text" name="employeeCode" placeholder="e.g. SYQ-EMP-01" />
+              </label>
+              <label class="ws-field">
+                <span>Joining Date</span>
+                <input type="date" name="joiningDate" />
+              </label>
+            </div>
+            <button type="submit" class="ws-btn ws-btn-primary">Create User Account</button>
+          </form>
+
+          <div class="ws-card">
+            <h3>Directory (<span id="ws-user-count">0</span>)</h3>
+            <div id="ws-users-list" class="ws-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. QUOTATION BUILDER & PRINTABLE PDF VIEW -->
+      <section class="ws-view" data-ws-view="quotations" hidden>
+        <div class="ws-page-head">
+          <div>
+            <h2>Quotation Management</h2>
+            <p class="ws-muted">Create itemized client quotations, print/save PDF, and share on WhatsApp.</p>
+          </div>
+        </div>
+
+        <div class="ws-split">
+          <form id="ws-quote-form" class="ws-card ws-form">
+            <h3 id="ws-quote-form-title">New Quotation</h3>
+            <input type="hidden" id="ws-quote-id" name="id" />
+            <div class="ws-grid-2">
+              <label class="ws-field">
+                <span>Quote Number</span>
+                <input type="text" id="ws-quote-number" name="quoteNumber" required />
+              </label>
+              <label class="ws-field">
+                <span>Status</span>
+                <select id="ws-quote-status" name="status">
+                  <option value="Draft">Draft</option>
+                  <option value="Sent">Sent</option>
+                  <option value="Approved">Approved</option>
+                  <option value="Rejected">Rejected</option>
+                  <option value="Converted">Converted</option>
+                </select>
+              </label>
+            </div>
+            <div class="ws-grid-2">
+              <label class="ws-field">
+                <span>Client Name</span>
+                <input type="text" id="ws-quote-client" name="clientName" placeholder="Client full name" required />
+              </label>
+              <label class="ws-field">
+                <span>Company Name</span>
+                <input type="text" id="ws-quote-company" name="companyName" placeholder="Business / Org" />
+              </label>
+            </div>
+            <div class="ws-grid-2">
+              <label class="ws-field">
+                <span>Client Phone / WhatsApp</span>
+                <input type="tel" id="ws-quote-phone" name="clientPhone" placeholder="+91 ..." />
+              </label>
+              <label class="ws-field">
+                <span>Client Email</span>
+                <input type="email" id="ws-quote-email" name="clientEmail" placeholder="client@company.com" />
+              </label>
+            </div>
+            <div class="ws-grid-3">
+              <label class="ws-field">
+                <span>Issue Date</span>
+                <input type="date" id="ws-quote-issue" name="issueDate" required />
+              </label>
+              <label class="ws-field">
+                <span>Valid Until</span>
+                <input type="date" id="ws-quote-valid" name="validUntil" />
+              </label>
+              <label class="ws-field">
+                <span>Currency</span>
+                <select id="ws-quote-currency" name="currency">
+                  <option value="INR">INR (&#8377;)</option>
+                  <option value="USD">USD ($)</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="ws-section-box">
+              <div class="ws-card-head">
+                <strong>Line Items</strong>
+                <button type="button" class="ws-btn ws-btn-ghost ws-btn-sm" id="ws-add-item-btn">+ Add Item</button>
+              </div>
+              <div id="ws-quote-items-wrap" class="ws-list"></div>
+            </div>
+
+            <div class="ws-grid-2">
+              <label class="ws-field">
+                <span>GST / Tax (%)</span>
+                <input type="number" id="ws-quote-tax" name="taxPercent" min="0" step="0.5" value="0" />
+              </label>
+              <label class="ws-field">
+                <span>Discount Amount</span>
+                <input type="number" id="ws-quote-discount" name="discountAmount" min="0" step="1" value="0" />
+              </label>
+            </div>
+
+            <div class="ws-quote-totals">
+              <div><span>Subtotal:</span><strong id="ws-calc-subtotal">0</strong></div>
+              <div><span>Total:</span><strong id="ws-calc-total">0</strong></div>
+            </div>
+
+            <label class="ws-field">
+              <span>Notes &amp; Payment Terms</span>
+              <textarea id="ws-quote-notes" name="notes" rows="2" placeholder="Timeline, milestones, terms..."></textarea>
+            </label>
+
+            <div class="ws-row-actions">
+              <button type="submit" class="ws-btn ws-btn-primary">Save Quotation</button>
+              <button type="button" class="ws-btn ws-btn-ghost" id="ws-quote-reset-btn">New Quote</button>
+            </div>
+          </form>
+
+          <div class="ws-card">
+            <h3>Saved Quotations</h3>
+            <div id="ws-quotes-list" class="ws-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. CRM ENQUIRIES & CLIENT PROJECTS SHORTCUT -->
+      <section class="ws-view" data-ws-view="crm" hidden>
+        <div class="ws-page-head">
+          <div>
+            <h2>Client Enquiries &amp; Active Projects</h2>
+            <p class="ws-muted">Live leads and projects synced from your SYQORVA website.</p>
+          </div>
+          <a href="/admin/" class="ws-btn ws-btn-ghost">Full Web Admin</a>
+        </div>
+
+        <div class="ws-split">
+          <div class="ws-card">
+            <h3>Recent Enquiries</h3>
+            <div id="ws-crm-enquiries" class="ws-list"></div>
+          </div>
+          <div class="ws-card">
+            <h3>Projects</h3>
+            <div id="ws-crm-projects" class="ws-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Printable Branded Quotation Modal -->
+  <div class="ws-modal-backdrop" id="ws-quote-modal" hidden>
+    <div class="ws-modal">
+      <div class="ws-modal-actions no-print">
+        <button type="button" class="ws-btn ws-btn-primary" id="ws-print-quote-btn">Print / Save PDF</button>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="ws-btn ws-btn-whatsapp" id="ws-share-quote-wa">Share on WhatsApp</a>
+        <button type="button" class="ws-btn ws-btn-ghost" id="ws-close-quote-modal">Close</button>
+      </div>
+      <div id="ws-printable-sheet" class="ws-print-sheet"></div>
+    </div>
+  </div>
+
+  <div class="ws-toast-box" id="ws-toast-box" aria-live="polite"></div>
+
+  <script type="module" src="/assets/js/workspace-app.js?v=20261217a"></script>
+</body>
+</html>

@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /client/
+Disallow: /app/
 
 Sitemap: https://syqorva-technologies.vercel.app/sitemap.xml
