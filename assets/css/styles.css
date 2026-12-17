@@ -2993,3 +2993,69 @@ main {
     inline-size: auto;
   }
 }
+
+.pwa-install-btn {
+  background: linear-gradient(135deg, rgba(0, 102, 255, 0.28), rgba(0, 216, 255, 0.18));
+  border-color: rgba(0, 216, 255, 0.55);
+  color: var(--ink-primary);
+}
+
+.mobile-app-bar {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  body.has-mobile-app-bar {
+    padding-block-end: calc(4.8rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .mobile-app-bar {
+    position: fixed;
+    inset-inline: 0.6rem;
+    inset-block-end: calc(0.55rem + env(safe-area-inset-bottom, 0px));
+    z-index: 48;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.25rem;
+    padding: 0.42rem 0.5rem;
+    border-radius: 1.15rem;
+    background: var(--glass-strong);
+    border: 1px solid rgba(0, 216, 255, 0.28);
+    box-shadow: 0 12px 32px rgba(2, 8, 24, 0.52);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+
+  .mobile-app-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.18rem;
+    padding: 0.35rem 0.2rem;
+    border-radius: 0.85rem;
+    color: var(--ink-secondary);
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 180ms ease, color 180ms ease;
+  }
+
+  .mobile-app-link svg {
+    inline-size: 1.15rem;
+    block-size: 1.15rem;
+  }
+
+  .mobile-app-link.is-active {
+    color: var(--cyan-300);
+    background: rgba(0, 148, 255, 0.2);
+  }
+
+  .floating-dock {
+    inset-block-end: calc(5.2rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .ai-panel {
+    inset-block-end: calc(8.8rem + env(safe-area-inset-bottom, 0px));
+  }
+}

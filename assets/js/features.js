@@ -1076,4 +1076,119 @@ export function initPublicForms() {
   }
 }
 
+export function initPwaAppExperience() {
+  const isCapacitor = Boolean(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  const isStandalone =
+    window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true ||
+    isCapacitor;
+
+  if ("serviceWorker" in navigator && !isCapacitor) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/sw.js").catch(() => null);
+    });
+  }
+
+  // Mobile bottom app navigation bar
+  if (!document.getElementById("mobile-app-bar")) {
+    const path = window.location.pathname;
+    const navItems = [
+      {
+        href: "/",
+        label: "Home",
+        active: path === "/" || path === "/index.html",
+        svg: '<path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+      },
+      {
+        href: "/services/",
+        label: "Services",
+        active: path.startsWith("/services"),
+        svg: '<rect x="3" y="3" width="7.5" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.8"/>',
+      },
+      {
+        href: "/portfolio/",
+        label: "Portfolio",
+        active: path.startsWith("/portfolio"),
+        svg: '<rect x="3" y="6" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="currentColor" stroke-width="1.8"/>',
+      },
+      {
+        href: "/client/dashboard/",
+        label: "Portal",
+        active: path.startsWith("/client"),
+        svg: '<circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.8"/><path d="M5 20a7 7 0 0 1 14 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+      },
+    ];
+
+    const bar = document.createElement("nav");
+    bar.id = "mobile-app-bar";
+    bar.className = "mobile-app-bar";
+    bar.setAttribute("aria-label", "Mobile quick app navigation");
+
+    navItems.forEach((item) => {
+      const a = document.createElement("a");
+      a.href = item.href;
+      a.className = `mobile-app-link${item.active ? " is-active" : ""}`;
+      if (item.active) a.setAttribute("aria-current", "page");
+      a.innerHTML = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">${item.svg}</svg><span>${item.label}</span>`;
+      bar.appendChild(a);
+    });
+
+    document.body.appendChild(bar);
+    document.body.classList.add("has-mobile-app-bar");
+  }
+
+  // Install App CTA when running in mobile/desktop browser (hidden when already installed)
+  if (isStandalone) return;
+
+  let deferredPrompt = null;
+  const controls = document.querySelector(".header-controls");
+  if (!controls || document.getElementById("pwa-install-btn")) return;
+
+  const installBtn = document.createElement("button");
+  installBtn.type = "button";
+  installBtn.id = "pwa-install-btn";
+  installBtn.className = "icon-pill-btn pwa-install-btn";
+  installBtn.textContent = "Install App";
+  installBtn.title = "Install SYQORVA App";
+
+  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  installBtn.hidden = !isIos;
+
+  const navToggle = controls.querySelector(".nav-toggle");
+  if (navToggle) {
+    controls.insertBefore(installBtn, navToggle);
+  } else {
+    controls.appendChild(installBtn);
+  }
+
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredPrompt = event;
+    installBtn.hidden = false;
+  });
+
+  window.addEventListener("appinstalled", () => {
+    deferredPrompt = null;
+    installBtn.hidden = true;
+    showToast("SYQORVA App installed successfully.", "success");
+  });
+
+  installBtn.addEventListener("click", async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const choice = await deferredPrompt.userChoice.catch(() => null);
+      deferredPrompt = null;
+      if (choice && choice.outcome === "accepted") {
+        installBtn.hidden = true;
+      }
+      return;
+    }
+    if (isIos) {
+      showToast("iPhone: Tap Share icon and choose 'Add to Home Screen'.", "info");
+    } else {
+      showToast("Open browser menu and select 'Install app' / 'Add to Home screen'.", "info");
+    }
+  });
+}
+
 export { PORTFOLIO_CATALOG, SERVICES_CATALOG };

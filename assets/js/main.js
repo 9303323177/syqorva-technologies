@@ -12,6 +12,7 @@ import {
   initCostCalculator,
   initLanguageToggle,
   initPublicForms,
+  initPwaAppExperience,
   initThemeToggle,
   prefersReducedMotion,
   safeViewTransition,
@@ -418,16 +419,6 @@ async function renderPortfolioSection() {
   applyFilter("all");
 }
 
-function registerServiceWorker() {
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js").catch(() => {
-        // Ignore SW registration failures on unsupported protocols
-      });
-    });
-  }
-}
-
 document.addEventListener("DOMContentLoaded", async () => {
   initThemeToggle();
   initLanguageToggle();
@@ -442,13 +433,13 @@ document.addEventListener("DOMContentLoaded", async () => {
   initCareersPortal();
   initPublicForms();
   initChatbot();
+  initPwaAppExperience();
   initScrollProgressBar();
   initScrollReveals();
   initOrbParallax();
   initCardTiltAndSpotlight();
   initUniverseBackgroundLazy();
   initHeroGlobeLazy();
-  registerServiceWorker();
 
   const yearEl = document.getElementById("current-year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());

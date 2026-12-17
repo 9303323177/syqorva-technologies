@@ -6,6 +6,7 @@
 import {
   initChatbot,
   initLanguageToggle,
+  initPwaAppExperience,
   initThemeToggle,
   prefersReducedMotion,
 } from "./features.js?v=20261213b";
@@ -189,6 +190,7 @@ export function initSharedPageChrome() {
   initScrollReveals();
   initCardTiltAndSpotlight();
   initChatbot();
+  initPwaAppExperience();
   initUniverseBackgroundLazy();
 
   const yearEl = document.getElementById("current-year");

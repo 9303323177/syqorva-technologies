@@ -1,6 +1,8 @@
-const CACHE_NAME = "syqorva-shell-v13";
+const CACHE_NAME = "syqorva-shell-v14";
 const PRECACHE_ASSETS = [
   "/assets/images/syqorva-mark.jpg",
+  "/assets/images/icon-192.png",
+  "/assets/images/icon-512.png",
 ];
 
 self.addEventListener("install", (event) => {
