@@ -2,7 +2,15 @@
   "name": "syqorva-technologies",
   "private": true,
   "type": "module",
+  "scripts": {
+    "build:mobile": "node scripts/build-mobile.mjs"
+  },
   "dependencies": {
     "three": "0.170.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/cli": "^8.7.1",
+    "@capacitor/core": "^9.2.0"
   }
 }

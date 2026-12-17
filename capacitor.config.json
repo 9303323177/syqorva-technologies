@@ -1,0 +1,12 @@
+{
+  "appId": "com.syqorva.technologies",
+  "appName": "SYQORVA",
+  "webDir": "mobile-www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#040b18"
+  }
+}

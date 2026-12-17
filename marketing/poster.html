@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SYQORVA TECHNOLOGIES — Promotional Poster</title>
+  <style>
+    @font-face {
+      font-family: 'Outfit';
+      src: url('./assets/fonts/outfit-700.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Outfit';
+      src: url('./assets/fonts/outfit-800.woff2') format('woff2');
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Poppins';
+      src: url('./assets/fonts/poppins-500.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Poppins';
+      src: url('./assets/fonts/poppins-600.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Poppins';
+      src: url('./assets/fonts/poppins-700.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @page {
+      size: 1080px 1350px;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --navy-950: #030916;
+      --navy-900: #061229;
+      --navy-850: #0a1b3d;
+      --blue-600: #0066ff;
+      --cyan-400: #00e5ff;
+      --cyan-300: #67f0ff;
+      --ink-white: #ffffff;
+      --ink-muted: #cbd5e1;
+      --ink-soft: #94a3b8;
+      --font-head: 'Outfit', 'Segoe UI', system-ui, sans-serif;
+      --font-body: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+    }
+
+    html, body {
+      width: 1080px;
+      height: 1350px;
+      background: var(--navy-950);
+      font-family: var(--font-body);
+      color: var(--ink-white);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      overflow: hidden;
+    }
+
+    .poster {
+      position: relative;
+      width: 1080px;
+      height: 1350px;
+      background:
+        radial-gradient(circle at 86% 24%, rgba(0, 229, 255, 0.16) 0%, transparent 44%),
+        radial-gradient(circle at 12% 70%, rgba(0, 102, 255, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 55% 96%, rgba(0, 184, 230, 0.14) 0%, transparent 40%),
+        linear-gradient(168deg, #030916 0%, #06132b 50%, #081a3d 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    /* Subtle Tech Grid Overlay */
+    .grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 229, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.045) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(circle at 50% 48%, rgba(0,0,0,0.9) 35%, transparent 95%);
+      pointer-events: none;
+    }
+
+    /* Top Architectural White Header for Seamless Logo Integration */
+    .top-header-wrap {
+      position: relative;
+      z-index: 3;
+      background: #ffffff;
+      padding: 26px 52px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 5px solid transparent;
+      border-image: linear-gradient(90deg, #0066ff 0%, #00e5ff 55%, #0066ff 100%) 1;
+      box-shadow: 0 14px 40px rgba(0, 102, 255, 0.22);
+    }
+
+    .top-logo-box {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .top-logo-box img {
+      height: 118px;
+      width: auto;
+      display: block;
+    }
+
+    .top-right-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .intro-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #040b18 0%, #0b224f 100%);
+      color: #ffffff;
+      font-family: var(--font-head);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 20px rgba(4, 11, 24, 0.22);
+    }
+
+    .intro-pill .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #00e5ff;
+      box-shadow: 0 0 10px #00e5ff;
+    }
+
+    .collab-tag {
+      font-size: 15px;
+      font-weight: 600;
+      color: #0b224f;
+      letter-spacing: 0.01em;
+    }
+
+    .collab-tag span {
+      color: #0066ff;
+      font-weight: 700;
+    }
+
+    /* Main Content Container */
+    .main-body {
+      position: relative;
+      z-index: 2;
+      padding: 36px 52px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      flex: 1;
+    }
+
+    /* Hero Section */
+    .hero-block {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-head);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cyan-400);
+    }
+
+    .hero-eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0066ff, #00e5ff);
+    }
+
+    .hero-title {
+      font-family: var(--font-head);
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .hero-title .accent {
+      background: linear-gradient(95deg, #38bdf8 0%, #00e5ff 50%, #67f0ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 19px;
+      line-height: 1.48;
+      color: var(--ink-muted);
+      max-width: 920px;
+      font-weight: 400;
+    }
+
+    /* Services Section */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: var(--font-head);
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-title-bar {
+      width: 6px;
+      height: 22px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #00e5ff, #0066ff);
+    }
+
+    .audience-chip {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--cyan-300);
+      background: rgba(0, 184, 230, 0.12);
+      border: 1px solid rgba(0, 229, 255, 0.28);
+      padding: 6px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .service-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 21px 22px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(13, 33, 74, 0.78), rgba(6, 17, 40, 0.88));
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      box-shadow: 0 10px 26px rgba(2, 8, 22, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .service-icon {
+      flex-shrink: 0;
+      width: 50px;
+      height: 50px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, rgba(0, 102, 255, 0.26), rgba(0, 229, 255, 0.16));
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #00e5ff;
+    }
+
+    .service-icon svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .service-info h3 {
+      font-family: var(--font-head);
+      font-size: 19px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 3px;
+      letter-spacing: -0.01em;
+    }
+
+    .service-info p {
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      line-height: 1.35;
+    }
+
+    /* Project Idea CTA Banner */
+    .cta-banner {
+      position: relative;
+      border-radius: 20px;
+      padding: 26px 30px;
+      background: linear-gradient(125deg, rgba(0, 102, 255, 0.26) 0%, rgba(10, 28, 66, 0.92) 55%, rgba(0, 184, 230, 0.2) 100%);
+      border: 1.5px solid rgba(0, 229, 255, 0.4);
+      box-shadow: 0 16px 38px rgba(0, 102, 255, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .cta-left {
+      flex: 1;
+    }
+
+    .cta-kicker {
+      font-family: var(--font-head);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan-400);
+      margin-bottom: 5px;
+    }
+
+    .cta-headline {
+      font-family: var(--font-head);
+      font-size: 26px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+
+    .cta-desc {
+      font-size: 15px;
+      color: var(--ink-muted);
+      line-height: 1.42;
+    }
+
+    .cta-badge {
+      flex-shrink: 0;
+      padding: 15px 24px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0066ff 0%, #00b8e6 100%);
+      color: #ffffff;
+      text-align: center;
+      box-shadow: 0 10px 26px rgba(0, 184, 230, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .cta-badge-main {
+      font-family: var(--font-head);
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      display: block;
+    }
+
+    .cta-badge-sub {
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0.92;
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Footer Contact + QR Section */
+    .poster-footer {
+      position: relative;
+      z-index: 3;
+      margin: 0 52px 26px;
+      padding: 20px 26px;
+      border-radius: 20px;
+      background: rgba(4, 11, 24, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .contact-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(0, 102, 255, 0.18);
+      border: 1px solid rgba(0, 229, 255, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cyan-400);
+      flex-shrink: 0;
+    }
+
+    .contact-icon svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .contact-text-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .contact-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .contact-value {
+      font-family: var(--font-head);
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.01em;
+    }
+
+    .contact-value.url {
+      color: var(--cyan-300);
+      font-size: 17px;
+    }
+
+    .qr-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #ffffff;
+      padding: 10px 14px 10px 10px;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0, 229, 255, 0.18);
+      flex-shrink: 0;
+    }
+
+    .qr-card img {
+      width: 104px;
+      height: 104px;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .qr-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-width: 115px;
+    }
+
+    .qr-meta strong {
+      font-family: var(--font-head);
+      font-size: 14px;
+      font-weight: 800;
+      color: #040b18;
+      line-height: 1.2;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .qr-meta span {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #334155;
+      line-height: 1.3;
+    }
+
+    /* Bottom Tagline Strip */
+    .bottom-strip {
+      position: relative;
+      z-index: 3;
+      background: linear-gradient(90deg, #004ecc 0%, #0088d1 50%, #004ecc 100%);
+      padding: 13px 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-head);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #ffffff;
+    }
+
+    .bottom-strip .tagline {
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: #e0f7ff;
+    }
+  </style>
+</head>
+<body>
+  <div class="poster">
+    <div class="grid-overlay"></div>
+
+    <!-- Top White Architectural Header with Uploaded Logo -->
+    <header class="top-header-wrap">
+      <div class="top-logo-box">
+        <img src="./assets/syqorva-logo-trimmed.png" alt="SYQORVA TECHNOLOGIES Logo" />
+      </div>
+      <div class="top-right-meta">
+        <div class="intro-pill">
+          <span class="dot"></span>
+          <span>Introducing SYQORVA TECHNOLOGIES</span>
+        </div>
+        <div class="collab-tag">
+          <span>Open</span> for New Projects &amp; Business Collaborations
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-body">
+      <!-- Hero Headline -->
+      <section class="hero-block">
+        <div class="hero-eyebrow">Smart • Innovative • Reliable</div>
+        <h1 class="hero-title">
+          Turning Ideas Into <span class="accent">Digital Solutions!</span>
+        </h1>
+        <p class="hero-sub">
+          Looking to build a professional website, mobile application or custom software for your business?
+          We help startups, small businesses &amp; established companies turn ideas into reality.
+        </p>
+      </section>
+
+      <!-- Services Grid -->
+      <section>
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="section-title-bar"></span>
+            Our Services
+          </h2>
+          <span class="audience-chip">Startups • Small Businesses • Enterprises</span>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9.5" />
+                <path d="M2.8 9.5h18.4M2.8 14.5h18.4M12 2.5a14.5 14.5 0 0 1 0 19M12 2.5a14.5 14.5 0 0 0 0 19" />
+              </svg>
+            </div>
+            <div class="service-info">
+              <h3>Website Development</h3>
+              <p>Fast, responsive, SEO-ready websites &amp; web platforms</p>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6.5" y="2.5" width="11" height="19" rx="2.4" />
+                <path d="M10.5 18h3M9.5 6h5" />
+              </svg>
+            </div>
+            <div class="service-info">
+              <h3>Mobile App Development</h3>
+              <p>Android, iOS &amp; cross-platform mobile applications</p>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5.5l-3 13" />
+              </svg>
+            </div>
+            <div class="service-info">
+              <h3>Custom Software Development</h3>
+              <p>Tailored CRM, ERP, billing &amp; business software</p>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="7" width="16" height="12" rx="3" />
+                <path d="M12 3v4M9 13h.01M15 13h.01M9.5 16h5" />
+              </svg>
+            </div>
+            <div class="service-info">
+              <h3>AI &amp; Business Automation</h3>
+              <p>AI chatbots, smart workflows &amp; process automation</p>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.8 10.65c.65.54 1.1 1.3 1.25 2.15h5.1c.15-.85.6-1.61 1.25-2.15A6 6 0 0 0 12 3z" />
+              </svg>
+            </div>
+            <div class="service-info">
+              <h3>IT Consulting</h3>
+              <p>Tech strategy, cloud architecture &amp; digital roadmap</p>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 17l6-6 4 4 8-8" />
+                <path d="M15 7h6v6" />
+              </svg>
+            </div>
+            <div class="service-info">
+              <h3>Digital Marketing</h3>
+              <p>Brand growth, SEO &amp; result-driven online reach</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Have a Project Idea CTA -->
+      <section class="cta-banner">
+        <div class="cta-left">
+          <div class="cta-kicker">Have a Project Idea?</div>
+          <div class="cta-headline">Let's Build Something Amazing Together!</div>
+          <p class="cta-desc">
+            Want to build a website, develop an app, create custom CRM/software or automate your business?
+            Reach out today to discuss your requirements.
+          </p>
+        </div>
+        <div class="cta-badge">
+          <span class="cta-badge-main">DM US NOW!</span>
+          <span class="cta-badge-sub">Free Project Discussion</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Contact + QR Footer -->
+    <footer class="poster-footer">
+      <div class="contact-list">
+        <a class="contact-item" href="tel:+919303323177" style="text-decoration:none;color:inherit;">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+          </div>
+          <div class="contact-text-group">
+            <span class="contact-label">Call / WhatsApp</span>
+            <span class="contact-value">+91 9303323177</span>
+          </div>
+        </a>
+
+        <a class="contact-item" href="mailto:sakshiydv788@gmail.com" style="text-decoration:none;color:inherit;">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m3 7 9 6 9-6" />
+            </svg>
+          </div>
+          <div class="contact-text-group">
+            <span class="contact-label">Email Us</span>
+            <span class="contact-value">sakshiydv788@gmail.com</span>
+          </div>
+        </a>
+
+        <a class="contact-item" href="https://syqorva-technologies.vercel.app/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9.5" />
+              <path d="M2.8 9.5h18.4M2.8 14.5h18.4M12 2.5a14.5 14.5 0 0 1 0 19M12 2.5a14.5 14.5 0 0 0 0 19" />
+            </svg>
+          </div>
+          <div class="contact-text-group">
+            <span class="contact-label">Website</span>
+            <span class="contact-value url">https://syqorva-technologies.vercel.app/</span>
+          </div>
+        </a>
+      </div>
+
+      <a class="qr-card" href="https://syqorva-technologies.vercel.app/" target="_blank" rel="noopener" style="text-decoration:none;">
+        <img src="./assets/syqorva-qr.png" alt="QR Code for SYQORVA TECHNOLOGIES website" />
+        <div class="qr-meta">
+          <strong>Scan &amp; Visit</strong>
+          <span>Explore our services &amp; portfolio online</span>
+        </div>
+      </a>
+    </footer>
+
+    <!-- Bottom Tagline Strip -->
+    <div class="bottom-strip">
+      <span>SYQORVA TECHNOLOGIES</span>
+      <span class="tagline">Your Ideas. Our Technology. Endless Possibilities.</span>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,5 @@
+android/
+mobile-www/
+.github/
+scripts/
+capacitor.config.json

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SYQORVA TECHNOLOGIES — Visiting Card (Front)</title>
+  <style>
+    @font-face { font-family: 'Outfit'; src: url('./assets/fonts/outfit-700.woff2') format('woff2'); font-weight: 700; }
+    @font-face { font-family: 'Outfit'; src: url('./assets/fonts/outfit-800.woff2') format('woff2'); font-weight: 800; }
+    @font-face { font-family: 'Poppins'; src: url('./assets/fonts/poppins-500.woff2') format('woff2'); font-weight: 500; }
+    @font-face { font-family: 'Poppins'; src: url('./assets/fonts/poppins-600.woff2') format('woff2'); font-weight: 600; }
+    @font-face { font-family: 'Poppins'; src: url('./assets/fonts/poppins-700.woff2') format('woff2'); font-weight: 700; }
+    @page {
+      size: 1050px 600px;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1050px;
+      height: 600px;
+      background: #ffffff;
+      font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      overflow: hidden;
+    }
+
+    .card {
+      position: relative;
+      width: 1050px;
+      height: 600px;
+      background:
+        radial-gradient(circle at 92% 10%, rgba(0, 229, 255, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 8% 85%, rgba(0, 102, 255, 0.1) 0%, transparent 42%),
+        #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    /* Subtle Geometric Tech Pattern */
+    .tech-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 102, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 102, 255, 0.04) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(circle at 50% 45%, transparent 28%, rgba(0,0,0,0.85) 100%);
+      pointer-events: none;
+    }
+
+    /* Top Accent Line */
+    .top-bar {
+      height: 10px;
+      width: 100%;
+      background: linear-gradient(90deg, #040b18 0%, #0066ff 45%, #00e5ff 100%);
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Corner Geometric Accents */
+    .corner-tl {
+      position: absolute;
+      top: 28px;
+      left: 34px;
+      width: 44px;
+      height: 44px;
+      border-top: 3px solid #0066ff;
+      border-left: 3px solid #0066ff;
+      border-radius: 6px 0 0 0;
+      opacity: 0.55;
+    }
+
+    .corner-tr {
+      position: absolute;
+      top: 28px;
+      right: 34px;
+      width: 44px;
+      height: 44px;
+      border-top: 3px solid #00b8e6;
+      border-right: 3px solid #00b8e6;
+      border-radius: 0 6px 0 0;
+      opacity: 0.55;
+    }
+
+    /* Center Logo Stage */
+    .center-stage {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 60px 10px;
+      gap: 18px;
+    }
+
+    .logo-img {
+      height: 315px;
+      width: auto;
+      display: block;
+      mix-blend-mode: multiply;
+    }
+
+    .divider {
+      width: 340px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent 0%, #0066ff 25%, #00e5ff 75%, transparent 100%);
+    }
+
+    .tagline {
+      font-family: 'Outfit', 'Segoe UI', system-ui, sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #0a1936;
+      text-align: center;
+    }
+
+    .tagline span {
+      color: #0066ff;
+    }
+
+    /* Bottom Navy Strip */
+    .bottom-bar {
+      position: relative;
+      z-index: 2;
+      height: 64px;
+      background: linear-gradient(95deg, #040b18 0%, #0a1b3d 65%, #0d2759 100%);
+      padding: 0 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 2px solid #00b8e6;
+    }
+
+    .bottom-url {
+      font-family: 'Outfit', 'Segoe UI', system-ui, sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #67f0ff;
+      letter-spacing: 0.03em;
+    }
+
+    .bottom-badge {
+      font-family: 'Outfit', 'Segoe UI', system-ui, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="tech-grid"></div>
+    <div class="top-bar"></div>
+    <div class="corner-tl"></div>
+    <div class="corner-tr"></div>
+
+    <main class="center-stage">
+      <img class="logo-img" src="./assets/syqorva-logo-trimmed.png" alt="SYQORVA TECHNOLOGIES" />
+      <div class="divider"></div>
+      <div class="tagline">
+        Your Ideas. <span>Our Technology.</span> Endless Possibilities.
+      </div>
+    </main>
+
+    <footer class="bottom-bar">
+      <span class="bottom-url">syqorva-technologies.vercel.app</span>
+      <span class="bottom-badge">Web • Mobile • Custom Software • AI</span>
+    </footer>
+  </div>
+</body>
+</html>

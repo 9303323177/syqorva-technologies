@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SYQORVA TECHNOLOGIES — Instagram Story Poster</title>
+  <style>
+    @font-face {
+      font-family: 'Outfit';
+      src: url('./assets/fonts/outfit-700.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Outfit';
+      src: url('./assets/fonts/outfit-800.woff2') format('woff2');
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Poppins';
+      src: url('./assets/fonts/poppins-500.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Poppins';
+      src: url('./assets/fonts/poppins-600.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Poppins';
+      src: url('./assets/fonts/poppins-700.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @page {
+      size: 1080px 1920px;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --font-head: 'Outfit', 'Segoe UI', system-ui, sans-serif;
+      --font-body: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+    }
+
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      background: #030916;
+      font-family: var(--font-body);
+      color: #ffffff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      overflow: hidden;
+    }
+
+    .story {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      background:
+        radial-gradient(circle at 88% 18%, rgba(0, 229, 255, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 10% 54%, rgba(0, 102, 255, 0.28) 0%, transparent 48%),
+        radial-gradient(circle at 75% 84%, rgba(0, 184, 230, 0.2) 0%, transparent 44%),
+        linear-gradient(170deg, #030916 0%, #06142e 50%, #091d46 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 150px 56px 210px;
+      overflow: hidden;
+    }
+
+    /* Subtle Tech Grid */
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 229, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.05) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(circle at 50% 50%, rgba(0,0,0,0.95) 35%, transparent 96%);
+      pointer-events: none;
+    }
+
+    /* Top Safe Zone Accent Bar */
+    .top-glow-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 10px;
+      background: linear-gradient(90deg, #0066ff 0%, #00e5ff 50%, #0066ff 100%);
+      z-index: 4;
+    }
+
+    /* Brand Pill Header */
+    .brand-card {
+      position: relative;
+      z-index: 2;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 20px 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 18px 44px rgba(0, 102, 255, 0.28);
+      border-bottom: 4px solid #00b8e6;
+    }
+
+    .brand-card img {
+      height: 112px;
+      width: auto;
+      display: block;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #040b18 0%, #0b224f 100%);
+      color: #ffffff;
+      font-family: var(--font-head);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .live-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #00e5ff;
+      box-shadow: 0 0 12px #00e5ff;
+    }
+
+    /* Main Scroll-Stopping Headline */
+    .hero {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .kicker {
+      display: inline-block;
+      padding: 9px 22px;
+      border-radius: 999px;
+      background: rgba(0, 229, 255, 0.14);
+      border: 1px solid rgba(0, 229, 255, 0.42);
+      color: #67f0ff;
+      font-family: var(--font-head);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-family: var(--font-head);
+      font-size: 80px;
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+    }
+
+    .hero h1 .hl {
+      background: linear-gradient(95deg, #38bdf8 0%, #00e5ff 55%, #80f4ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 25px;
+      line-height: 1.44;
+      color: #e2e8f0;
+      max-width: 890px;
+      font-weight: 500;
+    }
+
+    /* High-Impact Spotlight Cards: Website, App, CRM + AI */
+    .spotlight-list {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .spot-card {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 24px 28px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(14, 36, 80, 0.85), rgba(6, 17, 40, 0.92));
+      border: 1.5px solid rgba(56, 189, 248, 0.34);
+      box-shadow: 0 14px 32px rgba(2, 8, 22, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .spot-icon {
+      flex-shrink: 0;
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #0066ff 0%, #00b8e6 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(0, 184, 230, 0.32);
+    }
+
+    .spot-icon svg {
+      width: 36px;
+      height: 36px;
+    }
+
+    .spot-text h2 {
+      font-family: var(--font-head);
+      font-size: 34px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+      letter-spacing: -0.01em;
+    }
+
+    .spot-text p {
+      font-size: 21px;
+      color: #e2e8f0;
+      line-height: 1.38;
+      font-weight: 500;
+    }
+
+    .extra-services {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .mini-chip {
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(13, 35, 78, 0.78);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      font-size: 17px;
+      font-weight: 600;
+      color: #67f0ff;
+    }
+
+    /* Prominent DM CTA Box */
+    .dm-cta-box {
+      position: relative;
+      z-index: 2;
+      border-radius: 26px;
+      padding: 30px 34px;
+      background: linear-gradient(135deg, #0052cc 0%, #0088d1 55%, #00b8e6 100%);
+      box-shadow: 0 20px 48px rgba(0, 184, 230, 0.38);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dm-title {
+      font-family: var(--font-head);
+      font-size: 46px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.01em;
+    }
+
+    .dm-sub {
+      font-size: 23px;
+      font-weight: 600;
+      color: #eefaff;
+      line-height: 1.38;
+    }
+
+    .dm-contact-pill {
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      background: rgba(3, 10, 24, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-family: var(--font-head);
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .dm-contact-pill span.sep {
+      color: #00e5ff;
+    }
+
+    /* Dedicated Clickable Website / Insta Link Sticker Target Zone */
+    .link-zone {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      padding: 20px 26px;
+      border-radius: 22px;
+      background: rgba(4, 11, 24, 0.9);
+      border: 2px dashed rgba(0, 229, 255, 0.65);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .link-zone-left {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .tap-label {
+      font-family: var(--font-head);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #00e5ff;
+    }
+
+    .url-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 22px;
+      border-radius: 14px;
+      background: #ffffff;
+      color: #040b18;
+      font-family: var(--font-head);
+      font-size: 22px;
+      font-weight: 800;
+      box-shadow: 0 8px 22px rgba(0, 229, 255, 0.25);
+    }
+
+    .url-btn svg {
+      width: 22px;
+      height: 22px;
+      color: #0066ff;
+      flex-shrink: 0;
+    }
+
+    .link-note {
+      font-size: 15px;
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    .story-qr {
+      background: #ffffff;
+      padding: 8px;
+      border-radius: 14px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .story-qr img {
+      width: 106px;
+      height: 106px;
+      display: block;
+    }
+
+    .story-qr span {
+      font-family: var(--font-head);
+      font-size: 11px;
+      font-weight: 800;
+      color: #040b18;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <div class="story">
+    <div class="grid-bg"></div>
+    <div class="top-glow-bar"></div>
+
+    <!-- Brand Card (Safe from top Instagram profile bar) -->
+    <header class="brand-card">
+      <img src="./assets/syqorva-logo-trimmed.png" alt="SYQORVA TECHNOLOGIES Logo" />
+      <div class="live-badge">
+        <span class="live-dot"></span>
+        <span>Open for Projects</span>
+      </div>
+    </header>
+
+    <!-- Main Scroll-Stopping Hook -->
+    <section class="hero">
+      <span class="kicker">Smart • Fast • Custom Digital Solutions</span>
+      <h1>
+        Need a <span class="hl">Website, App</span><br />or <span class="hl">Custom CRM?</span>
+      </h1>
+      <p>
+        Turn your business idea into a powerful digital product with SYQORVA TECHNOLOGIES.
+      </p>
+    </section>
+
+    <!-- 3 Big Mobile-Readable Services -->
+    <section class="spotlight-list">
+      <div class="spot-card">
+        <div class="spot-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9.5" />
+            <path d="M2.8 9.5h18.4M2.8 14.5h18.4M12 2.5a14.5 14.5 0 0 1 0 19M12 2.5a14.5 14.5 0 0 0 0 19" />
+          </svg>
+        </div>
+        <div class="spot-text">
+          <h2>Website Development</h2>
+          <p>Business websites, landing pages &amp; E-Commerce stores</p>
+        </div>
+      </div>
+
+      <div class="spot-card">
+        <div class="spot-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6.5" y="2.5" width="11" height="19" rx="2.4" />
+            <path d="M10.5 18h3M9.5 6h5" />
+          </svg>
+        </div>
+        <div class="spot-text">
+          <h2>Mobile App Development</h2>
+          <p>Android &amp; iOS apps built for speed and growth</p>
+        </div>
+      </div>
+
+      <div class="spot-card">
+        <div class="spot-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="15" rx="2.5" />
+            <path d="M8 10h8M8 14h5" />
+          </svg>
+        </div>
+        <div class="spot-text">
+          <h2>Custom CRM &amp; Software</h2>
+          <p>Lead management, billing, ERP &amp; AI business automation</p>
+        </div>
+      </div>
+
+      <div class="extra-services">
+        <span class="mini-chip">+ AI Automation</span>
+        <span class="mini-chip">+ IT Consulting</span>
+        <span class="mini-chip">+ Digital Marketing</span>
+      </div>
+    </section>
+
+    <!-- Prominent DM Call-To-Action -->
+    <section class="dm-cta-box">
+      <div class="dm-title" style="display:flex;align-items:center;gap:14px;">
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>DM US NOW!</span>
+      </div>
+      <div class="dm-sub">
+        Message us to build your Website, Mobile App or CRM
+      </div>
+      <a class="dm-contact-pill" href="tel:+919303323177">
+        <span style="display:inline-flex;align-items:center;gap:9px;">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          9303323177
+        </span>
+        <span class="sep">•</span>
+        <span>Startups &amp; Businesses</span>
+      </a>
+    </section>
+
+    <!-- Clickable Website Link (PDF) / Instagram Link Sticker Placement Zone -->
+    <a class="link-zone" href="https://syqorva-technologies.vercel.app/" target="_blank" rel="noopener">
+      <div class="link-zone-left">
+        <span class="tap-label">Tap Link to Open Website</span>
+        <div class="url-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+          </svg>
+          <span>syqorva-technologies.vercel.app</span>
+        </div>
+        <span class="link-note">Tap the link or scan QR to explore services &amp; portfolio</span>
+      </div>
+
+      <div class="story-qr">
+        <img src="./assets/syqorva-qr.png" alt="Website QR Code" />
+        <span>Scan URL</span>
+      </div>
+    </a>
+  </div>
+</body>
+</html>

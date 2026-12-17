@@ -7,3 +7,8 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+mobile-www/
+android/.gradle/
+android/app/build/
+android/build/
+android/local.properties

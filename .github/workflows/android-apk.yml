@@ -1,0 +1,79 @@
+name: Build SYQORVA Android APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "404.html"
+      - "manifest.webmanifest"
+      - "assets/**"
+      - "services/**"
+      - "portfolio/**"
+      - "client/**"
+      - "admin/**"
+      - "android/**"
+      - "capacitor.config.json"
+      - "scripts/build-mobile.mjs"
+      - "package.json"
+      - ".github/workflows/android-apk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Setup JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install dependencies and sync Capacitor Android
+        run: |
+          npm ci
+          npm run build:mobile
+          npx cap sync android
+
+      - name: Build Debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Prepare SYQORVA-App.apk
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk SYQORVA-App.apk
+          ls -lh SYQORVA-App.apk
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SYQORVA-App-apk
+          path: SYQORVA-App.apk
+
+      - name: Publish Direct Download Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view android-latest >/dev/null 2>&1; then
+            gh release upload android-latest SYQORVA-App.apk --clobber
+          else
+            gh release create android-latest SYQORVA-App.apk --title "SYQORVA Android App" --notes "Official Android APK build of SYQORVA TECHNOLOGIES."
+          fi

@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SYQORVA TECHNOLOGIES — Project Quotation Format</title>
+  <style>
+    @font-face { font-family: 'Outfit'; src: url('./assets/fonts/outfit-700.woff2') format('woff2'); font-weight: 700; }
+    @font-face { font-family: 'Outfit'; src: url('./assets/fonts/outfit-800.woff2') format('woff2'); font-weight: 800; }
+    @font-face { font-family: 'Poppins'; src: url('./assets/fonts/poppins-500.woff2') format('woff2'); font-weight: 500; }
+    @font-face { font-family: 'Poppins'; src: url('./assets/fonts/poppins-600.woff2') format('woff2'); font-weight: 600; }
+    @font-face { font-family: 'Poppins'; src: url('./assets/fonts/poppins-700.woff2') format('woff2'); font-weight: 700; }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --navy-950: #040b18;
+      --navy-900: #0a1b3d;
+      --blue-600: #0066ff;
+      --cyan-500: #00b8e6;
+      --cyan-400: #00e5ff;
+      --ink-dark: #0b1a33;
+      --ink-body: #334155;
+      --ink-muted: #64748b;
+      --border-soft: #dbe7f5;
+      --bg-tint: #f4f8fe;
+      --font-head: 'Outfit', 'Segoe UI', system-ui, sans-serif;
+      --font-body: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+    }
+
+    body {
+      background: #0b152b;
+      font-family: var(--font-body);
+      color: var(--ink-dark);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      padding: 24px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    /* Interactive Toolbar (Hidden in Print / PDF) */
+    .toolbar {
+      width: 210mm;
+      max-width: 100%;
+      background: linear-gradient(135deg, #07142e 0%, #0d224b 100%);
+      border: 1px solid rgba(0, 229, 255, 0.32);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: #ffffff;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toolbar-label {
+      font-family: var(--font-head);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #67f0ff;
+      margin-right: 4px;
+    }
+
+    .tb-btn, .tb-select {
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 8px;
+      padding: 7px 12px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .tb-select option {
+      background: #07142e;
+      color: #ffffff;
+    }
+
+    .tb-btn:hover {
+      background: rgba(0, 229, 255, 0.18);
+      border-color: #00e5ff;
+    }
+
+    .tb-btn-primary {
+      background: linear-gradient(135deg, #0066ff 0%, #00b8e6 100%);
+      border-color: rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      font-family: var(--font-head);
+      font-weight: 700;
+      padding: 8px 16px;
+    }
+
+    .tb-btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    /* A4 Sheet */
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      background: #ffffff;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .top-accent {
+      height: 7px;
+      width: 100%;
+      background: linear-gradient(90deg, #040b18 0%, #0066ff 50%, #00e5ff 100%);
+    }
+
+    .sheet-inner {
+      padding: 10mm 13mm 8mm;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      flex: 1;
+    }
+
+    /* Header */
+    .qt-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border-soft);
+    }
+
+    .company-block {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .company-logo {
+      height: 74px;
+      width: auto;
+      display: block;
+    }
+
+    .company-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 10.5px;
+      color: var(--ink-body);
+      line-height: 1.4;
+    }
+
+    .company-meta strong {
+      font-family: var(--font-head);
+      font-size: 13px;
+      color: var(--navy-950);
+      letter-spacing: 0.02em;
+    }
+
+    .company-meta a {
+      color: var(--blue-600);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .qt-title-box {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .qt-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #040b18 0%, #0c224d 100%);
+      color: #ffffff;
+      font-family: var(--font-head);
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-bottom: 3px solid #00e5ff;
+    }
+
+    .qt-meta-grid {
+      display: grid;
+      grid-template-columns: auto auto;
+      gap: 2px 10px;
+      font-size: 10.5px;
+      text-align: right;
+    }
+
+    .qt-meta-grid span.lbl {
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .qt-meta-grid span.val {
+      color: var(--ink-dark);
+      font-weight: 700;
+    }
+
+    /* Client & Project Summary Row */
+    .info-cards {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 12px;
+    }
+
+    .info-card {
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px 13px;
+      background: var(--bg-tint);
+    }
+
+    .info-card-head {
+      font-family: var(--font-head);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blue-600);
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .info-card-head::before {
+      content: "";
+      width: 4px;
+      height: 12px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #0066ff, #00b8e6);
+    }
+
+    .client-name {
+      font-family: var(--font-head);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy-950);
+      margin-bottom: 2px;
+    }
+
+    .info-line {
+      font-size: 10.8px;
+      color: var(--ink-body);
+      line-height: 1.45;
+    }
+
+    /* Editable highlight */
+    [contenteditable="true"] {
+      outline: none;
+      border-radius: 3px;
+      transition: background 0.15s ease;
+    }
+
+    [contenteditable="true"]:hover,
+    [contenteditable="true"]:focus {
+      background: rgba(0, 184, 230, 0.1);
+      box-shadow: 0 0 0 1px rgba(0, 102, 255, 0.35);
+    }
+
+    /* Services Table */
+    .table-wrap {
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    table.items-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+
+    table.items-table thead {
+      background: linear-gradient(95deg, #040b18 0%, #0b214b 100%);
+      color: #ffffff;
+    }
+
+    table.items-table th {
+      font-family: var(--font-head);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 9px 10px;
+      text-align: left;
+    }
+
+    table.items-table th.num,
+    table.items-table td.num {
+      text-align: right;
+    }
+
+    table.items-table th.center,
+    table.items-table td.center {
+      text-align: center;
+    }
+
+    table.items-table tbody tr {
+      border-bottom: 1px solid #e6eef8;
+    }
+
+    table.items-table tbody tr:nth-child(even) {
+      background: #fafcff;
+    }
+
+    table.items-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    table.items-table td {
+      padding: 8px 10px;
+      vertical-align: top;
+      color: var(--ink-dark);
+    }
+
+    .svc-title {
+      font-family: var(--font-head);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy-950);
+      margin-bottom: 2px;
+    }
+
+    .svc-desc {
+      font-size: 10px;
+      color: var(--ink-muted);
+      line-height: 1.38;
+    }
+
+    .rate-input, .qty-input {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-dark);
+      border: 1px solid transparent;
+      background: transparent;
+      text-align: right;
+      width: 74px;
+      padding: 2px 4px;
+      border-radius: 4px;
+    }
+
+    .qty-input {
+      width: 48px;
+      text-align: center;
+    }
+
+    .rate-input:hover, .rate-input:focus,
+    .qty-input:hover, .qty-input:focus {
+      border-color: #38bdf8;
+      background: #f0f9ff;
+      outline: none;
+    }
+
+    .row-del-btn {
+      border: none;
+      background: #fee2e2;
+      color: #b91c1c;
+      font-weight: 700;
+      font-size: 11px;
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .amount-cell {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 11.5px;
+      color: var(--navy-950);
+      white-space: nowrap;
+    }
+
+    /* Totals & Payment Section */
+    .summary-row {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .payment-box {
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #ffffff;
+    }
+
+    .milestone-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 10.5px;
+      color: var(--ink-body);
+    }
+
+    .milestone-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .milestone-list li::before {
+      content: "•";
+      color: var(--blue-600);
+      font-weight: 800;
+    }
+
+    .bank-box {
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border-soft);
+      font-size: 10px;
+      color: var(--ink-body);
+      line-height: 1.45;
+    }
+
+    .totals-box {
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg-tint);
+    }
+
+    .tot-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 12px;
+      font-size: 11px;
+      border-bottom: 1px solid #e2ecf8;
+      color: var(--ink-body);
+    }
+
+    .tot-line strong {
+      font-family: var(--font-head);
+      color: var(--ink-dark);
+    }
+
+    .tot-inline-input {
+      width: 60px;
+      text-align: right;
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 1px 4px;
+      background: #ffffff;
+    }
+
+    .grand-total {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: linear-gradient(95deg, #040b18 0%, #0d2552 100%);
+      color: #ffffff;
+      font-family: var(--font-head);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .grand-total .gt-val {
+      color: #00e5ff;
+      font-size: 16px;
+    }
+
+    /* Terms & Signatory */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 14px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .terms-box {
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 9px 12px;
+      background: #fafcff;
+    }
+
+    .terms-list {
+      padding-left: 14px;
+      font-size: 9.8px;
+      color: var(--ink-body);
+      line-height: 1.45;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .sign-box {
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #ffffff;
+    }
+
+    .sign-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .sign-for {
+      font-family: var(--font-head);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--navy-950);
+    }
+
+    .sign-space {
+      height: 30px;
+      border-bottom: 1.5px solid #94a3b8;
+      margin: 6px 0 4px;
+    }
+
+    .sign-name {
+      font-family: var(--font-head);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    .sign-role {
+      font-size: 9.5px;
+      color: var(--ink-muted);
+    }
+
+    .sign-qr {
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .sign-qr img {
+      width: 64px;
+      height: 64px;
+      display: block;
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      padding: 3px;
+    }
+
+    .sign-qr span {
+      font-size: 8px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Footer Strip */
+    .sheet-footer {
+      background: linear-gradient(90deg, #040b18 0%, #0a1f47 65%, #0052cc 100%);
+      color: #ffffff;
+      padding: 8px 13mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      font-family: var(--font-head);
+      font-weight: 600;
+    }
+
+    .sheet-footer .tagline {
+      color: #67f0ff;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .toolbar, .no-print {
+        display: none !important;
+      }
+      .sheet {
+        box-shadow: none;
+        width: 210mm;
+        min-height: 297mm;
+      }
+      .tot-inline-input, .rate-input, .qty-input {
+        border-color: transparent !important;
+        background: transparent !important;
+      }
+      [contenteditable="true"]:hover,
+      [contenteditable="true"]:focus {
+        background: transparent !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Interactive Controls (Hidden automatically when saving/printing PDF) -->
+  <div class="toolbar no-print">
+    <div class="toolbar-left">
+      <span class="toolbar-label">Quotation Builder:</span>
+      <select id="preset-select" class="tb-select" aria-label="Choose service preset">
+        <option value="">+ Quick Add Service...</option>
+        <option value="website">Website Development (₹15,000)</option>
+        <option value="ecommerce">E-Commerce Store (₹28,000)</option>
+        <option value="mobileapp">Mobile App Android/iOS (₹45,000)</option>
+        <option value="crm">Custom CRM &amp; Software (₹35,000)</option>
+        <option value="ai">AI Chatbot &amp; Automation (₹18,000)</option>
+        <option value="marketing">Digital Marketing &amp; SEO (₹10,000)</option>
+        <option value="consulting">IT Consulting &amp; Support (₹8,000)</option>
+      </select>
+      <button type="button" class="tb-btn" id="add-blank-btn">+ Blank Row</button>
+      <button type="button" class="tb-btn" id="toggle-gst-btn">GST: 0% (Toggle 18%)</button>
+      <button type="button" class="tb-btn" id="reset-btn">Reset Sample</button>
+    </div>
+    <button type="button" class="tb-btn tb-btn-primary" onclick="window.print()">Download / Print PDF</button>
+  </div>
+
+  <!-- A4 Quotation Sheet -->
+  <div class="sheet">
+    <div>
+      <div class="top-accent"></div>
+
+      <div class="sheet-inner">
+        <!-- Header -->
+        <header class="qt-header">
+          <div class="company-block">
+            <img class="company-logo" src="./assets/syqorva-logo-trimmed.png" alt="SYQORVA TECHNOLOGIES" />
+            <div class="company-meta">
+              <strong>SYQORVA TECHNOLOGIES</strong>
+              <span>Orai, Uttar Pradesh, India</span>
+              <span>Udyam Reg. No.: <b>UDYAM-UP-37-0038248</b></span>
+              <span>Phone: <a href="tel:+919303323177">+91 9303323177</a> | <a href="mailto:sakshiydv788@gmail.com">sakshiydv788@gmail.com</a></span>
+              <span>Web: <a href="https://syqorva-technologies.vercel.app/" target="_blank" rel="noopener">https://syqorva-technologies.vercel.app/</a></span>
+            </div>
+          </div>
+
+          <div class="qt-title-box">
+            <div class="qt-badge">Quotation</div>
+            <div class="qt-meta-grid">
+              <span class="lbl">Quote No.:</span>
+              <span class="val" contenteditable="true" id="qt-number">SYQ-QT-2026-001</span>
+              <span class="lbl">Issue Date:</span>
+              <span class="val" contenteditable="true" id="qt-date">17 Dec 2026</span>
+              <span class="lbl">Valid Until:</span>
+              <span class="val" contenteditable="true" id="qt-valid">01 Jan 2027</span>
+              <span class="lbl">Currency:</span>
+              <span class="val">INR (₹)</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Client & Project Details -->
+        <section class="info-cards">
+          <div class="info-card">
+            <div class="info-card-head">Quotation Prepared For (Client)</div>
+            <div class="client-name" contenteditable="true">[Client / Business Name]</div>
+            <div class="info-line" contenteditable="true">Attn: [Contact Person Name]</div>
+            <div class="info-line" contenteditable="true">Phone: +91 [Client Mobile] | Email: [client@email.com]</div>
+            <div class="info-line" contenteditable="true">Location: [City, State]</div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card-head">Project Overview</div>
+            <div class="client-name" contenteditable="true">[Website / Mobile App / Custom CRM Project]</div>
+            <div class="info-line" contenteditable="true">
+              Scope: End-to-end UI/UX design, responsive development, database &amp; admin setup, testing, and deployment.
+            </div>
+            <div class="info-line" contenteditable="true">
+              Estimated Delivery: <b>3 – 4 Weeks</b> from kickoff &amp; asset confirmation.
+            </div>
+          </div>
+        </section>
+
+        <!-- Services & Pricing Table -->
+        <section class="table-wrap">
+          <table class="items-table">
+            <thead>
+              <tr>
+                <th class="center" style="width: 34px;">#</th>
+                <th>Service &amp; Scope Deliverables</th>
+                <th class="center" style="width: 66px;">Qty</th>
+                <th class="num" style="width: 96px;">Rate (₹)</th>
+                <th class="num" style="width: 102px;">Amount (₹)</th>
+                <th class="center no-print" style="width: 32px;"></th>
+              </tr>
+            </thead>
+            <tbody id="items-body">
+              <tr>
+                <td class="center">01</td>
+                <td>
+                  <div class="svc-title" contenteditable="true">Business Website / Web App Development</div>
+                  <div class="svc-desc" contenteditable="true">Modern responsive UI, mobile-first layout, inquiry/WhatsApp integration, basic SEO &amp; launch deployment.</div>
+                </td>
+                <td class="center"><input class="qty-input" type="number" min="1" value="1" /></td>
+                <td class="num"><input class="rate-input" type="number" min="0" value="15000" /></td>
+                <td class="num amount-cell">₹15,000</td>
+                <td class="center no-print"><button type="button" class="row-del-btn" title="Remove">×</button></td>
+              </tr>
+              <tr>
+                <td class="center">02</td>
+                <td>
+                  <div class="svc-title" contenteditable="true">Custom CRM / Admin Dashboard Module</div>
+                  <div class="svc-desc" contenteditable="true">Lead tracking, client management, automated status updates, role-based login &amp; exportable reports.</div>
+                </td>
+                <td class="center"><input class="qty-input" type="number" min="1" value="1" /></td>
+                <td class="num"><input class="rate-input" type="number" min="0" value="20000" /></td>
+                <td class="num amount-cell">₹20,000</td>
+                <td class="center no-print"><button type="button" class="row-del-btn" title="Remove">×</button></td>
+              </tr>
+              <tr>
+                <td class="center">03</td>
+                <td>
+                  <div class="svc-title" contenteditable="true">AI Chatbot / Business Workflow Automation</div>
+                  <div class="svc-desc" contenteditable="true">Smart lead capture assistant, instant auto-notifications &amp; WhatsApp/Email workflow triggers.</div>
+                </td>
+                <td class="center"><input class="qty-input" type="number" min="1" value="1" /></td>
+                <td class="num"><input class="rate-input" type="number" min="0" value="10000" /></td>
+                <td class="num amount-cell">₹10,000</td>
+                <td class="center no-print"><button type="button" class="row-del-btn" title="Remove">×</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Payment Schedule & Totals -->
+        <section class="summary-row">
+          <div class="payment-box">
+            <div class="info-card-head">Payment Schedule &amp; Bank / UPI Details</div>
+            <ul class="milestone-list">
+              <li contenteditable="true"><b>40% Advance</b> — Project initiation &amp; UI/UX architecture</li>
+              <li contenteditable="true"><b>30% Milestone</b> — Staging demo &amp; core module review</li>
+              <li contenteditable="true"><b>30% Final</b> — Before production deployment &amp; source handover</li>
+            </ul>
+            <div class="bank-box" contenteditable="true" id="bank-details">
+              <b>UPI ID:</b> [your-upi@bank] &nbsp;|&nbsp; <b>Payable To:</b> SYQORVA TECHNOLOGIES / Sakshi Yadav<br />
+              <b>Bank / A/C:</b> [Bank Name • A/C No. • IFSC Code]
+            </div>
+          </div>
+
+          <div class="totals-box">
+            <div class="tot-line">
+              <span>Subtotal</span>
+              <strong id="subtotal-val">₹45,000</strong>
+            </div>
+            <div class="tot-line">
+              <span>Discount (₹)</span>
+              <input class="tot-inline-input" id="discount-input" type="number" min="0" value="0" />
+            </div>
+            <div class="tot-line">
+              <span>GST (<span id="gst-pct-label">0</span>%)</span>
+              <strong id="gst-val">₹0</strong>
+            </div>
+            <div class="grand-total">
+              <span>Total Project Quote</span>
+              <span class="gt-val" id="grand-total-val">₹45,000</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Terms & Signatory -->
+        <section class="bottom-grid">
+          <div class="terms-box">
+            <div class="info-card-head">Terms &amp; Conditions</div>
+            <ol class="terms-list">
+              <li contenteditable="true">Quotation is valid for <b>15 days</b> from the issue date above.</li>
+              <li contenteditable="true">Third-party costs (domain, hosting, cloud/SMS/WhatsApp APIs, Play Store fees) are billed at actuals unless specified.</li>
+              <li contenteditable="true">Includes up to <b>2 rounds</b> of UI revisions during design/staging; major new features outside scope are quoted separately.</li>
+              <li contenteditable="true">Includes <b>30 days free post-launch bug-fix support</b> after final delivery.</li>
+            </ol>
+          </div>
+
+          <div class="sign-box">
+            <div class="sign-left">
+              <div class="sign-for">For SYQORVA TECHNOLOGIES</div>
+              <div class="sign-space"></div>
+              <div>
+                <div class="sign-name" contenteditable="true">Sakshi Yadav</div>
+                <div class="sign-role" contenteditable="true">Founder &amp; Web Solutions Developer</div>
+              </div>
+            </div>
+            <a class="sign-qr" href="https://syqorva-technologies.vercel.app/" target="_blank" rel="noopener" style="text-decoration:none;">
+              <img src="./assets/syqorva-qr.png" alt="SYQORVA Website QR" />
+              <span>Verify Online</span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="sheet-footer">
+      <span>Thank you for considering SYQORVA TECHNOLOGIES!</span>
+      <span class="tagline">Your Ideas. Our Technology. Endless Possibilities.</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const tbody = document.getElementById('items-body');
+      const subtotalEl = document.getElementById('subtotal-val');
+      const discountInput = document.getElementById('discount-input');
+      const gstPctLabel = document.getElementById('gst-pct-label');
+      const gstValEl = document.getElementById('gst-val');
+      const grandTotalEl = document.getElementById('grand-total-val');
+      const presetSelect = document.getElementById('preset-select');
+      const toggleGstBtn = document.getElementById('toggle-gst-btn');
+      const addBlankBtn = document.getElementById('add-blank-btn');
+      const resetBtn = document.getElementById('reset-btn');
+      const bankDetails = document.getElementById('bank-details');
+
+      let gstRate = 0;
+
+      const PRESETS = {
+        website: ['Business Website Development', 'Modern responsive UI, mobile-first layout, contact/WhatsApp CTA, SEO setup & live deployment.', 15000],
+        ecommerce: ['E-Commerce Store Development', 'Product catalog, cart & checkout, payment gateway integration, inventory & order admin panel.', 28000],
+        mobileapp: ['Mobile App Development (Android / iOS)', 'Cross-platform mobile app, API/database integration, push notifications & store-ready build.', 45000],
+        crm: ['Custom CRM & Software Development', 'Lead management, client pipeline, automated billing/invoices, role access & reporting dashboard.', 35000],
+        ai: ['AI Chatbot & Business Automation', 'AI assistant for lead capture & customer queries + automated WhatsApp/Email/Sheet workflows.', 18000],
+        marketing: ['Digital Marketing & SEO Package', 'On-page SEO, Google Business optimization, social creatives & monthly growth campaign setup.', 10000],
+        consulting: ['IT Consulting & Maintenance', 'Architecture review, cloud/database optimization, security hardening & monthly technical support.', 8000]
+      };
+
+      const formatINR = (num) => '₹' + Math.round(num).toLocaleString('en-IN');
+
+      function renumberRows() {
+        const rows = tbody.querySelectorAll('tr');
+        rows.forEach((tr, idx) => {
+          tr.children[0].textContent = String(idx + 1).padStart(2, '0');
+        });
+      }
+
+      function recalc() {
+        let subtotal = 0;
+        tbody.querySelectorAll('tr').forEach((tr) => {
+          const qty = Math.max(0, parseFloat(tr.querySelector('.qty-input').value) || 0);
+          const rate = Math.max(0, parseFloat(tr.querySelector('.rate-input').value) || 0);
+          const amt = qty * rate;
+          subtotal += amt;
+          tr.querySelector('.amount-cell').textContent = formatINR(amt);
+        });
+        const discount = Math.max(0, parseFloat(discountInput.value) || 0);
+        const taxable = Math.max(0, subtotal - discount);
+        const gst = taxable * (gstRate / 100);
+        const grand = taxable + gst;
+
+        subtotalEl.textContent = formatINR(subtotal);
+        gstPctLabel.textContent = gstRate;
+        gstValEl.textContent = formatINR(gst);
+        grandTotalEl.textContent = formatINR(grand);
+      }
+
+      function addRow(title, desc, rate) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="center">01</td>
+          <td>
+            <div class="svc-title" contenteditable="true">${title}</div>
+            <div class="svc-desc" contenteditable="true">${desc}</div>
+          </td>
+          <td class="center"><input class="qty-input" type="number" min="1" value="1" /></td>
+          <td class="num"><input class="rate-input" type="number" min="0" value="${rate}" /></td>
+          <td class="num amount-cell">${formatINR(rate)}</td>
+          <td class="center no-print"><button type="button" class="row-del-btn" title="Remove">×</button></td>
+        `;
+        tbody.appendChild(tr);
+        renumberRows();
+        recalc();
+      }
+
+      tbody.addEventListener('input', (e) => {
+        if (e.target.matches('.qty-input, .rate-input')) recalc();
+      });
+
+      tbody.addEventListener('click', (e) => {
+        if (e.target.matches('.row-del-btn')) {
+          if (tbody.querySelectorAll('tr').length > 1) {
+            e.target.closest('tr').remove();
+            renumberRows();
+            recalc();
+          }
+        }
+      });
+
+      discountInput.addEventListener('input', recalc);
+
+      presetSelect.addEventListener('change', () => {
+        const key = presetSelect.value;
+        if (key && PRESETS[key]) {
+          const [t, d, r] = PRESETS[key];
+          addRow(t, d, r);
+          presetSelect.value = '';
+        }
+      });
+
+      addBlankBtn.addEventListener('click', () => {
+        addRow('Custom Service Item', 'Describe scope, features, and deliverables here.', 5000);
+      });
+
+      toggleGstBtn.addEventListener('click', () => {
+        gstRate = gstRate === 0 ? 18 : 0;
+        toggleGstBtn.textContent = gstRate === 0 ? 'GST: 0% (Toggle 18%)' : 'GST: 18% (Toggle 0%)';
+        recalc();
+      });
+
+      resetBtn.addEventListener('click', () => window.location.reload());
+
+      // Persist bank details locally for convenience
+      try {
+        const savedBank = localStorage.getItem('syqorva_qt_bank');
+        if (savedBank) bankDetails.innerHTML = savedBank;
+        bankDetails.addEventListener('input', () => {
+          localStorage.setItem('syqorva_qt_bank', bankDetails.innerHTML);
+        });
+      } catch (_) {}
+
+      recalc();
+    })();
+  </script>
+</body>
+</html>
