@@ -614,3 +614,122 @@ export async function deleteQuotation(id) {
     useUserToken: true,
   });
 }
+
+
+/* --- Revenue Operations, Checkout, Paytm QR Config, Prospects & Notifications --- */
+export async function createOrder(payload) {
+  await sbFetch("/rest/v1/orders", {
+    method: "POST",
+    headers: { Prefer: "return=minimal" },
+    body: {
+      order_code: payload.order_code,
+      customer_name: payload.customer_name,
+      business_name: payload.business_name || null,
+      customer_email: payload.customer_email,
+      customer_phone: payload.customer_phone,
+      package_slug: payload.package_slug,
+      package_title: payload.package_title,
+      amount_inr: payload.amount_inr,
+      payment_method: "PAYTM_UPI_QR",
+      payment_notes: payload.payment_notes || null,
+      status: "PENDING_PAYMENT",
+    },
+  });
+  return getCheckoutOrder(payload.order_code, payload.customer_email);
+}
+
+export async function getCheckoutOrder(orderCode, email) {
+  return sbFetch("/rest/v1/rpc/get_checkout_order", {
+    method: "POST",
+    body: {
+      p_order_code: orderCode,
+      p_email: email,
+    },
+  });
+}
+
+export async function submitOrderUtr(orderCode, email, utr, note = "") {
+  return sbFetch("/rest/v1/rpc/submit_order_utr", {
+    method: "POST",
+    body: {
+      p_order_code: orderCode,
+      p_email: email,
+      p_utr: utr,
+      p_note: note,
+    },
+  });
+}
+
+export async function fetchOrders() {
+  return sbFetch("/rest/v1/orders?select=*&order=created_at.desc", {
+    useUserToken: true,
+  });
+}
+
+export async function updateOrderStatus(id, updates) {
+  return sbFetch(`/rest/v1/orders?id=eq.${encodeURIComponent(id)}`, {
+    method: "PATCH",
+    useUserToken: true,
+    headers: { Prefer: "return=representation" },
+    body: updates,
+  });
+}
+
+export async function fetchPaymentConfig() {
+  const rows = await sbFetch("/rest/v1/store_payment_config?id=eq.default&select=*", {
+    useUserToken: true,
+  });
+  return rows?.[0] || null;
+}
+
+export async function savePaymentConfig(payload) {
+  return sbFetch("/rest/v1/store_payment_config", {
+    method: "POST",
+    useUserToken: true,
+    headers: { Prefer: "resolution=merge-duplicates,return=representation" },
+    body: {
+      id: "default",
+      ...payload,
+      updated_at: new Date().toISOString(),
+    },
+  });
+}
+
+export async function fetchSalesProspects() {
+  return sbFetch("/rest/v1/sales_prospects?select=*&order=priority.asc,potential_inr.desc", {
+    useUserToken: true,
+  });
+}
+
+export async function updateSalesProspect(id, updates) {
+  return sbFetch(`/rest/v1/sales_prospects?id=eq.${encodeURIComponent(id)}`, {
+    method: "PATCH",
+    useUserToken: true,
+    headers: { Prefer: "return=representation" },
+    body: updates,
+  });
+}
+
+export async function fetchNotificationsLog(limit = 50) {
+  return sbFetch(
+    `/rest/v1/notifications_log?select=*&order=created_at.desc&limit=${Number(limit) || 50}`,
+    { useUserToken: true }
+  );
+}
+
+export async function createNotificationEntry(entry) {
+  return sbFetch("/rest/v1/notifications_log", {
+    method: "POST",
+    useUserToken: true,
+    headers: { Prefer: "return=representation" },
+    body: entry,
+  });
+}
+
+export async function markNotificationRead(id) {
+  return sbFetch(`/rest/v1/notifications_log?id=eq.${encodeURIComponent(id)}`, {
+    method: "PATCH",
+    useUserToken: true,
+    body: { is_read: true },
+  });
+}

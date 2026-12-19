@@ -8,6 +8,7 @@ import {
   addTeamGroupMember,
   clockInAttendance,
   clockOutAttendance,
+  createNotificationEntry,
   createTeamGroup,
   createUserAccountWithoutSession,
   deleteQuotation,
@@ -15,8 +16,12 @@ import {
   fetchAttendanceLogs,
   fetchEnquiries,
   fetchLeaveRequests,
+  fetchNotificationsLog,
+  fetchOrders,
+  fetchPaymentConfig,
   fetchProjects,
   fetchQuotations,
+  fetchSalesProspects,
   fetchTeamGroupMembers,
   fetchTeamGroups,
   fetchTeamMessages,
@@ -24,19 +29,23 @@ import {
   getCurrentProfile,
   getStoredSession,
   initBackendDetection,
+  markNotificationRead,
   postTeamMessage,
   removeTeamGroupMember,
   reviewLeaveRequest,
+  savePaymentConfig,
   signInWithEmail,
   signOut,
   submitLeaveRequest,
   updateEnquiry,
+  updateOrderStatus,
   updateOwnPassword,
   updateProfileById,
+  updateSalesProspect,
   upsertProject,
   upsertQuotation,
   upsertTeamTask,
-} from "./supabase-client.js?v=20261217a";
+} from "./supabase-client.js?v=20261219f";
 
 const state = {
   profile: null,
@@ -51,8 +60,14 @@ const state = {
   quotations: [],
   enquiries: [],
   projects: [],
+  orders: [],
+  prospects: [],
+  notifications: [],
+  paymentConfig: null,
+  pendingQrImageData: "",
   activeGroupId: "",
   crmLeadFilter: "All",
+  prospectFilter: "All",
   timerHandle: null,
 };
 
@@ -1058,24 +1073,301 @@ function renderCrm() {
   }
 }
 
+function formatInr(num) {
+  return `Rs.${Number(num || 0).toLocaleString("en-IN")}`;
+}
+
+function renderRevenueAndOrders() {
+  const verifiedTotal = state.orders
+    .filter((o) => ["VERIFIED_PAID", "IN_PROGRESS", "COMPLETED"].includes(o.status))
+    .reduce((acc, o) => acc + Number(o.amount_inr || 0), 0);
+  const pendingUtrTotal = state.orders
+    .filter((o) => o.status === "PENDING_VERIFICATION")
+    .reduce((acc, o) => acc + Number(o.amount_inr || 0), 0);
+  const pendingOrdersTotal = state.orders
+    .filter((o) => ["PENDING_PAYMENT", "PENDING_VERIFICATION"].includes(o.status))
+    .reduce((acc, o) => acc + Number(o.amount_inr || 0), 0);
+  const prospectsTotal = state.prospects
+    .filter((p) => p.outreach_status !== "Lost" && p.outreach_status !== "Won")
+    .reduce((acc, p) => acc + Number(p.potential_inr || 0), 0);
+
+  const actualEl = document.getElementById("rev-kpi-actual");
+  const pendingEl = document.getElementById("rev-kpi-pending");
+  const pipeEl = document.getElementById("rev-kpi-pipeline");
+  const countsEl = document.getElementById("rev-kpi-counts");
+  if (actualEl) actualEl.textContent = formatInr(verifiedTotal);
+  if (pendingEl) pendingEl.textContent = formatInr(pendingUtrTotal);
+  if (pipeEl) pipeEl.textContent = formatInr(pendingOrdersTotal + prospectsTotal);
+  if (countsEl) countsEl.textContent = `${state.orders.length} / ${state.prospects.length}`;
+
+  const q = (document.getElementById("ws-crm-search")?.value || "").trim().toLowerCase();
+  const filteredOrders = state.orders.filter((o) => {
+    if (!q) return true;
+    return [o.order_code, o.customer_name, o.business_name, o.customer_email, o.utr_reference, o.status]
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase()
+      .includes(q);
+  });
+
+  const ordCountEl = document.getElementById("ws-orders-count");
+  if (ordCountEl) ordCountEl.textContent = String(filteredOrders.length);
+
+  const ordList = document.getElementById("ws-orders-list");
+  if (ordList) {
+    ordList.replaceChildren();
+    if (!filteredOrders.length) {
+      ordList.appendChild(
+        el("p", "ws-muted", "No orders placed yet. Share https://syqorva-technologies.vercel.app/offer/ to receive genuine UPI orders.")
+      );
+    } else {
+      filteredOrders.forEach((o) => {
+        const card = el("div", "ws-list-item");
+        const top = el("div", "ws-item-top");
+        const badgeCls = ["VERIFIED_PAID", "IN_PROGRESS", "COMPLETED"].includes(o.status)
+          ? "ws-badge is-ok"
+          : "ws-badge";
+        top.append(el("strong", "", `${o.order_code} • ${formatInr(o.amount_inr)}`), el("span", badgeCls, o.status));
+        card.append(
+          top,
+          el("p", "ws-muted", `${o.customer_name}${o.business_name ? ` (${o.business_name})` : ""} • ${o.package_title}`),
+          el("p", "ws-muted", `${o.customer_email} • ${o.customer_phone}${o.utr_reference ? ` • UTR: ${o.utr_reference}` : ""}`)
+        );
+        if (o.payment_notes) card.appendChild(el("p", "ws-muted", `Notes: ${o.payment_notes}`));
+
+        if (state.isAdmin) {
+          const actions = el("div", "ws-row-actions");
+          if (["PENDING_PAYMENT", "PENDING_VERIFICATION"].includes(o.status)) {
+            const verifyBtn = el("button", "ws-btn ws-btn-primary ws-btn-sm", "Verify Payment (Bank Confirmed)");
+            verifyBtn.type = "button";
+            verifyBtn.addEventListener("click", async () => {
+              try {
+                await updateOrderStatus(o.id, {
+                  status: "VERIFIED_PAID",
+                  verified_by: state.profile.id,
+                  verified_at: new Date().toISOString(),
+                });
+                await createNotificationEntry({
+                  event_type: "PAYMENT_VERIFIED",
+                  title: `Payment Verified: ${o.order_code} (${formatInr(o.amount_inr)})`,
+                  body: `Verified by ${getDisplayName(state.profile)} for ${o.customer_name}`,
+                  metadata: { order_code: o.order_code, amount_inr: o.amount_inr },
+                }).catch(() => {});
+                toast(`Verified ${o.order_code} as PAID.`);
+                await reloadAll();
+              } catch (err) {
+                toast(err.message);
+              }
+            });
+            actions.appendChild(verifyBtn);
+          }
+          if (o.status === "VERIFIED_PAID") {
+            const startBtn = el("button", "ws-btn ws-btn-ghost ws-btn-sm", "Start Delivery");
+            startBtn.type = "button";
+            startBtn.addEventListener("click", async () => {
+              await updateOrderStatus(o.id, { status: "IN_PROGRESS" });
+              toast("Order marked IN_PROGRESS.");
+              await reloadAll();
+            });
+            actions.appendChild(startBtn);
+          }
+          if (o.status === "IN_PROGRESS") {
+            const doneBtn = el("button", "ws-btn ws-btn-primary ws-btn-sm", "Mark Completed");
+            doneBtn.type = "button";
+            doneBtn.addEventListener("click", async () => {
+              await updateOrderStatus(o.id, { status: "COMPLETED" });
+              toast("Order marked COMPLETED.");
+              await reloadAll();
+            });
+            actions.appendChild(doneBtn);
+          }
+          if (o.status !== "CANCELLED" && o.status !== "COMPLETED") {
+            const cancelBtn = el("button", "ws-btn ws-btn-danger ws-btn-sm", "Cancel");
+            cancelBtn.type = "button";
+            cancelBtn.addEventListener("click", async () => {
+              await updateOrderStatus(o.id, { status: "CANCELLED" });
+              toast("Order cancelled.");
+              await reloadAll();
+            });
+            actions.appendChild(cancelBtn);
+          }
+          card.appendChild(actions);
+        }
+        ordList.appendChild(card);
+      });
+    }
+  }
+
+  // Hydrate Admin Payment QR Form Preview
+  if (state.paymentConfig) {
+    const labelEl = document.getElementById("ws-qr-label");
+    const instEl = document.getElementById("ws-qr-instructions");
+    const actEl = document.getElementById("ws-qr-active");
+    const prevEl = document.getElementById("ws-qr-admin-preview");
+    if (labelEl && !labelEl.dataset.dirty) labelEl.value = state.paymentConfig.qr_label || labelEl.value;
+    if (instEl && !instEl.dataset.dirty) instEl.value = state.paymentConfig.instructions || instEl.value;
+    if (actEl) actEl.checked = Boolean(state.paymentConfig.is_active);
+    const activeSrc = state.pendingQrImageData || state.paymentConfig.qr_image_data;
+    if (prevEl && activeSrc) {
+      prevEl.src = activeSrc;
+      prevEl.hidden = false;
+    }
+  }
+}
+
+function renderProspects() {
+  const list = document.getElementById("ws-prospects-list");
+  if (!list) return;
+  const q = (document.getElementById("ws-crm-search")?.value || "").trim().toLowerCase();
+  const filtered = state.prospects.filter((p) => {
+    if (state.prospectFilter === "High" && p.priority !== "High") return false;
+    if (state.prospectFilter === "Email" && !p.public_email) return false;
+    if (state.prospectFilter === "Orai" && !String(p.city || "").toLowerCase().includes("orai")) return false;
+    if (!q) return true;
+    return [p.business_name, p.category, p.city, p.public_email, p.public_phone, p.requirement]
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase()
+      .includes(q);
+  });
+
+  const countEl = document.getElementById("ws-prospects-count");
+  if (countEl) countEl.textContent = String(filtered.length);
+
+  list.replaceChildren();
+  if (!filtered.length) {
+    list.appendChild(el("p", "ws-muted", "No matching prospects found."));
+    return;
+  }
+
+  filtered.forEach((p) => {
+    const card = el("div", "ws-list-item");
+    const top = el("div", "ws-item-top");
+    top.append(
+      el("strong", "", `${p.business_name} (${p.city})`),
+      el("span", p.priority === "High" ? "ws-badge is-ok" : "ws-badge", `${p.priority} • ${p.outreach_status} • ${formatInr(p.potential_inr)}`)
+    );
+    card.append(
+      top,
+      el("p", "ws-muted", `${p.category} • ${p.requirement}`),
+      el("p", "ws-muted", [p.public_phone, p.public_email, p.website || `Source: ${p.source_url}`].filter(Boolean).join(" • "))
+    );
+    if (p.personalized_pitch) {
+      card.appendChild(el("p", "ws-muted", `Draft Pitch: ${p.personalized_pitch}`));
+    }
+
+    const actions = el("div", "ws-row-actions");
+    const copyBtn = el("button", "ws-btn ws-btn-primary ws-btn-sm", "Copy Pitch");
+    copyBtn.type = "button";
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(p.personalized_pitch || "");
+        toast(`Copied pitch for ${p.business_name}`);
+      } catch {
+        toast("Copy manually from card text.");
+      }
+    });
+    actions.appendChild(copyBtn);
+
+    if (p.public_email) {
+      const mailA = el("a", "ws-btn ws-btn-ghost ws-btn-sm", "Email Draft");
+      mailA.href = `mailto:${p.public_email}?subject=${encodeURIComponent(
+        `48-Hour Website & Lead System for ${p.business_name} — SYQORVA TECHNOLOGIES`
+      )}&body=${encodeURIComponent(p.personalized_pitch || "")}`;
+      actions.appendChild(mailA);
+    }
+
+    const waPhone = String(p.public_phone || "").replace(/\D+/g, "");
+    if (waPhone.length >= 10) {
+      const normalized = waPhone.length === 10 ? `91${waPhone}` : waPhone;
+      const waA = el("a", "ws-btn ws-btn-whatsapp ws-btn-sm", "WhatsApp Draft");
+      waA.href = `https://wa.me/${normalized}?text=${encodeURIComponent(p.personalized_pitch || "")}`;
+      waA.target = "_blank";
+      waA.rel = "noopener noreferrer";
+      actions.appendChild(waA);
+    }
+
+    const stSel = document.createElement("select");
+    ["Researched", "Draft Ready", "Contacted", "Replied", "Interested", "Proposal Sent", "Won", "Lost"].forEach((s) => {
+      const opt = document.createElement("option");
+      opt.value = s;
+      opt.textContent = s;
+      if (p.outreach_status === s) opt.selected = true;
+      stSel.appendChild(opt);
+    });
+    stSel.addEventListener("change", async () => {
+      try {
+        await updateSalesProspect(p.id, { outreach_status: stSel.value });
+        toast(`${p.business_name} -> ${stSel.value}`);
+        await reloadAll();
+      } catch (err) {
+        toast(err.message);
+      }
+    });
+    actions.appendChild(stSel);
+    card.appendChild(actions);
+    list.appendChild(card);
+  });
+}
+
+function renderNotifications() {
+  const unread = state.notifications.filter((n) => !n.is_read).length;
+  const unreadEl = document.getElementById("ws-alert-unread");
+  if (unreadEl) unreadEl.textContent = String(unread);
+
+  const list = document.getElementById("ws-alerts-list");
+  if (!list) return;
+  list.replaceChildren();
+  if (!state.notifications.length) {
+    list.appendChild(el("p", "ws-muted", "No notifications logged yet."));
+    return;
+  }
+
+  state.notifications.forEach((n) => {
+    const card = el("div", "ws-list-item");
+    const top = el("div", "ws-item-top");
+    top.append(
+      el("strong", "", `${n.event_type}: ${n.title}`),
+      el("span", n.is_read ? "ws-badge" : "ws-badge is-ok", n.is_read ? "Read" : "New")
+    );
+    card.append(top, el("p", "ws-muted", n.body));
+    if (!n.is_read) {
+      const markBtn = el("button", "ws-btn ws-btn-ghost ws-btn-sm", "Mark Read");
+      markBtn.type = "button";
+      markBtn.addEventListener("click", async () => {
+        await markNotificationRead(n.id);
+        await reloadAll();
+      });
+      card.appendChild(markBtn);
+    }
+    list.appendChild(card);
+  });
+}
+
 /* --- Load All Live Workspace Data --- */
 async function reloadAll() {
-  const [profiles, attendance, leaves, groups, members, tasks, quotations] = await Promise.all([
-    fetchAllProfiles().catch(() => [state.profile].filter(Boolean)),
-    fetchAttendanceLogs().catch(() => []),
-    fetchLeaveRequests().catch(() => []),
-    fetchTeamGroups().catch(() => []),
-    fetchTeamGroupMembers().catch(() => []),
-    fetchTeamTasks().catch(() => []),
-    fetchQuotations().catch(() => []),
-  ]);
+  const [profiles, attendance, leaves, groups, members, tasks, quotations, orders, prospects, notifications] =
+    await Promise.all([
+      fetchAllProfiles().catch(() => [state.profile].filter(Boolean)),
+      fetchAttendanceLogs().catch(() => []),
+      fetchLeaveRequests().catch(() => []),
+      fetchTeamGroups().catch(() => []),
+      fetchTeamGroupMembers().catch(() => []),
+      fetchTeamTasks().catch(() => []),
+      fetchQuotations().catch(() => []),
+      fetchOrders().catch(() => []),
+      fetchSalesProspects().catch(() => []),
+      fetchNotificationsLog().catch(() => []),
+    ]);
 
   let enquiries = [];
   let projects = [];
+  let paymentConfig = null;
   if (state.isAdmin) {
-    [enquiries, projects] = await Promise.all([
+    [enquiries, projects, paymentConfig] = await Promise.all([
       fetchEnquiries().catch(() => []),
       fetchProjects().catch(() => []),
+      fetchPaymentConfig().catch(() => null),
     ]);
   }
 
@@ -1093,6 +1385,10 @@ async function reloadAll() {
   state.quotations = quotations || [];
   state.enquiries = enquiries || [];
   state.projects = projects || [];
+  state.orders = orders || [];
+  state.prospects = prospects || [];
+  state.notifications = notifications || [];
+  state.paymentConfig = paymentConfig;
 
   if (!state.activeGroupId && state.groups[0]) {
     state.activeGroupId = state.groups[0].id;
@@ -1122,6 +1418,9 @@ async function reloadAll() {
   renderQuotations();
   renderDashboardLeads();
   renderCrm();
+  renderRevenueAndOrders();
+  renderProspects();
+  renderNotifications();
 }
 
 function updateHeaderIdentity() {
@@ -1608,8 +1907,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
   });
 
-  // CRM Search & Lead Filters
-  document.getElementById("ws-crm-search")?.addEventListener("input", renderCrm);
+  // CRM Search, Panels, Prospects, Payment QR & Daily Summary
+  document.getElementById("ws-crm-search")?.addEventListener("input", () => {
+    renderCrm();
+    renderRevenueAndOrders();
+    renderProspects();
+  });
   document.querySelectorAll("[data-lead-filter]").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.crmLeadFilter = btn.dataset.leadFilter || "All";
@@ -1618,6 +1921,124 @@ document.addEventListener("DOMContentLoaded", async () => {
       );
       renderCrm();
     });
+  });
+
+  document.querySelectorAll("[data-crm-panel]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.crmPanel;
+      document.querySelectorAll("[data-crm-panel]").forEach((b) =>
+        b.classList.toggle("is-active", b === btn)
+      );
+      document.getElementById("crm-panel-leads").hidden = target !== "leads";
+      document.getElementById("crm-panel-orders").hidden = target !== "orders";
+      document.getElementById("crm-panel-prospects").hidden = target !== "prospects";
+      document.getElementById("crm-panel-alerts").hidden = target !== "alerts";
+    });
+  });
+
+  document.querySelectorAll("[data-prospect-filter]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.prospectFilter = btn.dataset.prospectFilter || "All";
+      document.querySelectorAll("[data-prospect-filter]").forEach((b) =>
+        b.classList.toggle("is-active", b === btn)
+      );
+      renderProspects();
+    });
+  });
+
+  document.getElementById("ws-qr-file-input")?.addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      let dataUrl = "";
+      if (file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf")) {
+        toast("Converting Paytm PDF to crisp QR image...");
+        const pdfjsLib = await import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.8.69/build/pdf.min.mjs");
+        pdfjsLib.GlobalWorkerOptions.workerSrc =
+          "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.8.69/build/pdf.worker.min.mjs";
+        const buf = await file.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+        const page = await pdf.getPage(1);
+        const viewport = page.getViewport({ scale: 2.0 });
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.min(1200, viewport.width);
+        canvas.height = Math.min(1600, viewport.height);
+        const ctx = canvas.getContext("2d");
+        await page.render({ canvasContext: ctx, viewport }).promise;
+        dataUrl = canvas.toDataURL("image/png");
+      } else {
+        const imgUrl = URL.createObjectURL(file);
+        const img = await new Promise((resolve, reject) => {
+          const i = new Image();
+          i.onload = () => resolve(i);
+          i.onerror = reject;
+          i.src = imgUrl;
+        });
+        const maxSide = 900;
+        const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext("2d");
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(imgUrl);
+        dataUrl = canvas.toDataURL("image/png");
+      }
+      state.pendingQrImageData = dataUrl;
+      const prevEl = document.getElementById("ws-qr-admin-preview");
+      if (prevEl) {
+        prevEl.src = dataUrl;
+        prevEl.hidden = false;
+      }
+      toast("QR rendered! Click Save Paytm QR to Checkout.");
+    } catch (err) {
+      toast(`Could not render QR file: ${err.message}`);
+    }
+  });
+
+  document.getElementById("ws-qr-config-form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!state.isAdmin) return;
+    const qrData = state.pendingQrImageData || state.paymentConfig?.qr_image_data;
+    if (!qrData) {
+      toast("Select your Paytm UPI QR PDF or PNG/JPG file first.");
+      return;
+    }
+    try {
+      await savePaymentConfig({
+        qr_image_data: qrData,
+        qr_label: document.getElementById("ws-qr-label").value.trim() || "SYQORVA TECHNOLOGIES • Paytm Business UPI",
+        instructions: document.getElementById("ws-qr-instructions").value.trim(),
+        is_active: Boolean(document.getElementById("ws-qr-active").checked),
+        updated_by: state.profile.id,
+      });
+      state.pendingQrImageData = "";
+      toast("Paytm UPI QR saved cleanly to secure checkout!");
+      await reloadAll();
+    } catch (err) {
+      toast(err.message);
+    }
+  });
+
+  document.getElementById("ws-daily-summary-btn")?.addEventListener("click", async () => {
+    const verified = state.orders
+      .filter((o) => ["VERIFIED_PAID", "IN_PROGRESS", "COMPLETED"].includes(o.status))
+      .reduce((s, o) => s + Number(o.amount_inr || 0), 0);
+    const pendingUtr = state.orders.filter((o) => o.status === "PENDING_VERIFICATION").length;
+    const summaryText = `Verified Revenue: ${formatInr(verified)} | Orders: ${state.orders.length} (Pending UTR check: ${pendingUtr}) | Enquiries: ${state.enquiries.length} | Researched Prospects: ${state.prospects.length}`;
+    try {
+      await createNotificationEntry({
+        event_type: "DAILY_SUMMARY",
+        title: `Daily Business Summary (${todayIso()})`,
+        body: summaryText,
+        metadata: { verified_revenue_inr: verified, orders: state.orders.length, enquiries: state.enquiries.length },
+      });
+      toast("Daily business summary logged!");
+      await reloadAll();
+    } catch (err) {
+      toast(err.message);
+    }
   });
 
   await enterAppIfSignedIn();

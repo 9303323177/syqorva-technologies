@@ -16,7 +16,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="/assets/css/workspace-app.css?v=20261219e" />
+  <link rel="stylesheet" href="/assets/css/workspace-app.css?v=20261219f" />
 </head>
 <body>
   <!-- Auth Gate -->
@@ -527,40 +527,137 @@
         </div>
       </section>
 
-      <!-- 6. CRM ENQUIRIES & CLIENT PROJECTS SHORTCUT -->
+      <!-- 6. CRM, REVENUE ORDERS, PROSPECTS & ALERTS -->
       <section class="ws-view" data-ws-view="crm" hidden>
         <div class="ws-page-head">
           <div>
-            <h2>Leads, Enquiries &amp; Active Projects</h2>
-            <p class="ws-muted">Manage website leads, contact via WhatsApp/Call, send quotes, and convert to projects.</p>
+            <h2>CRM, Revenue Orders &amp; Prospects</h2>
+            <p class="ws-muted">Track verified payments, orders, Paytm QR checkout, 30 real prospects &amp; alerts.</p>
           </div>
           <div class="ws-row-actions">
-            <input type="search" id="ws-crm-search" class="ws-input ws-input-sm" placeholder="Search leads..." />
-            <a href="/admin/" class="ws-btn ws-btn-ghost">Full Web Admin</a>
+            <input type="search" id="ws-crm-search" class="ws-input ws-input-sm" placeholder="Search leads, orders, prospects..." />
+            <a href="/offer/" target="_blank" rel="noopener noreferrer" class="ws-btn ws-btn-ghost">Live Offer</a>
+            <a href="/checkout/" target="_blank" rel="noopener noreferrer" class="ws-btn ws-btn-ghost">Checkout</a>
           </div>
         </div>
 
-        <div class="ws-subtabs" id="ws-crm-status-filters">
-          <button type="button" class="ws-subtab is-active" data-lead-filter="All">All Leads</button>
-          <button type="button" class="ws-subtab" data-lead-filter="New">New</button>
-          <button type="button" class="ws-subtab" data-lead-filter="Contacted">Contacted</button>
-          <button type="button" class="ws-subtab" data-lead-filter="Discussion">Discussion</button>
-          <button type="button" class="ws-subtab" data-lead-filter="Quotation Sent">Quotation Sent</button>
-          <button type="button" class="ws-subtab" data-lead-filter="Approved">Approved</button>
+        <div class="ws-kpi-grid" style="margin-bottom: 1rem;">
+          <div class="ws-card ws-kpi">
+            <span>Verified Revenue</span>
+            <strong id="rev-kpi-actual">Rs.0</strong>
+          </div>
+          <div class="ws-card ws-kpi">
+            <span>Pending UTR Check</span>
+            <strong id="rev-kpi-pending">Rs.0</strong>
+          </div>
+          <div class="ws-card ws-kpi">
+            <span>Expected Pipeline</span>
+            <strong id="rev-kpi-pipeline">Rs.0</strong>
+          </div>
+          <div class="ws-card ws-kpi">
+            <span>Orders / Prospects</span>
+            <strong id="rev-kpi-counts">0 / 0</strong>
+          </div>
         </div>
 
-        <div class="ws-split">
-          <div class="ws-card">
-            <div class="ws-card-head">
-              <h3>Enquiries &amp; Leads (<span id="ws-crm-lead-count">0</span>)</h3>
+        <div class="ws-subtabs" id="ws-crm-panels">
+          <button type="button" class="ws-subtab is-active" data-crm-panel="leads">Leads &amp; Projects</button>
+          <button type="button" class="ws-subtab" data-crm-panel="orders">Orders &amp; Paytm QR</button>
+          <button type="button" class="ws-subtab" data-crm-panel="prospects">Sales Prospects</button>
+          <button type="button" class="ws-subtab" data-crm-panel="alerts">Alerts (<span id="ws-alert-unread">0</span>)</button>
+        </div>
+
+        <!-- Panel 1: Enquiries & Projects -->
+        <div id="crm-panel-leads">
+          <div class="ws-subtabs" id="ws-crm-status-filters">
+            <button type="button" class="ws-subtab is-active" data-lead-filter="All">All Leads</button>
+            <button type="button" class="ws-subtab" data-lead-filter="New">New</button>
+            <button type="button" class="ws-subtab" data-lead-filter="Contacted">Contacted</button>
+            <button type="button" class="ws-subtab" data-lead-filter="Discussion">Discussion</button>
+            <button type="button" class="ws-subtab" data-lead-filter="Quotation Sent">Quotation Sent</button>
+            <button type="button" class="ws-subtab" data-lead-filter="Approved">Approved</button>
+          </div>
+
+          <div class="ws-split">
+            <div class="ws-card">
+              <div class="ws-card-head">
+                <h3>Enquiries &amp; Leads (<span id="ws-crm-lead-count">0</span>)</h3>
+              </div>
+              <div id="ws-crm-enquiries" class="ws-list"></div>
             </div>
-            <div id="ws-crm-enquiries" class="ws-list"></div>
+            <div class="ws-card">
+              <div class="ws-card-head">
+                <h3>Projects (<span id="ws-crm-proj-count">0</span>)</h3>
+              </div>
+              <div id="ws-crm-projects" class="ws-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Orders & Private Paytm UPI QR Manager -->
+        <div id="crm-panel-orders" hidden>
+          <div class="ws-split">
+            <div class="ws-card">
+              <div class="ws-card-head">
+                <h3>Customer Orders &amp; Manual Verification (<span id="ws-orders-count">0</span>)</h3>
+              </div>
+              <div id="ws-orders-list" class="ws-list"></div>
+            </div>
+            <div class="ws-card" data-admin-only>
+              <div class="ws-card-head">
+                <h3>Private Paytm UPI QR Setup</h3>
+              </div>
+              <p class="ws-muted">Upload your downloaded Paytm UPI QR PDF or PNG/JPG image here. It stays private in Supabase and displays securely only inside active Checkout orders (never in GitHub).</p>
+              <form id="ws-qr-config-form" class="ws-form">
+                <label class="ws-field">
+                  <span>Paytm UPI QR PDF or Image</span>
+                  <input type="file" id="ws-qr-file-input" accept="application/pdf,image/*" />
+                </label>
+                <label class="ws-field">
+                  <span>QR Label</span>
+                  <input type="text" id="ws-qr-label" value="SYQORVA TECHNOLOGIES • Paytm Business UPI" />
+                </label>
+                <label class="ws-field">
+                  <span>Checkout Instructions</span>
+                  <textarea id="ws-qr-instructions" rows="2">Scan with Paytm, PhonePe, or Google Pay, pay exact order amount, and submit your 12-digit UTR.</textarea>
+                </label>
+                <label class="ws-field" style="display:flex; align-items:center; gap:0.5rem;">
+                  <input type="checkbox" id="ws-qr-active" checked style="width:auto;" />
+                  <span>Show QR cleanly on active /checkout/ orders</span>
+                </label>
+                <div id="ws-qr-preview-wrap" style="text-align:center;">
+                  <img id="ws-qr-admin-preview" alt="Paytm UPI QR Preview" hidden style="max-width:200px; border-radius:10px; background:#fff; padding:8px;" />
+                </div>
+                <button type="submit" class="ws-btn ws-btn-primary">Save Paytm QR to Checkout</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 3: Verified Sales Prospects & Pitch Outreach -->
+        <div id="crm-panel-prospects" hidden>
+          <div class="ws-subtabs" id="ws-prospect-filters">
+            <button type="button" class="ws-subtab is-active" data-prospect-filter="All">All Prospects</button>
+            <button type="button" class="ws-subtab" data-prospect-filter="High">High Priority</button>
+            <button type="button" class="ws-subtab" data-prospect-filter="Email">Has Email</button>
+            <button type="button" class="ws-subtab" data-prospect-filter="Orai">Orai Local</button>
           </div>
           <div class="ws-card">
             <div class="ws-card-head">
-              <h3>Projects (<span id="ws-crm-proj-count">0</span>)</h3>
+              <h3>Researched SME &amp; Local Prospects (<span id="ws-prospects-count">0</span>)</h3>
             </div>
-            <div id="ws-crm-projects" class="ws-list"></div>
+            <div id="ws-prospects-list" class="ws-list"></div>
+          </div>
+        </div>
+
+        <!-- Panel 4: Automation & Notifications Log -->
+        <div id="crm-panel-alerts" hidden>
+          <div class="ws-card">
+            <div class="ws-card-head">
+              <h3>Notifications &amp; Daily Summary Log</h3>
+              <button type="button" class="ws-btn ws-btn-primary ws-btn-sm" id="ws-daily-summary-btn">Generate Daily Summary</button>
+            </div>
+            <div id="ws-alerts-list" class="ws-list"></div>
           </div>
         </div>
       </section>
@@ -653,6 +750,6 @@
 
   <div class="ws-toast-box" id="ws-toast-box" aria-live="polite"></div>
 
-  <script type="module" src="/assets/js/workspace-app.js?v=20261219e"></script>
+  <script type="module" src="/assets/js/workspace-app.js?v=20261219f"></script>
 </body>
 </html>

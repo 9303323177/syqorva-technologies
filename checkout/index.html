@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Checkout &amp; Order Tracker — SYQORVA TECHNOLOGIES</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/jpeg" href="/assets/images/syqorva-mark.jpg" />
+  <link rel="stylesheet" href="/assets/css/styles.css?v=20261213b" />
+  <link rel="stylesheet" href="/assets/css/revenue.css?v=20261219a" />
+</head>
+<body>
+  <div class="ambient-bg" id="ambient-bg" data-universe-state="fallback" aria-hidden="true">
+    <div class="ambient-gradient"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-link" aria-label="SYQORVA TECHNOLOGIES Home">
+        <span class="brand-mark-frame">
+          <img src="/assets/images/syqorva-mark.jpg" alt="SYQORVA TECHNOLOGIES" class="brand-mark" width="44" height="44" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">SYQORVA</span>
+          <span class="brand-sub">TECHNOLOGIES</span>
+        </span>
+      </a>
+      <nav class="primary-nav" aria-label="Checkout Navigation">
+        <ul class="nav-list">
+          <li><a href="/" class="nav-link">Home</a></li>
+          <li><a href="/offer/" class="nav-link">Packages</a></li>
+          <li><a href="/legal/refund-policy.html" class="nav-link">Refund Policy</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="subpage-main rev-main">
+    <div class="container">
+      <p class="section-kicker">SYQORVA Order &amp; UPI Verification</p>
+      <h1 style="margin-bottom: 1.5rem;">Order Checkout &amp; Payment Status</h1>
+
+      <div class="rev-checkout-grid">
+        <!-- Left Column: Place Order OR Track Order -->
+        <div style="display:grid; gap:1.25rem;">
+          <section class="glass-card rev-panel">
+            <h2>1. Create Service Order</h2>
+            <p class="rev-meta">Generates an official Order ID stored in SYQORVA CRM before UPI payment.</p>
+            <form id="rev-order-form" style="display:grid; gap:0.85rem;">
+              <div class="rev-field">
+                <label for="ord-pkg">Selected Package</label>
+                <select id="ord-pkg" name="packageSlug" required>
+                  <option value="micro-boost">Digital Card &amp; WhatsApp Lead Booster — Rs.1,250</option>
+                  <option value="starter-web" selected>48-Hour Business Website + Lead System — Rs.2,500</option>
+                  <option value="growth-crm">Growth Website + CRM &amp; Enquiry Portal — Rs.5,000</option>
+                </select>
+              </div>
+              <div class="rev-field">
+                <label for="ord-name">Your Full Name</label>
+                <input type="text" id="ord-name" name="customerName" required placeholder="e.g. Rajesh Verma" />
+              </div>
+              <div class="rev-field">
+                <label for="ord-biz">Business / Clinic / Brand Name</label>
+                <input type="text" id="ord-biz" name="businessName" placeholder="e.g. Verma Dental Care" />
+              </div>
+              <div class="rev-field">
+                <label for="ord-email">Email Address (used to track order)</label>
+                <input type="email" id="ord-email" name="customerEmail" required placeholder="name@business.com" />
+              </div>
+              <div class="rev-field">
+                <label for="ord-phone">Phone / WhatsApp Number</label>
+                <input type="tel" id="ord-phone" name="customerPhone" required placeholder="+91 98XXXXXXXX" />
+              </div>
+              <div class="rev-field">
+                <label for="ord-notes">Project Brief / Requirements (optional)</label>
+                <textarea id="ord-notes" name="notes" rows="2" placeholder="City, preferred colors, key pages..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-3d btn-primary">Generate Order ID &amp; Show UPI QR</button>
+              <p class="form-feedback" id="rev-order-feedback" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+
+          <section class="glass-card rev-panel">
+            <h3>Track Existing Order Status</h3>
+            <form id="rev-track-form" style="display:grid; gap:0.75rem;">
+              <div class="rev-field">
+                <label for="trk-code">Order ID</label>
+                <input type="text" id="trk-code" placeholder="SYQ-ORD-20261219-XXXX" required />
+              </div>
+              <div class="rev-field">
+                <label for="trk-email">Order Email</label>
+                <input type="email" id="trk-email" placeholder="name@business.com" required />
+              </div>
+              <button type="submit" class="btn btn-3d btn-secondary">Load Order &amp; Payment Status</button>
+              <p class="form-feedback" id="rev-track-feedback" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+        </div>
+
+        <!-- Right Column: Active Order Summary + Paytm QR + UTR Submission -->
+        <section class="glass-card rev-panel" id="rev-active-order-panel">
+          <h2>2. UPI QR Payment &amp; Verification</h2>
+          <div id="rev-empty-checkout">
+            <p class="rev-meta">Create a new order on the left (or load an existing Order ID) to view the payment summary, authorized Paytm UPI QR, and submit your UTR reference.</p>
+            <div class="rev-qr-box" style="margin-top:0.75rem;">
+              <strong>Verification Guarantee</strong>
+              <p class="rev-meta" style="margin:0;">Every UTR submitted here stays in <code>PENDING_VERIFICATION</code> until manually verified by Founder Sakshi Yadav against merchant bank/Paytm records. We never auto-approve screenshots.</p>
+            </div>
+          </div>
+
+          <div id="rev-order-summary" hidden style="display:grid; gap:1rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+              <div>
+                <p class="rev-meta" style="margin:0;">Order Reference</p>
+                <strong id="sum-order-code" style="font-size:1.15rem;">—</strong>
+              </div>
+              <span class="rev-status-pill" id="sum-status">PENDING_PAYMENT</span>
+            </div>
+
+            <div style="padding:0.9rem; border-radius:12px; background:rgba(15,23,42,0.55); border:1px solid rgba(148,163,184,0.18);">
+              <div style="display:flex; justify-content:space-between; gap:0.75rem;">
+                <span id="sum-package">—</span>
+                <strong id="sum-amount" style="color:#00d8ff;">Rs.0</strong>
+              </div>
+              <p class="rev-meta" id="sum-customer" style="margin:0.35rem 0 0;"></p>
+            </div>
+
+            <div class="rev-qr-box" id="rev-qr-container">
+              <strong id="qr-title-label">SYQORVA TECHNOLOGIES &bull; Paytm Business UPI</strong>
+              <img id="rev-qr-image" class="rev-qr-img" alt="Authorized SYQORVA Paytm UPI QR" hidden />
+              <div id="rev-qr-unconfigured" hidden>
+                <p class="rev-meta" style="margin:0 0 0.75rem;">
+                  Merchant Paytm UPI QR is currently awaiting Founder activation in the Admin Console. Your Order ID is saved — tap below to request the direct Paytm QR via WhatsApp so Founder Sakshi Yadav can confirm it immediately.
+                </p>
+                <a id="rev-wa-fallback" href="https://wa.me/919303323177" target="_blank" rel="noopener noreferrer" class="btn btn-3d btn-secondary">
+                  Request Paytm QR on WhatsApp
+                </a>
+              </div>
+              <p class="rev-meta" id="qr-instructions" style="margin:0;"></p>
+            </div>
+
+            <form id="rev-utr-form" style="display:grid; gap:0.75rem;">
+              <div class="rev-field">
+                <label for="utr-input">Submit UPI Transaction ID / UTR Reference (after paying)</label>
+                <input type="text" id="utr-input" minlength="6" maxlength="64" required placeholder="e.g. 635412345678 (12-digit UTR)" />
+              </div>
+              <div class="rev-field">
+                <label for="utr-note">Payer UPI App / Note (optional)</label>
+                <input type="text" id="utr-note" placeholder="e.g. Paid via Paytm / PhonePe" />
+              </div>
+              <button type="submit" class="btn btn-3d btn-primary">Submit UTR for Verification</button>
+              <p class="form-feedback" id="rev-utr-feedback" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <nav class="rev-legal-links" style="justify-content:flex-start; margin-top:0.5rem;">
+            <a href="/legal/terms.html">Terms</a>
+            <a href="/legal/refund-policy.html">Refund Policy</a>
+            <a href="/legal/privacy-policy.html">Privacy Policy</a>
+          </nav>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/assets/js/checkout-app.js?v=20261219a"></script>
+</body>
+</html>
