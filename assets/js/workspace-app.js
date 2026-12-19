@@ -1236,7 +1236,37 @@ async function enterAppIfSignedIn() {
   }
 }
 
+function ensureMobileSafeAreaFallback() {
+  const root = document.documentElement;
+  const isNativeWebView =
+    Boolean(window.Capacitor?.isNativePlatform?.()) ||
+    (/Android/i.test(navigator.userAgent) && /\bwv\b/i.test(navigator.userAgent));
+  if (!isNativeWebView || !document.body) return;
+
+  const probe = document.createElement("div");
+  probe.style.cssText =
+    "position:fixed;top:0;left:0;height:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px));padding-bottom:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px));visibility:hidden;pointer-events:none;";
+  document.body.appendChild(probe);
+  const rect = probe.getBoundingClientRect();
+  const computedBottom = parseFloat(getComputedStyle(probe).paddingBottom) || 0;
+  probe.remove();
+
+  if (rect.height < 4) {
+    root.style.setProperty("--ws-safe-top-fallback", "36px");
+  } else {
+    root.style.removeProperty("--ws-safe-top-fallback");
+  }
+
+  if (computedBottom < 4) {
+    root.style.setProperty("--ws-safe-bottom-fallback", "12px");
+  } else {
+    root.style.removeProperty("--ws-safe-bottom-fallback");
+  }
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
+  ensureMobileSafeAreaFallback();
+  window.addEventListener("resize", ensureMobileSafeAreaFallback);
   initTheme();
   await initBackendDetection();
 

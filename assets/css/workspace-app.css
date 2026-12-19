@@ -13,6 +13,8 @@
   --ws-danger: #ef4444;
   --ws-radius: 14px;
   --ws-shadow: 0 12px 30px rgba(2, 6, 23, 0.42);
+  --ws-safe-top: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px), var(--ws-safe-top-fallback, 0px));
+  --ws-safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px), var(--ws-safe-bottom-fallback, 0px));
 }
 
 [data-theme="light"] {
@@ -54,7 +56,7 @@ h1, h2, h3, h4 {
   min-height: 100dvh;
   display: grid;
   place-items: center;
-  padding: 1.25rem;
+  padding: calc(1.25rem + var(--ws-safe-top)) 1.25rem calc(1.25rem + var(--ws-safe-bottom));
   background: radial-gradient(circle at top right, rgba(0, 102, 255, 0.22), transparent 52%), var(--ws-bg);
 }
 
@@ -116,7 +118,7 @@ h1, h2, h3, h4 {
   min-height: 100dvh;
   display: grid;
   grid-template-columns: 230px minmax(0, 1fr);
-  grid-template-rows: 62px minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
   grid-template-areas:
     "top top"
     "nav main";
@@ -131,7 +133,8 @@ h1, h2, h3, h4 {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0 1rem;
+  min-height: calc(62px + var(--ws-safe-top));
+  padding: var(--ws-safe-top) 1rem 0;
   background: var(--ws-surface);
   border-bottom: 1px solid var(--ws-border);
 }
@@ -814,7 +817,7 @@ h1, h2, h3, h4 {
   inset: 0;
   z-index: 80;
   background: rgba(2, 6, 23, 0.78);
-  padding: 1rem;
+  padding: calc(1rem + var(--ws-safe-top)) 1rem calc(1rem + var(--ws-safe-bottom));
   overflow-y: auto;
   display: grid;
   place-items: start center;
@@ -900,10 +903,14 @@ h1, h2, h3, h4 {
 @media (max-width: 860px) {
   .ws-shell {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 58px minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
     grid-template-areas:
       "top"
       "main";
+  }
+
+  .ws-topbar {
+    min-height: calc(58px + var(--ws-safe-top));
   }
 
   .ws-nav {
@@ -913,7 +920,7 @@ h1, h2, h3, h4 {
     z-index: 60;
     flex-direction: row;
     justify-content: space-around;
-    padding: 0.35rem 0.3rem calc(0.45rem + env(safe-area-inset-bottom, 0px));
+    padding: 0.35rem 0.3rem calc(0.45rem + var(--ws-safe-bottom));
     border-right: 0;
     border-top: 1px solid var(--ws-border);
     background: var(--ws-surface);
@@ -930,7 +937,7 @@ h1, h2, h3, h4 {
   }
 
   .ws-main {
-    padding: 0.95rem 0.85rem calc(5.4rem + env(safe-area-inset-bottom, 0px));
+    padding: 0.95rem 0.85rem calc(5.4rem + var(--ws-safe-bottom));
   }
 
   .ws-punch-card,
@@ -953,7 +960,7 @@ h1, h2, h3, h4 {
 
 @media (max-width: 520px) {
   .ws-topbar {
-    padding: 0 0.65rem;
+    padding: var(--ws-safe-top) 0.65rem 0;
     gap: 0.45rem;
   }
 
