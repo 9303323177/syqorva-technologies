@@ -30,7 +30,10 @@ import {
   signInWithEmail,
   signOut,
   submitLeaveRequest,
+  updateEnquiry,
+  updateOwnPassword,
   updateProfileById,
+  upsertProject,
   upsertQuotation,
   upsertTeamTask,
 } from "./supabase-client.js?v=20261217a";
@@ -49,8 +52,23 @@ const state = {
   enquiries: [],
   projects: [],
   activeGroupId: "",
+  crmLeadFilter: "All",
   timerHandle: null,
 };
+
+function getDisplayName(profile) {
+  if (!profile) return "Team Member";
+  const raw = (profile.full_name || "").trim();
+  if (raw) return raw;
+  const local = String(profile.email || "").split("@")[0].replace(/[._-]+/g, " ").trim();
+  return local ? local.replace(/\b\w/g, (c) => c.toUpperCase()) : "Team Member";
+}
+
+function getInitials(name) {
+  const parts = String(name || "SY").trim().split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+  return String(parts[0] || "SY").slice(0, 2).toUpperCase();
+}
 
 function el(tag, className = "", text = null) {
   const node = document.createElement(tag);
@@ -451,6 +469,13 @@ function renderUsers() {
       )
     );
 
+    const cardTopActions = el("div", "ws-row-actions");
+    const idBtn = el("button", "ws-btn ws-btn-ghost ws-btn-sm", "ID Card");
+    idBtn.type = "button";
+    idBtn.addEventListener("click", () => openEmployeeIdCardModal(u));
+    cardTopActions.appendChild(idBtn);
+    card.appendChild(cardTopActions);
+
     if (state.isAdmin) {
       const ctrl = el("div", "ws-inline-form");
       const roleSel = document.createElement("select");
@@ -598,6 +623,9 @@ function openQuotePreviewModal(q) {
   const sheet = document.getElementById("ws-printable-sheet");
   const waBtn = document.getElementById("ws-share-quote-wa");
   if (!modal || !sheet) return;
+
+  document.getElementById("ws-idcard-sheet")?.classList.remove("ws-print-active");
+  sheet.classList.add("ws-print-active");
 
   sheet.replaceChildren();
 
@@ -750,24 +778,191 @@ function renderQuotations() {
   });
 }
 
-/* --- CRM View --- */
+function openEmployeeIdCardModal(u) {
+  const modal = document.getElementById("ws-idcard-modal");
+  const sheet = document.getElementById("ws-idcard-sheet");
+  if (!modal || !sheet || !u) return;
+
+  document.getElementById("ws-printable-sheet")?.classList.remove("ws-print-active");
+  sheet.classList.add("ws-print-active");
+  sheet.replaceChildren();
+
+  const name = getDisplayName(u);
+  const head = el("div", "ws-idcard-head");
+  const brand = el("div", "ws-idcard-brand");
+  const logo = document.createElement("img");
+  logo.src = "/assets/images/syqorva-mark.jpg";
+  logo.alt = "SYQORVA TECHNOLOGIES";
+  const bText = el("div");
+  bText.append(
+    el("strong", "", "SYQORVA TECHNOLOGIES"),
+    el("div", "", "Official Digital ID Card")
+  );
+  bText.lastChild.style.fontSize = "0.72rem";
+  brand.append(logo, bText);
+  head.append(
+    brand,
+    el("span", "ws-badge", u.is_active !== false ? "ACTIVE" : "INACTIVE")
+  );
+
+  const body = el("div", "ws-idcard-body");
+  const avatar = el("div", "ws-idcard-avatar", getInitials(name));
+  const titleWrap = el("div");
+  const titleH = el("h3", "", name);
+  titleH.style.color = "#ffffff";
+  const desigP = el("p", "", u.designation || (u.role === "admin" ? "Administrator" : "Team Member"));
+  desigP.style.cssText = "margin:0.2rem 0 0;font-size:0.86rem;color:#7dd3fc;font-weight:600;";
+  titleWrap.append(titleH, desigP);
+
+  const grid = el("div", "ws-idcard-grid");
+  const fields = [
+    ["Employee ID", u.employee_code || "SYQ-STAFF"],
+    ["Role", String(u.role || "employee").toUpperCase()],
+    ["Department", u.department || "SYQORVA Operations"],
+    ["Joined", u.joining_date || (u.created_at ? u.created_at.slice(0, 10) : "--")],
+    ["Phone", u.phone || "+91 9303323177"],
+    ["Work Email", u.email],
+  ];
+  fields.forEach(([label, val]) => {
+    const f = el("div", "ws-idcard-field");
+    f.append(el("span", "", label), el("strong", "", val));
+    grid.appendChild(f);
+  });
+
+  body.append(avatar, titleWrap, grid);
+
+  const foot = el("div", "ws-idcard-foot");
+  foot.append(
+    el("span", "", "Orai, Uttar Pradesh • UDYAM-UP-37-0038248"),
+    el("strong", "", "Verified Staff")
+  );
+
+  sheet.append(head, body, foot);
+  modal.hidden = false;
+}
+
+function openProfileModal() {
+  const modal = document.getElementById("ws-profile-modal");
+  const u = state.profile;
+  if (!modal || !u) return;
+
+  const name = getDisplayName(u);
+  document.getElementById("ws-profile-avatar-lg").textContent = getInitials(name);
+  document.getElementById("ws-profile-name-display").textContent = name;
+  document.getElementById("ws-profile-role-line").textContent =
+    `${u.designation || u.role.toUpperCase()}${u.department ? " • " + u.department : ""}${u.employee_code ? " • " + u.employee_code : ""}`;
+  document.getElementById("ws-profile-email-display").textContent = u.email;
+
+  document.getElementById("ws-prof-name").value = u.full_name || name;
+  document.getElementById("ws-prof-phone").value = u.phone || "";
+  document.getElementById("ws-prof-code").value = u.employee_code || "";
+  document.getElementById("ws-prof-dept").value = u.department || "";
+  document.getElementById("ws-prof-desig").value = u.designation || "";
+
+  modal.hidden = false;
+}
+
+/* --- CRM View & Dashboard Leads --- */
+function renderDashboardLeads() {
+  const box = document.getElementById("ws-dash-leads-list");
+  if (!box) return;
+  box.replaceChildren();
+  if (!state.isAdmin) {
+    box.appendChild(el("p", "ws-muted", "Client enquiries & leads are visible to Founder / Admin accounts."));
+    return;
+  }
+  if (!state.enquiries.length) {
+    box.appendChild(el("p", "ws-muted", "No client enquiries received yet. Leads from your website appear here automatically."));
+    return;
+  }
+  state.enquiries.slice(0, 4).forEach((eq) => {
+    const card = el("div", "ws-list-item");
+    const top = el("div", "ws-item-top");
+    top.append(
+      el("strong", "", `${eq.name} — ${eq.business_name}`),
+      el("span", `ws-badge ${eq.status === "New" ? "is-warn" : eq.status === "Approved" ? "is-ok" : ""}`, eq.status)
+    );
+    card.append(
+      top,
+      el("p", "ws-muted", `${eq.service_type} • Budget: ${eq.estimated_budget || "Custom Quote"} • ${eq.phone || eq.email}`)
+    );
+    box.appendChild(card);
+  });
+}
+
 function renderCrm() {
   const eqList = document.getElementById("ws-crm-enquiries");
   const projList = document.getElementById("ws-crm-projects");
+  const search = (document.getElementById("ws-crm-search")?.value || "").trim().toLowerCase();
+
   if (eqList) {
     eqList.replaceChildren();
-    if (!state.enquiries.length) {
-      eqList.appendChild(el("p", "ws-muted", "No enquiries recorded yet."));
+    const filtered = state.enquiries.filter((eq) => {
+      const statusOk = state.crmLeadFilter === "All" || eq.status === state.crmLeadFilter;
+      const textOk =
+        !search ||
+        `${eq.name} ${eq.business_name} ${eq.service_type} ${eq.email} ${eq.phone || ""} ${eq.details}`
+          .toLowerCase()
+          .includes(search);
+      return statusOk && textOk;
+    });
+
+    const leadCountEl = document.getElementById("ws-crm-lead-count");
+    if (leadCountEl) leadCountEl.textContent = String(filtered.length);
+
+    if (!filtered.length) {
+      eqList.appendChild(el("p", "ws-muted", state.isAdmin ? "No matching enquiries or leads." : "CRM leads are restricted to Admin role."));
     } else {
-      state.enquiries.forEach((eq) => {
+      filtered.forEach((eq) => {
         const card = el("div", "ws-list-item");
         const top = el("div", "ws-item-top");
-        top.append(el("strong", "", `${eq.name} — ${eq.business_name}`), el("span", "ws-badge", eq.status));
-        card.append(
-          top,
-          el("p", "ws-muted", `${eq.service_type} • ${eq.phone || eq.email}`)
+        const badgeCls =
+          eq.status === "New"
+            ? "is-warn"
+            : eq.status === "Approved"
+              ? "is-ok"
+              : eq.status === "Rejected"
+                ? "is-bad"
+                : "";
+        top.append(
+          el("strong", "", `${eq.name} — ${eq.business_name}`),
+          el("span", `ws-badge ${badgeCls}`, eq.status)
         );
-        const mkQuote = el("button", "ws-btn ws-btn-ghost ws-btn-sm", "Create Quote");
+        card.appendChild(top);
+
+        card.appendChild(
+          el(
+            "p",
+            "ws-muted",
+            `${eq.service_type}${eq.complexity ? " (" + eq.complexity + ")" : ""} • Budget: ${eq.estimated_budget || "Custom Quote"} • ${eq.created_at ? eq.created_at.slice(0, 10) : ""}`
+          )
+        );
+        card.appendChild(el("p", "ws-muted", `Contact: ${eq.email}${eq.phone ? " • " + eq.phone : ""}`));
+        card.appendChild(el("p", "", eq.details));
+
+        const features = Array.isArray(eq.selected_features) ? eq.selected_features : [];
+        if (features.length) {
+          const chips = el("div", "ws-chips");
+          features.forEach((f) => chips.appendChild(el("span", "ws-chip", f)));
+          card.appendChild(chips);
+        }
+
+        // Quick contact + Quote + Convert actions
+        const quickRow = el("div", "ws-row-actions");
+        if (eq.phone) {
+          const digits = String(eq.phone).replace(/\D/g, "");
+          const callA = el("a", "ws-btn ws-btn-ghost ws-btn-sm", "Call");
+          callA.href = `tel:${eq.phone}`;
+          const waA = el("a", "ws-btn ws-btn-whatsapp ws-btn-sm", "WhatsApp");
+          waA.href = `https://wa.me/${digits.length === 10 ? "91" + digits : digits}?text=${encodeURIComponent(`Hello ${eq.name}, thank you for contacting SYQORVA TECHNOLOGIES regarding ${eq.service_type}.`)}`;
+          waA.target = "_blank";
+          waA.rel = "noopener noreferrer";
+          quickRow.append(callA, waA);
+        }
+        const mailA = el("a", "ws-btn ws-btn-ghost ws-btn-sm", "Email");
+        mailA.href = `mailto:${eq.email}`;
+
+        const mkQuote = el("button", "ws-btn ws-btn-primary ws-btn-sm", "Create Quote");
         mkQuote.type = "button";
         mkQuote.addEventListener("click", () => {
           setActiveTab("quotations");
@@ -780,11 +975,72 @@ function renderCrm() {
           wrap.replaceChildren();
           addQuoteItemRow({ title: eq.service_type, qty: 1, rate: 0 });
         });
-        card.appendChild(mkQuote);
+
+        const convBtn = el("button", "ws-btn ws-btn-ghost ws-btn-sm", "Convert to Project");
+        convBtn.type = "button";
+        convBtn.addEventListener("click", async () => {
+          try {
+            const code = eq.assigned_project_code || `SYQ-${Date.now().toString().slice(-4)}`;
+            await upsertProject({
+              project_code: code,
+              client_email: eq.email,
+              project_name: `${eq.business_name} (${eq.service_type})`,
+              service_category: eq.service_type,
+              status: "Discovery",
+              progress_percent: 10,
+            });
+            await updateEnquiry(eq.id, { status: "Approved", assigned_project_code: code });
+            toast(`Converted to Project ${code}`);
+            await reloadAll();
+          } catch (err) {
+            toast(err.message);
+          }
+        });
+
+        quickRow.append(mailA, mkQuote, convBtn);
+        card.appendChild(quickRow);
+
+        // Inline Lead Status + Notes update
+        const editRow = el("div", "ws-inline-form");
+        const stSel = document.createElement("select");
+        ["New", "Contacted", "Discussion", "Quotation Sent", "Approved", "Rejected"].forEach((st) => {
+          const opt = document.createElement("option");
+          opt.value = st;
+          opt.textContent = st;
+          opt.selected = eq.status === st;
+          stSel.appendChild(opt);
+        });
+        const noteIn = document.createElement("input");
+        noteIn.placeholder = "Internal follow-up note";
+        noteIn.value = eq.internal_notes || "";
+        const codeIn = document.createElement("input");
+        codeIn.placeholder = "Ref Code (e.g. SYQ-101)";
+        codeIn.value = eq.assigned_project_code || "";
+        const saveLeadBtn = el("button", "ws-btn ws-btn-primary ws-btn-sm", "Update Lead");
+        saveLeadBtn.type = "button";
+        saveLeadBtn.addEventListener("click", async () => {
+          try {
+            await updateEnquiry(eq.id, {
+              status: stSel.value,
+              internal_notes: noteIn.value.trim() || null,
+              assigned_project_code: codeIn.value.trim() || null,
+            });
+            toast("Lead updated.");
+            await reloadAll();
+          } catch (err) {
+            toast(err.message);
+          }
+        });
+        editRow.append(stSel, noteIn, codeIn, saveLeadBtn);
+        card.appendChild(editRow);
+
         eqList.appendChild(card);
       });
     }
   }
+
+  const projCountEl = document.getElementById("ws-crm-proj-count");
+  if (projCountEl) projCountEl.textContent = String(state.projects.length);
 
   if (projList) {
     projList.replaceChildren();
@@ -859,7 +1115,19 @@ async function reloadAll() {
   renderGroups();
   renderUsers();
   renderQuotations();
+  renderDashboardLeads();
   renderCrm();
+}
+
+function updateHeaderIdentity() {
+  if (!state.profile) return;
+  const displayName = getDisplayName(state.profile);
+  const firstName = displayName.split(" ")[0] || displayName;
+  document.getElementById("ws-user-meta").textContent =
+    `${displayName} • ${state.profile.role.toUpperCase()}`;
+  document.getElementById("ws-greet-name").textContent = firstName;
+  const avatarBtn = document.getElementById("ws-profile-btn");
+  if (avatarBtn) avatarBtn.textContent = getInitials(displayName);
 }
 
 async function enterAppIfSignedIn() {
@@ -898,10 +1166,7 @@ async function enterAppIfSignedIn() {
       node.hidden = !state.isAdmin;
     });
 
-    document.getElementById("ws-user-meta").textContent =
-      `${profile.full_name || profile.email} • ${profile.role.toUpperCase()}`;
-    document.getElementById("ws-greet-name").textContent =
-      (profile.full_name || profile.email).split(" ")[0];
+    updateHeaderIdentity();
     document.getElementById("ws-today-date").textContent = new Date().toLocaleDateString(undefined, {
       weekday: "long",
       year: "numeric",
@@ -1202,6 +1467,69 @@ document.addEventListener("DOMContentLoaded", async () => {
     document.getElementById("ws-quote-modal").hidden = true;
   });
   document.getElementById("ws-print-quote-btn")?.addEventListener("click", () => window.print());
+
+  // Profile Modal & Digital Employee ID Card Listeners
+  document.getElementById("ws-profile-btn")?.addEventListener("click", openProfileModal);
+  document.getElementById("ws-topbar-profile-trigger")?.addEventListener("click", openProfileModal);
+  document.getElementById("ws-close-profile-modal")?.addEventListener("click", () => {
+    document.getElementById("ws-profile-modal").hidden = true;
+  });
+  document.getElementById("ws-open-my-idcard-btn")?.addEventListener("click", () => {
+    document.getElementById("ws-profile-modal").hidden = true;
+    openEmployeeIdCardModal(state.profile);
+  });
+  document.getElementById("ws-close-idcard-modal")?.addEventListener("click", () => {
+    document.getElementById("ws-idcard-modal").hidden = true;
+  });
+  document.getElementById("ws-print-idcard-btn")?.addEventListener("click", () => window.print());
+
+  document.getElementById("ws-profile-edit-form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!state.profile) return;
+    const payload = {
+      full_name: document.getElementById("ws-prof-name").value.trim(),
+      phone: document.getElementById("ws-prof-phone").value.trim() || null,
+    };
+    if (state.isAdmin) {
+      payload.employee_code = document.getElementById("ws-prof-code").value.trim() || null;
+      payload.department = document.getElementById("ws-prof-dept").value.trim() || null;
+      payload.designation = document.getElementById("ws-prof-desig").value.trim() || null;
+    }
+    try {
+      const updated = await updateProfileById(state.profile.id, payload);
+      if (updated && updated[0]) state.profile = updated[0];
+      updateHeaderIdentity();
+      openProfileModal();
+      await reloadAll();
+      toast("Profile updated.");
+    } catch (err) {
+      toast(err.message);
+    }
+  });
+
+  document.getElementById("ws-profile-pw-form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const pw = document.getElementById("ws-prof-newpw").value;
+    try {
+      await updateOwnPassword(pw);
+      e.target.reset();
+      toast("Password updated.");
+    } catch (err) {
+      toast(err.message);
+    }
+  });
+
+  // CRM Search & Lead Filters
+  document.getElementById("ws-crm-search")?.addEventListener("input", renderCrm);
+  document.querySelectorAll("[data-lead-filter]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.crmLeadFilter = btn.dataset.leadFilter || "All";
+      document.querySelectorAll("[data-lead-filter]").forEach((b) =>
+        b.classList.toggle("is-active", b === btn)
+      );
+      renderCrm();
+    });
+  });
 
   await enterAppIfSignedIn();
 });

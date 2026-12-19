@@ -142,6 +142,146 @@ h1, h2, h3, h4 {
   gap: 0.65rem;
   min-width: 0;
   flex: 1 1 auto;
+  cursor: pointer;
+}
+
+.ws-avatar-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 216, 255, 0.55);
+  background: linear-gradient(135deg, #0066ff, #00b8ff);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.78rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.ws-avatar-lg {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #0066ff, #00b8ff);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1.25rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.ws-profile-hero {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem;
+  border-radius: 12px;
+  background: var(--ws-card-alt);
+  border: 1px solid var(--ws-border);
+}
+
+.ws-modal-sm {
+  max-width: 520px;
+}
+
+.ws-modal-id {
+  max-width: 400px;
+}
+
+/* Digital Employee ID Card */
+.ws-idcard {
+  background: linear-gradient(160deg, #06132b 0%, #0b2248 65%, #071937 100%);
+  color: #f8fafc;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 216, 255, 0.4);
+  overflow: hidden;
+  box-shadow: 0 22px 50px rgba(2, 6, 23, 0.55);
+  display: grid;
+}
+
+.ws-idcard-head {
+  padding: 1.05rem 1.2rem;
+  background: linear-gradient(135deg, #0052d4, #00a8ff);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.ws-idcard-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.ws-idcard-brand img {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 2px;
+}
+
+.ws-idcard-body {
+  padding: 1.35rem 1.25rem;
+  display: grid;
+  gap: 1rem;
+  text-align: center;
+}
+
+.ws-idcard-avatar {
+  width: 82px;
+  height: 82px;
+  margin: 0 auto;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #0066ff, #00d8ff);
+  border: 3px solid rgba(255, 255, 255, 0.32);
+  color: #ffffff;
+  font-size: 1.85rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+.ws-idcard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 12px;
+  padding: 0.85rem;
+}
+
+.ws-idcard-field span {
+  display: block;
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #93c5fd;
+}
+
+.ws-idcard-field strong {
+  display: block;
+  font-size: 0.82rem;
+  color: #ffffff;
+  word-break: break-word;
+}
+
+.ws-idcard-foot {
+  padding: 0.75rem 1.2rem;
+  background: rgba(2, 8, 24, 0.75);
+  border-top: 1px solid rgba(56, 189, 248, 0.2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.72rem;
+  color: #bae6fd;
 }
 
 .ws-topbar-left > div {
@@ -839,8 +979,8 @@ h1, h2, h3, h4 {
   body * {
     visibility: hidden;
   }
-  .ws-print-sheet,
-  .ws-print-sheet * {
+  .ws-print-active,
+  .ws-print-active * {
     visibility: visible;
   }
   .ws-modal-backdrop {

@@ -16,7 +16,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="/assets/css/workspace-app.css?v=20261219a" />
+  <link rel="stylesheet" href="/assets/css/workspace-app.css?v=20261219b" />
 </head>
 <body>
   <!-- Auth Gate -->
@@ -75,7 +75,7 @@
   <div class="ws-shell" id="ws-app-shell" hidden>
     <!-- Top App Bar -->
     <header class="ws-topbar">
-      <div class="ws-topbar-left">
+      <div class="ws-topbar-left" id="ws-topbar-profile-trigger" role="button" tabindex="0" title="View Profile &amp; ID Card">
         <img src="/assets/images/syqorva-mark.jpg" alt="SYQORVA" class="ws-topbar-logo" width="36" height="36" />
         <div>
           <span class="ws-topbar-name">SYQORVA Workspace</span>
@@ -87,7 +87,7 @@
         <span class="ws-punch-pill" id="ws-top-punch-pill">Off Shift</span>
         <button type="button" class="ws-icon-btn" id="ws-theme-btn" title="Switch Theme">Light</button>
         <button type="button" class="ws-icon-btn" id="ws-refresh-btn" title="Sync Data">Sync</button>
-        <button type="button" class="ws-icon-btn ws-btn-danger-soft" id="ws-signout-btn">Logout</button>
+        <button type="button" class="ws-avatar-btn" id="ws-profile-btn" title="My Profile &amp; ID Card" aria-label="Open Profile &amp; ID Card">SY</button>
       </div>
     </header>
 
@@ -169,8 +169,17 @@
             <button type="button" class="ws-quick-btn" data-jump-tab="attendance">Apply Leave / View Logs</button>
             <button type="button" class="ws-quick-btn" data-jump-tab="groups">Team Group Chat &amp; Tasks</button>
             <button type="button" class="ws-quick-btn" data-jump-tab="quotations">Create Client Quotation</button>
-            <button type="button" class="ws-quick-btn" data-jump-tab="users">Manage Users &amp; Staff</button>
+            <button type="button" class="ws-quick-btn" data-jump-tab="users">Users &amp; Employee ID Cards</button>
           </div>
+        </div>
+
+        <!-- Recent Leads & Enquiries Overview -->
+        <div class="ws-card">
+          <div class="ws-card-head">
+            <h3>Recent Enquiries &amp; Leads</h3>
+            <button type="button" class="ws-btn ws-btn-ghost ws-btn-sm" data-jump-tab="crm">Open CRM</button>
+          </div>
+          <div id="ws-dash-leads-list" class="ws-list"></div>
         </div>
       </section>
 
@@ -522,24 +531,112 @@
       <section class="ws-view" data-ws-view="crm" hidden>
         <div class="ws-page-head">
           <div>
-            <h2>Client Enquiries &amp; Active Projects</h2>
-            <p class="ws-muted">Live leads and projects synced from your SYQORVA website.</p>
+            <h2>Leads, Enquiries &amp; Active Projects</h2>
+            <p class="ws-muted">Manage website leads, contact via WhatsApp/Call, send quotes, and convert to projects.</p>
           </div>
-          <a href="/admin/" class="ws-btn ws-btn-ghost">Full Web Admin</a>
+          <div class="ws-row-actions">
+            <input type="search" id="ws-crm-search" class="ws-input ws-input-sm" placeholder="Search leads..." />
+            <a href="/admin/" class="ws-btn ws-btn-ghost">Full Web Admin</a>
+          </div>
+        </div>
+
+        <div class="ws-subtabs" id="ws-crm-status-filters">
+          <button type="button" class="ws-subtab is-active" data-lead-filter="All">All Leads</button>
+          <button type="button" class="ws-subtab" data-lead-filter="New">New</button>
+          <button type="button" class="ws-subtab" data-lead-filter="Contacted">Contacted</button>
+          <button type="button" class="ws-subtab" data-lead-filter="Discussion">Discussion</button>
+          <button type="button" class="ws-subtab" data-lead-filter="Quotation Sent">Quotation Sent</button>
+          <button type="button" class="ws-subtab" data-lead-filter="Approved">Approved</button>
         </div>
 
         <div class="ws-split">
           <div class="ws-card">
-            <h3>Recent Enquiries</h3>
+            <div class="ws-card-head">
+              <h3>Enquiries &amp; Leads (<span id="ws-crm-lead-count">0</span>)</h3>
+            </div>
             <div id="ws-crm-enquiries" class="ws-list"></div>
           </div>
           <div class="ws-card">
-            <h3>Projects</h3>
+            <div class="ws-card-head">
+              <h3>Projects (<span id="ws-crm-proj-count">0</span>)</h3>
+            </div>
             <div id="ws-crm-projects" class="ws-list"></div>
           </div>
         </div>
       </section>
     </main>
+  </div>
+
+  <!-- User Profile Modal -->
+  <div class="ws-modal-backdrop" id="ws-profile-modal" hidden>
+    <div class="ws-modal ws-modal-sm">
+      <div class="ws-card">
+        <div class="ws-card-head">
+          <h3>My Profile</h3>
+          <button type="button" class="ws-btn ws-btn-ghost ws-btn-sm" id="ws-close-profile-modal">Close</button>
+        </div>
+
+        <div class="ws-profile-hero">
+          <div class="ws-avatar-lg" id="ws-profile-avatar-lg">SY</div>
+          <div>
+            <h4 id="ws-profile-name-display">--</h4>
+            <p class="ws-muted" id="ws-profile-role-line">--</p>
+            <p class="ws-muted" id="ws-profile-email-display">--</p>
+          </div>
+        </div>
+
+        <div class="ws-row-actions">
+          <button type="button" class="ws-btn ws-btn-primary" id="ws-open-my-idcard-btn">View My ID Card</button>
+          <button type="button" class="ws-btn ws-btn-ghost ws-btn-danger-soft" id="ws-signout-btn">Logout</button>
+        </div>
+
+        <form id="ws-profile-edit-form" class="ws-form">
+          <div class="ws-grid-2">
+            <label class="ws-field">
+              <span>Full Name</span>
+              <input type="text" id="ws-prof-name" name="fullName" required />
+            </label>
+            <label class="ws-field">
+              <span>Phone</span>
+              <input type="tel" id="ws-prof-phone" name="phone" />
+            </label>
+          </div>
+          <div class="ws-grid-3" data-admin-only>
+            <label class="ws-field">
+              <span>Employee Code</span>
+              <input type="text" id="ws-prof-code" name="employeeCode" />
+            </label>
+            <label class="ws-field">
+              <span>Department</span>
+              <input type="text" id="ws-prof-dept" name="department" />
+            </label>
+            <label class="ws-field">
+              <span>Designation</span>
+              <input type="text" id="ws-prof-desig" name="designation" />
+            </label>
+          </div>
+          <button type="submit" class="ws-btn ws-btn-primary">Save Profile</button>
+        </form>
+
+        <form id="ws-profile-pw-form" class="ws-form">
+          <div class="ws-inline-form">
+            <input type="password" id="ws-prof-newpw" minlength="6" placeholder="New password (min 6 chars)" required />
+            <button type="submit" class="ws-btn ws-btn-ghost">Update Password</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Employee Digital ID Card Modal -->
+  <div class="ws-modal-backdrop" id="ws-idcard-modal" hidden>
+    <div class="ws-modal ws-modal-id">
+      <div class="ws-modal-actions no-print">
+        <button type="button" class="ws-btn ws-btn-primary" id="ws-print-idcard-btn">Print / Save ID Card</button>
+        <button type="button" class="ws-btn ws-btn-ghost" id="ws-close-idcard-modal">Close</button>
+      </div>
+      <div id="ws-idcard-sheet" class="ws-idcard"></div>
+    </div>
   </div>
 
   <!-- Printable Branded Quotation Modal -->
@@ -556,6 +653,6 @@
 
   <div class="ws-toast-box" id="ws-toast-box" aria-live="polite"></div>
 
-  <script type="module" src="/assets/js/workspace-app.js?v=20261217a"></script>
+  <script type="module" src="/assets/js/workspace-app.js?v=20261219b"></script>
 </body>
 </html>
