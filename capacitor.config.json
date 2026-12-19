@@ -3,7 +3,12 @@
   "appName": "SYQORVA",
   "webDir": "mobile-www",
   "server": {
-    "androidScheme": "https"
+    "url": "https://syqorva-technologies.vercel.app/app/",
+    "androidScheme": "https",
+    "errorPath": "offline.html",
+    "allowNavigation": [
+      "syqorva-technologies.vercel.app"
+    ]
   },
   "android": {
     "allowMixedContent": false,

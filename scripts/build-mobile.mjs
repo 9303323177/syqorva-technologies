@@ -35,6 +35,12 @@ for (const dir of DIRS_TO_COPY) {
   }
 }
 
+// Launch fallback offline screen cleanly when Capacitor offline errorPath triggers
+const offlinePage = path.join(rootDir, "app", "offline.html");
+if (fs.existsSync(offlinePage)) {
+  fs.copyFileSync(offlinePage, path.join(outDir, "offline.html"));
+}
+
 // Launch the Android APK straight into the Zoho-style SYQORVA Business Workspace App
 const appEntry = path.join(rootDir, "app", "index.html");
 if (fs.existsSync(appEntry)) {

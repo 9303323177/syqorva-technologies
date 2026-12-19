@@ -8,6 +8,7 @@ on:
       - "404.html"
       - "manifest.webmanifest"
       - "assets/**"
+      - "app/**"
       - "services/**"
       - "portfolio/**"
       - "client/**"

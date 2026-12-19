@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SYQORVA Workspace — Offline</title>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: radial-gradient(circle at top, #0d2244 0%, #040b18 70%);
+      color: #f1f5f9;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .card {
+      width: 100%;
+      max-width: 400px;
+      padding: 28px 24px;
+      border-radius: 20px;
+      background: rgba(10, 22, 46, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+    .logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      object-fit: cover;
+      margin-bottom: 16px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    p {
+      margin: 0 0 22px;
+      color: #94a3b8;
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 13px 18px;
+      border: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #ffffff;
+      font-size: 0.96rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .status {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: #38bdf8;
+      min-height: 1.2em;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img src="/assets/images/syqorva-mark.jpg" alt="SYQORVA" class="logo" width="64" height="64" />
+    <h1>Internet Connection Needed</h1>
+    <p>SYQORVA Workspace uses live cloud sync so you always get the latest team updates and features. Connect to mobile data or Wi-Fi and tap Retry.</p>
+    <a class="btn" id="retry-btn" href="https://syqorva-technologies.vercel.app/app/">Retry Connection</a>
+    <div class="status" id="status-msg"></div>
+  </main>
+  <script>
+    const TARGET = "https://syqorva-technologies.vercel.app/app/";
+    const statusEl = document.getElementById("status-msg");
+    document.getElementById("retry-btn").addEventListener("click", () => {
+      statusEl.textContent = "Connecting to SYQORVA Cloud...";
+    });
+    window.addEventListener("online", () => {
+      statusEl.textContent = "Back online! Loading workspace...";
+      window.location.replace(TARGET);
+    });
+  </script>
+</body>
+</html>

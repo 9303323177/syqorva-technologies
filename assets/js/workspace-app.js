@@ -1080,6 +1080,11 @@ async function reloadAll() {
   }
 
   state.profiles = profiles || [];
+  const freshMe = state.profiles.find((p) => p.id === state.profile?.id);
+  if (freshMe) {
+    state.profile = freshMe;
+    updateHeaderIdentity();
+  }
   state.attendance = attendance || [];
   state.leaves = leaves || [];
   state.groups = groups || [];
@@ -1128,6 +1133,39 @@ function updateHeaderIdentity() {
   document.getElementById("ws-greet-name").textContent = firstName;
   const avatarBtn = document.getElementById("ws-profile-btn");
   if (avatarBtn) avatarBtn.textContent = getInitials(displayName);
+}
+
+function getLoadedAssetVersion(selector, attr) {
+  const node = document.querySelector(selector);
+  const raw = node?.getAttribute(attr) || "";
+  const match = raw.match(/\?v=([A-Za-z0-9_-]+)/);
+  return match ? match[1] : "";
+}
+
+async function checkLiveAppUpdate({ reloadIfChanged = true } = {}) {
+  if (!window.location.protocol.startsWith("http") || window.location.hostname === "localhost") {
+    return false;
+  }
+  const currentJs = getLoadedAssetVersion('script[src*="workspace-app.js"]', "src");
+  const currentCss = getLoadedAssetVersion('link[href*="workspace-app.css"]', "href");
+  try {
+    const res = await fetch(`/app/index.html?ts=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) return false;
+    const html = await res.text();
+    const remoteJs = html.match(/workspace-app\.js\?v=([A-Za-z0-9_-]+)/)?.[1] || "";
+    const remoteCss = html.match(/workspace-app\.css\?v=([A-Za-z0-9_-]+)/)?.[1] || "";
+    const changed = Boolean(
+      (remoteJs && currentJs && remoteJs !== currentJs) ||
+      (remoteCss && currentCss && remoteCss !== currentCss)
+    );
+    if (changed && reloadIfChanged) {
+      toast("New app update ready. Refreshing...");
+      setTimeout(() => window.location.reload(), 650);
+    }
+    return changed;
+  } catch {
+    return false;
+  }
 }
 
 function closeAllModals() {
@@ -1248,7 +1286,17 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.getElementById("ws-client-signout")?.addEventListener("click", handleSignOut);
   document.getElementById("ws-refresh-btn")?.addEventListener("click", async () => {
     await reloadAll();
-    toast("Workspace synced.");
+    const updated = await checkLiveAppUpdate({ reloadIfChanged: true });
+    if (!updated) toast("Workspace synced.");
+  });
+
+  let lastUpdateCheckAt = Date.now();
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState !== "visible") return;
+    const now = Date.now();
+    if (now - lastUpdateCheckAt < 60_000) return;
+    lastUpdateCheckAt = now;
+    checkLiveAppUpdate({ reloadIfChanged: true });
   });
 
   // Punch In / Out
