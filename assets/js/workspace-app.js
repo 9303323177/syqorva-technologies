@@ -66,6 +66,8 @@ const state = {
   paymentConfig: null,
   pendingQrImageData: "",
   activeGroupId: "",
+  activeTab: "home",
+  tabHistory: [],
   crmLeadFilter: "All",
   prospectFilter: "All",
   timerHandle: null,
@@ -136,14 +138,74 @@ function profileNameById(uid) {
   return found ? found.full_name || found.email : "Unassigned";
 }
 
-function setActiveTab(tabName) {
+function setActiveTab(tabName, { pushHistory = true } = {}) {
+  const prevTab = state.activeTab || "home";
+  if (pushHistory && tabName !== prevTab) {
+    state.tabHistory.push(prevTab);
+    if (state.tabHistory.length > 15) state.tabHistory.shift();
+    try {
+      window.history.pushState({ wsTab: tabName }, "", `#${tabName}`);
+    } catch {
+      // Ignore history push restriction
+    }
+  }
+  state.activeTab = tabName;
   document.querySelectorAll("[data-ws-tab]").forEach((btn) => {
     btn.classList.toggle("is-active", btn.dataset.wsTab === tabName);
   });
   document.querySelectorAll("[data-ws-view]").forEach((view) => {
     view.hidden = view.dataset.wsView !== tabName;
   });
+  window.scrollTo({ top: 0, behavior: "instant" });
 }
+
+window.__syqorvaHandleBack = function handleInAppBack() {
+  const modalIds = ["ws-quote-modal", "ws-idcard-modal", "ws-profile-modal"];
+  for (const id of modalIds) {
+    const m = document.getElementById(id);
+    if (m && !m.hidden) {
+      m.hidden = true;
+      document.body.classList.remove("ws-print-active");
+      return true;
+    }
+  }
+
+  if (state.activeTab === "crm") {
+    const leadsPanel = document.getElementById("crm-panel-leads");
+    if (leadsPanel && leadsPanel.hidden) {
+      document.querySelector('[data-crm-panel="leads"]')?.click();
+      return true;
+    }
+  }
+
+  if (state.activeTab === "attendance") {
+    const logsPanel = document.getElementById("att-panel-logs");
+    if (logsPanel && logsPanel.hidden) {
+      document.querySelector('[data-att-panel="logs"]')?.click();
+      return true;
+    }
+  }
+
+  if (state.activeTab && state.activeTab !== "home") {
+    const prev = state.tabHistory.pop() || "home";
+    setActiveTab(prev, { pushHistory: false });
+    return true;
+  }
+
+  return false;
+};
+
+window.addEventListener("popstate", () => {
+  if (document.getElementById("ws-app-shell")?.hidden) return;
+  const handled = window.__syqorvaHandleBack?.();
+  if (handled) {
+    try {
+      window.history.pushState({ wsTab: state.activeTab }, "", `#${state.activeTab}`);
+    } catch {
+      // Ignore
+    }
+  }
+});
 
 function initTheme() {
   const btn = document.getElementById("ws-theme-btn");
