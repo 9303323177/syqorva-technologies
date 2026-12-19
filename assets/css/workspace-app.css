@@ -141,6 +141,12 @@ h1, h2, h3, h4 {
   align-items: center;
   gap: 0.65rem;
   min-width: 0;
+  flex: 1 1 auto;
+}
+
+.ws-topbar-left > div {
+  min-width: 0;
+  overflow: hidden;
 }
 
 .ws-topbar-logo {
@@ -387,14 +393,23 @@ h1, h2, h3, h4 {
 /* Layouts */
 .ws-split {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 1rem;
   align-items: start;
+}
+
+.ws-split > *,
+.ws-card,
+.ws-form,
+.ws-field,
+.ws-section-box {
+  min-width: 0;
 }
 
 .ws-stack {
   display: grid;
   gap: 1rem;
+  min-width: 0;
 }
 
 .ws-grid-2 {
@@ -433,8 +448,11 @@ h1, h2, h3, h4 {
 .ws-inline-form input,
 .ws-inline-form select,
 .ws-list-item select,
-.ws-list-item input {
+.ws-list-item input,
+.ws-quote-item-row input {
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   border: 1px solid var(--ws-border);
   background: var(--ws-bg);
   color: var(--ws-ink);
@@ -635,9 +653,10 @@ h1, h2, h3, h4 {
 /* Line Items & Quote Totals */
 .ws-quote-item-row {
   display: grid;
-  grid-template-columns: 1.8fr 0.7fr 1fr auto;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 0.7fr) minmax(0, 1fr) auto;
   gap: 0.45rem;
   align-items: center;
+  min-width: 0;
 }
 
 .ws-quote-totals {
@@ -782,13 +801,37 @@ h1, h2, h3, h4 {
   }
 
   .ws-quote-item-row {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 
   .ws-toast-box {
     bottom: 4.8rem;
     left: 0.85rem;
     right: 0.85rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .ws-topbar {
+    padding: 0 0.65rem;
+    gap: 0.45rem;
+  }
+
+  .ws-topbar-name {
+    font-size: 0.84rem;
+  }
+
+  .ws-topbar-user {
+    font-size: 0.68rem;
+  }
+
+  .ws-punch-pill {
+    display: none;
+  }
+
+  .ws-icon-btn {
+    padding: 0.3rem 0.5rem;
+    font-size: 0.72rem;
   }
 }
 
