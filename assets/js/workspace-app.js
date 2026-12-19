@@ -1130,6 +1130,13 @@ function updateHeaderIdentity() {
   if (avatarBtn) avatarBtn.textContent = getInitials(displayName);
 }
 
+function closeAllModals() {
+  document.body.classList.remove("ws-print-active");
+  document.querySelectorAll(".ws-modal-backdrop").forEach((m) => {
+    m.hidden = true;
+  });
+}
+
 async function enterAppIfSignedIn() {
   const authScreen = document.getElementById("ws-auth-screen");
   const clientNotice = document.getElementById("ws-client-notice");
@@ -1137,6 +1144,7 @@ async function enterAppIfSignedIn() {
   const feedback = document.getElementById("ws-auth-feedback");
 
   if (!getStoredSession()) {
+    closeAllModals();
     authScreen.hidden = false;
     clientNotice.hidden = true;
     appShell.hidden = true;
@@ -1147,12 +1155,14 @@ async function enterAppIfSignedIn() {
     const profile = await getCurrentProfile();
     if (!profile) {
       await signOut();
+      closeAllModals();
       authScreen.hidden = false;
       appShell.hidden = true;
       return;
     }
 
     if (profile.role !== "admin" && profile.role !== "employee") {
+      closeAllModals();
       authScreen.hidden = true;
       clientNotice.hidden = false;
       appShell.hidden = true;
@@ -1229,6 +1239,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   // Sign out
   const handleSignOut = async () => {
+    closeAllModals();
     await signOut();
     state.profile = null;
     await enterAppIfSignedIn();
