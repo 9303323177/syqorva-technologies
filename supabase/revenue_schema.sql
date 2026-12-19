@@ -315,3 +315,11 @@ create policy "Staff manage sales prospects"
   to authenticated
   using (public.is_staff())
   with check (public.is_staff());
+
+-- 6. Explicit Table Privileges for PostgREST (RLS enforces row-level authorization)
+grant insert on public.orders to anon, authenticated;
+grant select, update on public.orders to authenticated;
+grant select, insert, update, delete on public.store_payment_config to authenticated;
+grant select, insert, update, delete on public.sales_prospects to authenticated;
+grant select, insert, update, delete on public.notifications_log to authenticated;
+notify pgrst, 'reload schema';
