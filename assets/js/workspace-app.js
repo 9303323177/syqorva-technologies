@@ -138,15 +138,24 @@ function profileNameById(uid) {
   return found ? found.full_name || found.email : "Unassigned";
 }
 
+function isNativeAndroidApp() {
+  return Boolean(window.Capacitor?.isNativePlatform?.()) ||
+    (/Android/i.test(navigator.userAgent) && /\bwv\b/i.test(navigator.userAgent));
+}
+
 function setActiveTab(tabName, { pushHistory = true } = {}) {
   const prevTab = state.activeTab || "home";
   if (pushHistory && tabName !== prevTab) {
     state.tabHistory.push(prevTab);
     if (state.tabHistory.length > 15) state.tabHistory.shift();
     try {
-      window.history.pushState({ wsTab: tabName }, "", `#${tabName}`);
+      if (isNativeAndroidApp()) {
+        window.history.replaceState({ wsTab: tabName }, "", `#${tabName}`);
+      } else {
+        window.history.pushState({ wsTab: tabName }, "", `#${tabName}`);
+      }
     } catch {
-      // Ignore history push restriction
+      // Ignore history restriction
     }
   }
   state.activeTab = tabName;
