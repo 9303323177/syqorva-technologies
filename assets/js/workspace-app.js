@@ -66,7 +66,7 @@ const state = {
   paymentConfig: null,
   pendingQrImageData: "",
   activeGroupId: "",
-  activeTab: "home",
+  activeTab: "dashboard",
   tabHistory: [],
   crmLeadFilter: "All",
   prospectFilter: "All",
@@ -144,7 +144,7 @@ function isNativeAndroidApp() {
 }
 
 function setActiveTab(tabName, { pushHistory = true } = {}) {
-  const prevTab = state.activeTab || "home";
+  const prevTab = state.activeTab || "dashboard";
   if (pushHistory && tabName !== prevTab) {
     state.tabHistory.push(prevTab);
     if (state.tabHistory.length > 15) state.tabHistory.shift();
@@ -168,6 +168,44 @@ function setActiveTab(tabName, { pushHistory = true } = {}) {
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 
+function setAttPanel(target, { pushHistory = true } = {}) {
+  document.querySelectorAll("[data-att-panel]").forEach((b) =>
+    b.classList.toggle("is-active", b.dataset.attPanel === target)
+  );
+  const logsEl = document.getElementById("att-panel-logs");
+  const leavesEl = document.getElementById("att-panel-leaves");
+  if (logsEl) logsEl.hidden = target !== "logs";
+  if (leavesEl) leavesEl.hidden = target !== "leaves";
+  if (pushHistory && target !== "logs" && !isNativeAndroidApp()) {
+    try {
+      window.history.pushState({ wsTab: "attendance", wsSub: target }, "", `#attendance-${target}`);
+    } catch {
+      // Ignore
+    }
+  }
+}
+
+function setCrmPanel(target, { pushHistory = true } = {}) {
+  document.querySelectorAll("[data-crm-panel]").forEach((b) =>
+    b.classList.toggle("is-active", b.dataset.crmPanel === target)
+  );
+  const leadsEl = document.getElementById("crm-panel-leads");
+  const ordersEl = document.getElementById("crm-panel-orders");
+  const prospectsEl = document.getElementById("crm-panel-prospects");
+  const alertsEl = document.getElementById("crm-panel-alerts");
+  if (leadsEl) leadsEl.hidden = target !== "leads";
+  if (ordersEl) ordersEl.hidden = target !== "orders";
+  if (prospectsEl) prospectsEl.hidden = target !== "prospects";
+  if (alertsEl) alertsEl.hidden = target !== "alerts";
+  if (pushHistory && target !== "leads" && !isNativeAndroidApp()) {
+    try {
+      window.history.pushState({ wsTab: "crm", wsSub: target }, "", `#crm-${target}`);
+    } catch {
+      // Ignore
+    }
+  }
+}
+
 window.__syqorvaHandleBack = function handleInAppBack() {
   const modalIds = ["ws-quote-modal", "ws-idcard-modal", "ws-profile-modal"];
   for (const id of modalIds) {
@@ -182,7 +220,7 @@ window.__syqorvaHandleBack = function handleInAppBack() {
   if (state.activeTab === "crm") {
     const leadsPanel = document.getElementById("crm-panel-leads");
     if (leadsPanel && leadsPanel.hidden) {
-      document.querySelector('[data-crm-panel="leads"]')?.click();
+      setCrmPanel("leads", { pushHistory: false });
       return true;
     }
   }
@@ -190,13 +228,13 @@ window.__syqorvaHandleBack = function handleInAppBack() {
   if (state.activeTab === "attendance") {
     const logsPanel = document.getElementById("att-panel-logs");
     if (logsPanel && logsPanel.hidden) {
-      document.querySelector('[data-att-panel="logs"]')?.click();
+      setAttPanel("logs", { pushHistory: false });
       return true;
     }
   }
 
-  if (state.activeTab && state.activeTab !== "home") {
-    const prev = state.tabHistory.pop() || "home";
+  if (state.activeTab && state.activeTab !== "dashboard") {
+    const prev = state.tabHistory.pop() || "dashboard";
     setActiveTab(prev, { pushHistory: false });
     return true;
   }
@@ -206,14 +244,7 @@ window.__syqorvaHandleBack = function handleInAppBack() {
 
 window.addEventListener("popstate", () => {
   if (document.getElementById("ws-app-shell")?.hidden) return;
-  const handled = window.__syqorvaHandleBack?.();
-  if (handled) {
-    try {
-      window.history.pushState({ wsTab: state.activeTab }, "", `#${state.activeTab}`);
-    } catch {
-      // Ignore
-    }
-  }
+  window.__syqorvaHandleBack?.();
 });
 
 function initTheme() {
@@ -1595,6 +1626,15 @@ async function enterAppIfSignedIn() {
     authScreen.hidden = true;
     clientNotice.hidden = true;
     appShell.hidden = false;
+    state.tabHistory = [];
+    setActiveTab("dashboard", { pushHistory: false });
+    if (!isNativeAndroidApp()) {
+      try {
+        window.history.replaceState({ wsTab: "dashboard" }, "", "#dashboard");
+      } catch {
+        // Ignore
+      }
+    }
 
     const dateFilter = document.getElementById("att-filter-date");
     if (dateFilter && !dateFilter.value) dateFilter.value = todayIso();
@@ -1651,12 +1691,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   // Attendance sub-tabs
   document.querySelectorAll("[data-att-panel]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const target = btn.dataset.attPanel;
-      document.querySelectorAll("[data-att-panel]").forEach((b) =>
-        b.classList.toggle("is-active", b === btn)
-      );
-      document.getElementById("att-panel-logs").hidden = target !== "logs";
-      document.getElementById("att-panel-leaves").hidden = target !== "leaves";
+      setAttPanel(btn.dataset.attPanel || "logs");
     });
   });
 
@@ -1996,14 +2031,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   document.querySelectorAll("[data-crm-panel]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const target = btn.dataset.crmPanel;
-      document.querySelectorAll("[data-crm-panel]").forEach((b) =>
-        b.classList.toggle("is-active", b === btn)
-      );
-      document.getElementById("crm-panel-leads").hidden = target !== "leads";
-      document.getElementById("crm-panel-orders").hidden = target !== "orders";
-      document.getElementById("crm-panel-prospects").hidden = target !== "prospects";
-      document.getElementById("crm-panel-alerts").hidden = target !== "alerts";
+      setCrmPanel(btn.dataset.crmPanel || "leads");
     });
   });
 
