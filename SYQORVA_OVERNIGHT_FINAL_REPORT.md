@@ -156,7 +156,7 @@ All 30 prospects were researched via public web search results (`Justdial`, publ
 ---
 
 ## 15. Projected / Pipeline Revenue
-**₹96,250 INR** across the **30 researched prospects** (`supabase/prospects_seed.sql`: `16` High Priority + `14` Medium Priority). Converting just **2 Starter Website orders (`2 × ₹2,500`)** or **1 Growth Website + CRM order (`1 × ₹5,000`)** achieves the **₹5,000 target**.
+**₹96,250 INR** across the **30 researched prospects** (`supabase/prospects_seed.sql`: `18` High Priority + `12` Medium Priority after upgrading `Chandel Engineering Pvt. Ltd.` and `A4Celebration` based on live SSL failure checks). Converting just **2 Starter Website orders (`2 × ₹2,500`)** or **1 Growth Website + CRM order (`1 × ₹5,000`)** achieves the **₹5,000 target**.
 
 ---
 
@@ -176,6 +176,6 @@ All 30 prospects were researched via public web search results (`Justdial`, publ
 ---
 
 ## 18. Next Steps to Convert ₹5,000 Fast
-1. **Hour 1 — Warm Local Push (Orai):** Call or WhatsApp the 6 Orai businesses listed with direct phone/email/Justdial profiles using the pre-written Hindi/English pitch in `/app/` and share `https://syqorva-technologies.vercel.app/offer/`.
-2. **Hour 2 — Industrial & Event Pitching (Kanpur & Jhansi):** Email `aetech.ind@gmail.com` (*Agarwal Engineering*), `denaindustries@gmail.com` (*Dena Industries*), `info@adweddingplanner.in`, `rkeventrajgarh@gmail.com`, and `decoratorswoodcraft@gmail.com` highlighting SYQORVA's live engineering client sites (`Prakash Engineering Group` & `White Lotus Hydraulic Works`).
+1. **Hour 1 — Highest-Urgency Live Technical Fixes (`4` Verified Broken/Weak Sites):** Contact `Chandel Engineering Pvt. Ltd.` (`chandelengineering.in` — expired SSL `CERT_HAS_EXPIRED`), `A4Celebration` (`a4celebration.com` — `DEPTH_ZERO_SELF_SIGNED_CERT`, `hello@deificdigital.com` / `+91-8750200899`), `Dena Industries` (`denaindustries@gmail.com` — HTTP-only & no WhatsApp), and `Wood Craft Decorators` (`decoratorswoodcraft@gmail.com` — no WhatsApp CTA).
+2. **Hour 2 — Local Orai & Jhansi WhatsApp Push:** Open **SYQORVA Workspace App → CRM → Sales Prospects** and tap **WhatsApp Draft / Email Draft** (now auto-marking prospects `Contacted`) for `Max Dental Care Orai`, `Dental Care Clinic Orai`, `AD Wedding Planner`, `RK Event & Studio`, and `Jhansi Event`, sharing `https://syqorva-technologies.vercel.app/offer/`.
 3. **Upon First UTR Alert:** Confirm actual INR credit in Paytm app, verify the order in `/app/`, deliver the 48-hour build on Vercel, and convert the client into long-term maintenance/CRM upsells.

@@ -1371,11 +1371,23 @@ function renderProspects() {
     });
     actions.appendChild(copyBtn);
 
+    const autoMarkContacted = async () => {
+      if (p.outreach_status === "Draft Ready" || p.outreach_status === "Researched") {
+        try {
+          await updateSalesProspect(p.id, { outreach_status: "Contacted" });
+          await reloadAll();
+        } catch {
+          // Non-blocking status sync
+        }
+      }
+    };
+
     if (p.public_email) {
       const mailA = el("a", "ws-btn ws-btn-ghost ws-btn-sm", "Email Draft");
       mailA.href = `mailto:${p.public_email}?subject=${encodeURIComponent(
         `48-Hour Website & Lead System for ${p.business_name} — SYQORVA TECHNOLOGIES`
       )}&body=${encodeURIComponent(p.personalized_pitch || "")}`;
+      mailA.addEventListener("click", autoMarkContacted);
       actions.appendChild(mailA);
     }
 
@@ -1386,6 +1398,7 @@ function renderProspects() {
       waA.href = `https://wa.me/${normalized}?text=${encodeURIComponent(p.personalized_pitch || "")}`;
       waA.target = "_blank";
       waA.rel = "noopener noreferrer";
+      waA.addEventListener("click", autoMarkContacted);
       actions.appendChild(waA);
     }
 

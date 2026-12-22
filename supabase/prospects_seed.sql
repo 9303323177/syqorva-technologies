@@ -435,13 +435,13 @@ select * from (
     '+91-8750200899',
     'https://a4celebration.com',
     'https://a4celebration.com',
-    'Event quotation & client CRM system',
-    'Kanpur event agency handling destination weddings & artist bookings.',
+    'Event quotation & SSL certificate repair',
+    'Verified live check (22 Dec 2026): https://a4celebration.com currently throws DEPTH_ZERO_SELF_SIGNED_CERT SSL warning in browsers.',
     'growth-crm',
     5000,
-    'Medium',
+    'High',
     'Draft Ready',
-    'Hello A4Celebration Team (Kanpur), streamline client proposals, vendor tasks, and WhatsApp leads with SYQORVA Business CRM (Rs.5,000): https://syqorva-technologies.vercel.app/offer/'
+    'Hello A4Celebration Team (Kanpur), we noticed a4celebration.com currently shows a browser SSL security warning (self-signed cert). SYQORVA TECHNOLOGIES (UDYAM-UP-37-0038248) can launch a fast, secure HTTPS site + WhatsApp lead & quote CRM in 48 hours (Rs.2,500–Rs.5,000): https://syqorva-technologies.vercel.app/offer/'
   ),
   (
     'Event Sutra (Bhavyatharv Consultancy Pvt. Ltd.)',
@@ -471,13 +471,13 @@ select * from (
     null,
     'https://woodcraftdecorators.com',
     'https://woodcraftdecorators.com',
-    'Interactive room/woodwork cost estimator + lead CRM',
-    'Lucknow & Noida interior specialist; interactive estimator dramatically lifts quote leads.',
+    'Interactive room/woodwork cost estimator + WhatsApp lead button',
+    'Verified live check (22 Dec 2026): woodcraftdecorators.com has no direct WhatsApp/wa.me enquiry button on page.',
     'growth-crm',
     5000,
     'High',
     'Draft Ready',
-    'Hello Wood Craft Decorators Team (Lucknow), I am Sakshi Yadav from SYQORVA TECHNOLOGIES. We can build an interactive Project Cost Estimator & Lead CRM for your interior site (complete launch Rs.5,000): https://syqorva-technologies.vercel.app/offer/'
+    'Hello Wood Craft Decorators Team (Lucknow), we noticed woodcraftdecorators.com does not have a quick WhatsApp consultation button or interactive cost estimator. SYQORVA TECHNOLOGIES can add an interactive estimator + WhatsApp CRM flow (Rs.2,500–Rs.5,000): https://syqorva-technologies.vercel.app/offer/'
   ),
   (
     'Rekha Rachit Architects',
@@ -526,12 +526,12 @@ select * from (
     'http://www.denaindustries.com',
     'https://directoryiia.com',
     'HTTPS catalogue upgrade + WhatsApp B2B RFQ system',
-    'Currently runs legacy HTTP domain; upgrading to mobile HTTPS + WhatsApp RFQ boosts industrial buyer trust.',
+    'Verified live check (22 Dec 2026): http://www.denaindustries.com still serves plain HTTP without SSL or WhatsApp RFQ link.',
     'starter-web',
     2500,
     'High',
     'Draft Ready',
-    'Hello Dena Industries Team (Panki Industrial Area, Kanpur), upgrade your manufacturing site to fast mobile HTTPS with direct B2B WhatsApp RFQ capture in 48 hours (Rs.2,500) by SYQORVA TECHNOLOGIES. Proven engineering portfolio: https://syqorva-technologies.vercel.app/offer/'
+    'Hello Dena Industries Team (Panki Industrial Area, Kanpur), we noticed denaindustries.com currently runs on non-HTTPS HTTP without a direct WhatsApp RFQ button. SYQORVA TECHNOLOGIES (Prakash Engineering & White Lotus portfolio) can launch a secure HTTPS site + B2B WhatsApp RFQ in 48 hours for Rs.2,500: https://syqorva-technologies.vercel.app/offer/'
   ),
   (
     'Chandel Engineering Pvt. Ltd.',
@@ -543,13 +543,13 @@ select * from (
     null,
     'https://www.chandelengineering.in',
     'https://www.chandelengineering.in',
-    'B2B engineering client portal & RFQ lead workflow',
-    'Panki Industrial Area engineering firm aligned with SYQORVA engineering portfolio.',
+    'Expired SSL fix + B2B engineering client portal & RFQ workflow',
+    'Verified live check (22 Dec 2026): https://www.chandelengineering.in throws CERT_HAS_EXPIRED warning in browsers.',
     'growth-crm',
     5000,
-    'Medium',
+    'High',
     'Draft Ready',
-    'Hello Chandel Engineering Team (Kanpur), SYQORVA TECHNOLOGIES builds industrial RFQ websites and client quotation dashboards starting at Rs.2,500–Rs.5,000 (see Prakash Engineering & White Lotus case studies): https://syqorva-technologies.vercel.app/offer/'
+    'Hello Chandel Engineering Team (Panki Industrial Area, Kanpur), we noticed chandelengineering.in currently displays an expired SSL security error on Chrome, blocking industrial buyers. SYQORVA TECHNOLOGIES (builders of Prakash Engineering & White Lotus sites) can relaunch your secure HTTPS site + RFQ portal in 48 hours (Rs.2,500–Rs.5,000): https://syqorva-technologies.vercel.app/offer/'
   )
 ) as v(
   business_name, category, city, state, website, public_email, public_phone,
