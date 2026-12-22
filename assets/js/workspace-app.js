@@ -47,6 +47,16 @@ import {
   upsertTeamTask,
 } from "./supabase-client.js?v=20261219f";
 
+const OFFICIAL_WHATSAPP_DISPLAY = "+91 9303323177";
+
+function buildOutreachPitch(rawPitch) {
+  const base = String(rawPitch || "").trim();
+  if (!base) return `Hello from SYQORVA TECHNOLOGIES — reach us on WhatsApp: ${OFFICIAL_WHATSAPP_DISPLAY}`;
+  return base.includes("9303323177")
+    ? base
+    : `${base}\n\nWhatsApp / Call: ${OFFICIAL_WHATSAPP_DISPLAY} | SYQORVA TECHNOLOGIES`;
+}
+
 const state = {
   profile: null,
   isAdmin: false,
@@ -70,6 +80,7 @@ const state = {
   tabHistory: [],
   crmLeadFilter: "All",
   prospectFilter: "All",
+  waSendMode: localStorage.getItem("syqorva_wa_mode") || "wa",
   timerHandle: null,
 };
 
@@ -1321,17 +1332,31 @@ function renderProspects() {
   const list = document.getElementById("ws-prospects-list");
   if (!list) return;
   const q = (document.getElementById("ws-crm-search")?.value || "").trim().toLowerCase();
-  const filtered = state.prospects.filter((p) => {
-    if (state.prospectFilter === "High" && p.priority !== "High") return false;
-    if (state.prospectFilter === "Email" && !p.public_email) return false;
-    if (state.prospectFilter === "Orai" && !String(p.city || "").toLowerCase().includes("orai")) return false;
-    if (!q) return true;
-    return [p.business_name, p.category, p.city, p.public_email, p.public_phone, p.requirement]
-      .filter(Boolean)
-      .join(" ")
-      .toLowerCase()
-      .includes(q);
-  });
+  const isFreshStatus = (st) => st === "Draft Ready" || st === "Researched";
+  const filtered = state.prospects
+    .filter((p) => {
+      if (state.prospectFilter === "Fresh" && !isFreshStatus(p.outreach_status)) return false;
+      if (state.prospectFilter === "High" && p.priority !== "High") return false;
+      if (state.prospectFilter === "Email" && !p.public_email) return false;
+      if (state.prospectFilter === "Orai" && !String(p.city || "").toLowerCase().includes("orai")) return false;
+      if (!q) return true;
+      return [p.business_name, p.category, p.city, p.public_email, p.public_phone, p.requirement]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase()
+        .includes(q);
+    })
+    .sort((a, b) => {
+      const af = isFreshStatus(a.outreach_status) ? 0 : 1;
+      const bf = isFreshStatus(b.outreach_status) ? 0 : 1;
+      if (af !== bf) return af - bf;
+      return String(b.created_at || "").localeCompare(String(a.created_at || ""));
+    });
+
+  const waModeSel = document.getElementById("ws-wa-send-mode");
+  if (waModeSel && waModeSel.value !== state.waSendMode) {
+    waModeSel.value = state.waSendMode;
+  }
 
   const countEl = document.getElementById("ws-prospects-count");
   if (countEl) countEl.textContent = String(filtered.length);
@@ -1354,8 +1379,9 @@ function renderProspects() {
       el("p", "ws-muted", `${p.category} • ${p.requirement}`),
       el("p", "ws-muted", [p.public_phone, p.public_email, p.website || `Source: ${p.source_url}`].filter(Boolean).join(" • "))
     );
+    const fullPitch = buildOutreachPitch(p.personalized_pitch);
     if (p.personalized_pitch) {
-      card.appendChild(el("p", "ws-muted", `Draft Pitch: ${p.personalized_pitch}`));
+      card.appendChild(el("p", "ws-muted", `Draft Pitch: ${fullPitch}`));
     }
 
     const actions = el("div", "ws-row-actions");
@@ -1363,8 +1389,8 @@ function renderProspects() {
     copyBtn.type = "button";
     copyBtn.addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(p.personalized_pitch || "");
-        toast(`Copied pitch for ${p.business_name}`);
+        await navigator.clipboard.writeText(fullPitch);
+        toast(`Copied pitch (+91 9303323177) for ${p.business_name}`);
       } catch {
         toast("Copy manually from card text.");
       }
@@ -1386,7 +1412,7 @@ function renderProspects() {
       const mailA = el("a", "ws-btn ws-btn-ghost ws-btn-sm", "Email Draft");
       mailA.href = `mailto:${p.public_email}?subject=${encodeURIComponent(
         `48-Hour Website & Lead System for ${p.business_name} — SYQORVA TECHNOLOGIES`
-      )}&body=${encodeURIComponent(p.personalized_pitch || "")}`;
+      )}&body=${encodeURIComponent(fullPitch)}`;
       mailA.addEventListener("click", autoMarkContacted);
       actions.appendChild(mailA);
     }
@@ -1395,7 +1421,10 @@ function renderProspects() {
     if (waPhone.length >= 10) {
       const normalized = waPhone.length === 10 ? `91${waPhone}` : waPhone;
       const waA = el("a", "ws-btn ws-btn-whatsapp ws-btn-sm", "WhatsApp Draft");
-      waA.href = `https://wa.me/${normalized}?text=${encodeURIComponent(p.personalized_pitch || "")}`;
+      waA.href =
+        state.waSendMode === "web"
+          ? `https://web.whatsapp.com/send?phone=${normalized}&text=${encodeURIComponent(fullPitch)}`
+          : `https://wa.me/${normalized}?text=${encodeURIComponent(fullPitch)}`;
       waA.target = "_blank";
       waA.rel = "noopener noreferrer";
       waA.addEventListener("click", autoMarkContacted);
@@ -2056,6 +2085,13 @@ document.addEventListener("DOMContentLoaded", async () => {
       );
       renderProspects();
     });
+  });
+
+  document.getElementById("ws-wa-send-mode")?.addEventListener("change", (e) => {
+    state.waSendMode = e.target.value === "web" ? "web" : "wa";
+    localStorage.setItem("syqorva_wa_mode", state.waSendMode);
+    renderProspects();
+    toast(state.waSendMode === "web" ? "WhatsApp Web (PC) mode enabled for +91 9303323177" : "WhatsApp App mode enabled for +91 9303323177");
   });
 
   const BID_TEMPLATES = {
