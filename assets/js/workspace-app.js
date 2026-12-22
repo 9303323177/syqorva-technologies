@@ -2058,6 +2058,59 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
   });
 
+  const BID_TEMPLATES = {
+    bio: [
+      "Need a fast, mobile-ready business website or custom lead CRM that actually brings enquiries — not a slow template?",
+      "",
+      "I am Sakshi Yadav, Founder of SYQORVA TECHNOLOGIES (Registered Indian IT MSME: UDYAM-UP-37-0038248). I build lightweight, high-converting websites, landing pages, and custom Supabase CRM portals.",
+      "",
+      "Live Client Work:",
+      "- Prakash Engineering Group: https://prakash-engineering-pe-erp.vercel.app",
+      "- White Lotus Engineering & Hydraulic Works: https://whitelotusengineeringandhydraulicwork.netlify.app/",
+      "- SYQORVA Platform & Estimator: https://syqorva-technologies.vercel.app/",
+    ].join("\n"),
+    website: [
+      "Hi [Client Name],",
+      "",
+      "I reviewed your brief and can build a fast, mobile-first business website/landing page within 48 hours with WhatsApp/email lead capture, clean SEO tags, and SSL cloud hosting.",
+      "",
+      "Live client examples you can inspect right now:",
+      "- Prakash Engineering Group: https://prakash-engineering-pe-erp.vercel.app",
+      "- White Lotus Engineering & Hydraulic Works: https://whitelotusengineeringandhydraulicwork.netlify.app/",
+      "",
+      "Fixed-price launch packages start at $45 USD (Rs.2,500 INR). Share your business details or site link and I can share a live preview within 24 hours.",
+      "",
+      "Best regards,",
+      "Sakshi Yadav — SYQORVA TECHNOLOGIES",
+      "https://syqorva-technologies.vercel.app/offer/",
+    ].join("\n"),
+    crm: [
+      "Hi [Client Name],",
+      "",
+      "I saw your requirement for a website + custom CRM / lead tracking system. We built and deployed a live production portal with role-based Admin CRM & Client Portal, automated enquiry capture, quotations, and status tracking.",
+      "",
+      "Live demo platform: https://syqorva-technologies.vercel.app/",
+      "",
+      "I can deliver your responsive site + PostgreSQL/Supabase CRM + quotation workflow in 3-5 days. Happy to discuss your exact fields in chat!",
+      "",
+      "Best regards,",
+      "Sakshi Yadav — SYQORVA TECHNOLOGIES",
+    ].join("\n"),
+  };
+
+  document.querySelectorAll("[data-copy-bid]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const text = BID_TEMPLATES[btn.dataset.copyBid] || "";
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        toast("Copied Upwork/Freelance template!");
+      } catch {
+        toast("Could not copy automatically — see FREELANCING_UPWORK_KIT.md.");
+      }
+    });
+  });
+
   document.getElementById("ws-qr-file-input")?.addEventListener("change", async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
