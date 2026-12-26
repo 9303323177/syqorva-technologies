@@ -1328,6 +1328,42 @@ function renderRevenueAndOrders() {
   }
 }
 
+function buildHumanNoLinkOpener(p) {
+  const name = p.business_name || "Team";
+  const city = p.city ? ` (${p.city})` : "";
+  const angle = String(p.pitch_angle || "").toLowerCase();
+  if (angle.includes("ssl") || angle.includes("cert_has_expired") || angle.includes("not secure") || angle.includes("http")) {
+    return `Namaste ${name}${city}, main Sakshi bol rahi hu (SYQORVA TECHNOLOGIES). Google par aapka business check kiya toh website par "Not Secure / SSL Error" aa raha hai jisse mobile customers khol nahi paa rahe. Kya main aapko iska screenshot bhej du?`;
+  }
+  if (angle.includes("enotfound") || angle.includes("dns") || angle.includes("offline") || angle.includes("failed")) {
+    return `Namaste ${name}${city}, main Sakshi (SYQORVA TECHNOLOGIES). Aapki website ${p.website || ""} abhi browser mein open nahi ho rahi hai — customers wapas chale jaate hain. Kya main aapko screenshot aur 2-min fix bata du?`;
+  }
+  if (angle.includes("whatsapp") || angle.includes("wa.me")) {
+    return `Namaste ${name}${city}, main Sakshi (SYQORVA TECHNOLOGIES). Maine aapki website dekhi — design achha hai, bas mobile par direct 1-tap WhatsApp enquiry button missing hai jisse leads miss ho rahi hain. Kya ek chhota demo screenshot bhej du?`;
+  }
+  return `Namaste ${name}${city}, main Sakshi bol rahi hu (SYQORVA TECHNOLOGIES, Orai). Google par aapka listing dekha — kya aap apne business ke liye direct WhatsApp enquiries laane wala fast mobile website/digital card sample dekhna chahenge?`;
+}
+
+function buildFollowUpMessage(p) {
+  const name = p.business_name || "Sir/Ma'am";
+  return `Namaste ${name}, main Sakshi (SYQORVA TECHNOLOGIES, Orai) se. Pichhla message shayad miss ho gaya — kya main aapko aapke business ka ek 2-minute WhatsApp enquiry demo dikha sakti hu? (No charges just to see)`;
+}
+
+function getMobileWhatsAppDigits(rawPhone) {
+  const digits = String(rawPhone || "").replace(/\D+/g, "");
+  if (!digits) return "";
+  if (digits.startsWith("91") && digits.length === 12 && /^[6-9]/.test(digits.slice(2))) return digits;
+  if (digits.length === 10 && /^[6-9]/.test(digits)) return `91${digits}`;
+  if (digits.length === 11 && digits.startsWith("0") && /^[6-9]/.test(digits.slice(1))) return `91${digits.slice(1)}`;
+  return "";
+}
+
+function buildWaHref(digits, text) {
+  return state.waSendMode === "web"
+    ? `https://web.whatsapp.com/send?phone=${digits}&text=${encodeURIComponent(text)}`
+    : `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
+}
+
 function renderProspects() {
   const list = document.getElementById("ws-prospects-list");
   if (!list) return;
@@ -1336,6 +1372,7 @@ function renderProspects() {
   const filtered = state.prospects
     .filter((p) => {
       if (state.prospectFilter === "Fresh" && !isFreshStatus(p.outreach_status)) return false;
+      if (state.prospectFilter === "Contacted" && p.outreach_status !== "Contacted") return false;
       if (state.prospectFilter === "High" && p.priority !== "High") return false;
       if (state.prospectFilter === "Email" && !p.public_email) return false;
       if (state.prospectFilter === "Orai" && !String(p.city || "").toLowerCase().includes("orai")) return false;
@@ -1380,17 +1417,17 @@ function renderProspects() {
       el("p", "ws-muted", [p.public_phone, p.public_email, p.website || `Source: ${p.source_url}`].filter(Boolean).join(" • "))
     );
     const fullPitch = buildOutreachPitch(p.personalized_pitch);
-    if (p.personalized_pitch) {
-      card.appendChild(el("p", "ws-muted", `Draft Pitch: ${fullPitch}`));
-    }
+    const openerMsg = buildHumanNoLinkOpener(p);
+    const followUpMsg = buildFollowUpMessage(p);
+    card.appendChild(el("p", "ws-muted", `No-Link Opener #1: ${openerMsg}`));
 
     const actions = el("div", "ws-row-actions");
-    const copyBtn = el("button", "ws-btn ws-btn-primary ws-btn-sm", "Copy Pitch");
+    const copyBtn = el("button", "ws-btn ws-btn-ghost ws-btn-sm", "Copy Full Pitch");
     copyBtn.type = "button";
     copyBtn.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(fullPitch);
-        toast(`Copied pitch (+91 9303323177) for ${p.business_name}`);
+        toast(`Copied full pitch (+91 9303323177) for ${p.business_name}`);
       } catch {
         toast("Copy manually from card text.");
       }
@@ -1411,24 +1448,30 @@ function renderProspects() {
     if (p.public_email) {
       const mailA = el("a", "ws-btn ws-btn-ghost ws-btn-sm", "Email Draft");
       mailA.href = `mailto:${p.public_email}?subject=${encodeURIComponent(
-        `48-Hour Website & Lead System for ${p.business_name} — SYQORVA TECHNOLOGIES`
+        `Quick check on ${p.business_name} website — SYQORVA`
       )}&body=${encodeURIComponent(fullPitch)}`;
       mailA.addEventListener("click", autoMarkContacted);
       actions.appendChild(mailA);
     }
 
-    const waPhone = String(p.public_phone || "").replace(/\D+/g, "");
-    if (waPhone.length >= 10) {
-      const normalized = waPhone.length === 10 ? `91${waPhone}` : waPhone;
-      const waA = el("a", "ws-btn ws-btn-whatsapp ws-btn-sm", "WhatsApp Draft");
-      waA.href =
-        state.waSendMode === "web"
-          ? `https://web.whatsapp.com/send?phone=${normalized}&text=${encodeURIComponent(fullPitch)}`
-          : `https://wa.me/${normalized}?text=${encodeURIComponent(fullPitch)}`;
+    const mobileDigits = getMobileWhatsAppDigits(p.public_phone);
+    if (mobileDigits) {
+      const waA = el("a", "ws-btn ws-btn-whatsapp ws-btn-sm", "WA #1 (No-Link)");
+      waA.href = buildWaHref(mobileDigits, openerMsg);
       waA.target = "_blank";
       waA.rel = "noopener noreferrer";
       waA.addEventListener("click", autoMarkContacted);
       actions.appendChild(waA);
+
+      const fuA = el("a", "ws-btn ws-btn-primary ws-btn-sm", "WA Follow-Up #2");
+      fuA.href = buildWaHref(mobileDigits, followUpMsg);
+      fuA.target = "_blank";
+      fuA.rel = "noopener noreferrer";
+      actions.appendChild(fuA);
+    } else if (p.public_phone) {
+      const callA = el("a", "ws-btn ws-btn-ghost ws-btn-sm", "Call Landline");
+      callA.href = `tel:${String(p.public_phone).replace(/\s+/g, "")}`;
+      actions.appendChild(callA);
     }
 
     const stSel = document.createElement("select");
