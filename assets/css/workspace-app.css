@@ -53,6 +53,8 @@ html, body {
   margin: 0;
   padding: 0;
   min-height: 100%;
+  max-width: 100%;
+  overflow-x: clip;
   font-family: "Inter", system-ui, -apple-system, sans-serif;
   background: var(--ws-bg);
   color: var(--ws-ink);
@@ -396,12 +398,22 @@ textarea:focus-visible {
   padding: 1.4rem 1.6rem 3rem;
   max-width: 1240px;
   width: 100%;
+  min-width: 0;
   margin: 0 auto;
 }
 
 .ws-view {
   display: grid;
   gap: 1.15rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ws-shell > *,
+.ws-view > *,
+.ws-card-head > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .ws-page-head {
@@ -411,6 +423,7 @@ textarea:focus-visible {
   justify-content: space-between;
   gap: 0.75rem;
   padding-bottom: 0.25rem;
+  min-width: 0;
 }
 
 .ws-page-head h2 {
@@ -423,6 +436,7 @@ textarea:focus-visible {
   font-size: 0.86rem;
   margin: 0;
   line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .ws-kicker {
@@ -807,6 +821,8 @@ textarea:focus-visible {
   display: flex;
   gap: 0.45rem;
   flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .ws-subtab {
@@ -840,6 +856,8 @@ textarea:focus-visible {
 .ws-list {
   display: grid;
   gap: 0.65rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .ws-list-item {
@@ -849,6 +867,9 @@ textarea:focus-visible {
   padding: 0.85rem 0.95rem;
   display: grid;
   gap: 0.48rem;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   transition: border-color 150ms ease, background 150ms ease;
 }
 
