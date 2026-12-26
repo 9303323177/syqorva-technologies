@@ -566,10 +566,11 @@ textarea:focus-visible {
 .ws-kpi strong {
   font-family: "Plus Jakarta Sans", system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
-  font-size: 1.65rem;
+  font-size: clamp(1.12rem, 4.2vw, 1.65rem);
   font-weight: 800;
   color: var(--ws-ink);
   line-height: 1.15;
+  overflow-wrap: anywhere;
 }
 
 /* ==========================================================================
