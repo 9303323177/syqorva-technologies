@@ -260,14 +260,20 @@ window.addEventListener("popstate", () => {
 
 function initTheme() {
   const btn = document.getElementById("ws-theme-btn");
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  const applyThemeMeta = (mode) => {
+    if (metaTheme) metaTheme.setAttribute("content", mode === "light" ? "#ffffff" : "#090d16");
+  };
   const saved = localStorage.getItem("syqorva_ws_theme") || "dark";
   document.documentElement.dataset.theme = saved;
+  applyThemeMeta(saved);
   if (btn) {
     btn.textContent = saved === "dark" ? "Light" : "Dark";
     btn.addEventListener("click", () => {
       const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
       document.documentElement.dataset.theme = next;
       localStorage.setItem("syqorva_ws_theme", next);
+      applyThemeMeta(next);
       btn.textContent = next === "dark" ? "Light" : "Dark";
     });
   }
