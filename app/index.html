@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" type="image/jpeg" href="/assets/images/syqorva-mark.jpg" />
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
-  <meta name="theme-color" content="#090d16" />
+  <meta name="theme-color" content="#0b1324" />
   <meta name="mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="/app/manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -16,7 +16,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="/assets/css/workspace-app.css?v=20261226d" />
+  <link rel="stylesheet" href="/assets/css/workspace-app.css?v=20261226e" />
 </head>
 <body>
   <!-- Auth Gate -->
@@ -85,8 +85,12 @@
 
       <div class="ws-topbar-right">
         <span class="ws-punch-pill" id="ws-top-punch-pill">Off Shift</span>
-        <button type="button" class="ws-icon-btn" id="ws-theme-btn" title="Switch Theme">Light</button>
-        <button type="button" class="ws-icon-btn" id="ws-refresh-btn" title="Sync Data">Sync</button>
+        <button type="button" class="ws-icon-btn ws-icon-sq" id="ws-theme-btn" title="Switch Theme" aria-label="Switch Theme">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="ws-icon-btn ws-icon-sq" id="ws-refresh-btn" title="Sync Data" aria-label="Sync Workspace Data">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.4 6.4M3 12a9 9 0 0 1 15.4-6.4M21 5v5h-5M3 19v-5h5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
         <button type="button" class="ws-avatar-btn" id="ws-profile-btn" title="My Profile &amp; ID Card" aria-label="Open Profile &amp; ID Card">SY</button>
       </div>
     </header>
@@ -123,19 +127,19 @@
     <main class="ws-main">
       <!-- 1. DASHBOARD VIEW -->
       <section class="ws-view" data-ws-view="dashboard">
-        <div class="ws-page-head">
-          <div>
-            <h2>Good Day, <span id="ws-greet-name">Team</span></h2>
-            <p class="ws-muted" id="ws-today-date">--</p>
-          </div>
-        </div>
-
-        <!-- Check-In / Check-Out Attendance Hero Card -->
-        <div class="ws-card ws-punch-card">
+        <!-- Executive Dark-Teal Command Hero (Greeting + Live Attendance) -->
+        <div class="ws-hero-command ws-punch-card">
           <div class="ws-punch-left">
-            <span class="ws-kicker">Daily Attendance</span>
-            <h3 id="ws-punch-headline">Ready to Check In</h3>
-            <p class="ws-muted" id="ws-punch-subtext">Record your check-in time and work mode.</p>
+            <div class="ws-hero-meta-row">
+              <span class="ws-hero-badge">SYQORVA COMMAND</span>
+              <span class="ws-hero-date" id="ws-today-date">--</span>
+            </div>
+            <h2 class="ws-hero-greeting">Good Day, <span id="ws-greet-name">Team</span></h2>
+            <div class="ws-hero-status-wrap">
+              <span class="ws-kicker">Daily Attendance</span>
+              <h3 id="ws-punch-headline">Ready to Check In</h3>
+              <p class="ws-hero-sub" id="ws-punch-subtext">Record your check-in time and work mode.</p>
+            </div>
             <div class="ws-punch-timer" id="ws-punch-timer">00:00:00</div>
           </div>
 
@@ -146,7 +150,7 @@
               <option value="Client Site">Client Site</option>
             </select>
             <input type="text" id="ws-punch-note" class="ws-input" placeholder="Today's focus or location note" />
-            <button type="button" class="ws-btn ws-btn-primary ws-btn-block" id="ws-punch-btn">
+            <button type="button" class="ws-btn ws-btn-emerald ws-btn-block" id="ws-punch-btn">
               Check In
             </button>
           </div>
@@ -556,7 +560,7 @@
         <div class="ws-page-head">
           <div>
             <h2>CRM, Revenue Orders &amp; Prospects</h2>
-            <p class="ws-muted">Track verified payments, orders, Paytm QR checkout, 30 real prospects &amp; alerts.</p>
+            <p class="ws-muted">Track verified payments, orders, Paytm QR checkout, live verified prospects &amp; alerts.</p>
           </div>
           <div class="ws-row-actions">
             <input type="search" id="ws-crm-search" class="ws-input ws-input-sm" placeholder="Search leads, orders, prospects..." />
@@ -803,6 +807,6 @@
 
   <div class="ws-toast-box" id="ws-toast-box" aria-live="polite"></div>
 
-  <script type="module" src="/assets/js/workspace-app.js?v=20261226b"></script>
+  <script type="module" src="/assets/js/workspace-app.js?v=20261226e"></script>
 </body>
 </html>
