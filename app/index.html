@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>SYQORVA Workspace — Team, Attendance &amp; Quotations</title>
+  <title>SYQORVA TECHNOLOGIES — Client Portal &amp; Business App</title>
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" type="image/jpeg" href="/assets/images/syqorva-mark.jpg" />
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
-  <meta name="theme-color" content="#0b1324" />
+  <meta name="theme-color" content="#ffffff" />
   <meta name="mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="/app/manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -16,43 +16,58 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="/assets/css/workspace-app.css?v=20261226e" />
+  <link rel="stylesheet" href="/assets/css/workspace-app.css?v=20261227b" />
 </head>
 <body>
-  <!-- Auth Gate -->
-  <div class="ws-auth-shell" id="ws-auth-screen">
+  <!-- Screen 1: Clean White Branded Login & Guest Entry (Matching Mockup Screen 1) -->
+  <div class="ws-auth-shell" id="ws-auth-screen" hidden>
     <div class="ws-auth-card">
-      <div class="ws-auth-brand">
-        <img src="/assets/images/syqorva-mark.jpg" alt="SYQORVA" class="ws-brand-logo" width="52" height="52" />
-        <div>
-          <span class="ws-brand-title">SYQORVA</span>
-          <span class="ws-brand-sub">BUSINESS WORKSPACE</span>
+      <div class="ws-auth-hero-brand">
+        <img src="/assets/images/syqorva-mark.jpg" alt="SYQORVA TECHNOLOGIES" class="ws-auth-hero-logo" width="84" height="84" />
+        <h1>SYQORVA</h1>
+        <div class="ws-brand-line-wrap">
+          <span class="ws-brand-line"></span>
+          <span class="ws-brand-sub-tag">TECHNOLOGIES</span>
+          <span class="ws-brand-line"></span>
         </div>
+        <p class="ws-tagline-italic">Shaping the Future Through Technology.</p>
       </div>
 
-      <h1>Team &amp; Operations App</h1>
-      <p class="ws-muted">
-        Sign in with your SYQORVA staff or founder account for Attendance, User Management, Team Groups, and Quotations.
-      </p>
+      <p class="ws-auth-subtitle">Welcome back! Log in to manage your digital projects.</p>
 
       <form id="ws-login-form" class="ws-form">
-        <label class="ws-field">
-          <span>Work Email</span>
-          <input type="email" id="ws-login-email" name="email" placeholder="sakshiydv788@gmail.com" autocomplete="email" required />
+        <label class="ws-input-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input type="email" id="ws-login-email" name="email" placeholder="Work Email or Client Email" autocomplete="email" required />
         </label>
-        <label class="ws-field">
-          <span>Password</span>
-          <input type="password" id="ws-login-password" name="password" placeholder="Enter password" autocomplete="current-password" required />
+        <label class="ws-input-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11" stroke="currentColor" stroke-width="1.8"/></svg>
+          <input type="password" id="ws-login-password" name="password" placeholder="Password" autocomplete="current-password" required />
         </label>
-        <button type="submit" class="ws-btn ws-btn-primary ws-btn-block" id="ws-login-btn">
-          Sign In to Workspace
+
+        <button type="submit" class="ws-btn ws-btn-ocean ws-btn-block ws-btn-lg" id="ws-login-btn">
+          Login / Continue &rarr;
         </button>
         <p class="ws-feedback" id="ws-auth-feedback" role="status" aria-live="polite"></p>
       </form>
 
-      <div class="ws-auth-links">
-        <a href="/client/dashboard/">Client Portal</a>
-        <a href="/">Public Website</a>
+      <div class="ws-auth-divider"><span>Or continue quickly</span></div>
+
+      <div class="ws-grid-2">
+        <a
+          href="https://wa.me/919303323177?text=Hello%20SYQORVA%20TECHNOLOGIES%2C%20I%20want%20to%20login%20or%20start%20a%20project."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ws-btn ws-btn-outline"
+        >
+          WhatsApp Support
+        </a>
+        <a href="/client/dashboard/" class="ws-btn ws-btn-outline">Client Portal</a>
+      </div>
+
+      <div class="ws-auth-guest-row">
+        <button type="button" class="ws-link-btn is-primary" id="ws-explore-guest-btn">Explore as Guest &rarr;</button>
+        <a href="/" class="ws-link-btn">Public Website</a>
       </div>
     </div>
   </div>
@@ -60,85 +75,343 @@
   <!-- Non-Staff Redirect Notice (if a client logs in) -->
   <div class="ws-auth-shell" id="ws-client-notice" hidden>
     <div class="ws-auth-card">
-      <h2>Staff Workspace Access Required</h2>
+      <h2>Client Account Active</h2>
       <p class="ws-muted">
-        Your account is currently registered as a <strong>Client</strong>. Use the Client Portal to view your assigned projects, or ask your Admin to upgrade your workspace role.
+        You are signed in as a <strong>Client</strong>. Explore services, track your project milestones, or open your full Client Portal.
       </p>
       <div class="ws-row-actions">
-        <a href="/client/dashboard/" class="ws-btn ws-btn-primary">Open Client Portal</a>
-        <button type="button" class="ws-btn ws-btn-ghost" id="ws-client-signout">Sign Out</button>
+        <button type="button" class="ws-btn ws-btn-ocean" id="ws-client-continue-app">Continue in App</button>
+        <a href="/client/dashboard/" class="ws-btn ws-btn-outline">Open Client Portal</a>
+        <button type="button" class="ws-btn ws-btn-outline" id="ws-client-signout">Sign Out</button>
       </div>
     </div>
   </div>
 
-  <!-- Main Zoho-Style App Shell -->
+  <!-- Main Clean White & Ocean-Blue App Shell -->
   <div class="ws-shell" id="ws-app-shell" hidden>
-    <!-- Top App Bar -->
+    <!-- Top App Bar (Real SYQORVA Logo + User Chip + Notification Bell) -->
     <header class="ws-topbar">
-      <div class="ws-topbar-left" id="ws-topbar-profile-trigger" role="button" tabindex="0" title="View Profile &amp; ID Card">
-        <img src="/assets/images/syqorva-mark.jpg" alt="SYQORVA" class="ws-topbar-logo" width="36" height="36" />
+      <div class="ws-topbar-left" id="ws-topbar-profile-trigger" role="button" tabindex="0" title="SYQORVA TECHNOLOGIES">
+        <img src="/assets/images/syqorva-mark.jpg" alt="SYQORVA Logo" class="ws-topbar-logo" width="38" height="38" />
         <div>
-          <span class="ws-topbar-name">SYQORVA Workspace</span>
-          <span class="ws-topbar-user" id="ws-user-meta">Loading...</span>
+          <span class="ws-topbar-name">SYQORVA</span>
+          <span class="ws-topbar-user" id="ws-user-meta">TECHNOLOGIES</span>
         </div>
       </div>
 
       <div class="ws-topbar-right">
-        <span class="ws-punch-pill" id="ws-top-punch-pill">Off Shift</span>
-        <button type="button" class="ws-icon-btn ws-icon-sq" id="ws-theme-btn" title="Switch Theme" aria-label="Switch Theme">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="ws-punch-pill" id="ws-top-punch-pill" hidden>Off Shift</span>
+        <button type="button" class="ws-user-chip-btn" id="ws-profile-btn" title="Account &amp; Profile">
+          <span class="ws-avatar-mini" id="ws-avatar-mini-initials">SY</span>
+          <span id="ws-header-chip-label">Guest</span>
         </button>
-        <button type="button" class="ws-icon-btn ws-icon-sq" id="ws-refresh-btn" title="Sync Data" aria-label="Sync Workspace Data">
+        <button type="button" class="ws-icon-sq" id="ws-bell-btn" title="Alerts &amp; Notifications" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="ws-bell-dot" id="ws-bell-dot" hidden></span>
+        </button>
+        <button type="button" class="ws-icon-sq" id="ws-refresh-btn" title="Sync Data" aria-label="Sync Data">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.4 6.4M3 12a9 9 0 0 1 15.4-6.4M21 5v5h-5M3 19v-5h5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-        <button type="button" class="ws-avatar-btn" id="ws-profile-btn" title="My Profile &amp; ID Card" aria-label="Open Profile &amp; ID Card">SY</button>
       </div>
     </header>
 
-    <!-- Desktop Sidebar + Mobile Bottom Tab Bar -->
-    <nav class="ws-nav" id="ws-nav" aria-label="Workspace Modules">
-      <button type="button" class="ws-nav-item is-active" data-ws-tab="dashboard">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="3" width="8" height="5" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="10" width="8" height="11" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.8"/></svg>
+    <!-- Desktop Sidebar / Mobile 4-Tab Bottom Navigation (Home, Projects, Tools, Profile) -->
+    <nav class="ws-nav" id="ws-nav" aria-label="App Navigation">
+      <button type="button" class="ws-nav-item is-active" data-ws-tab="services">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
         <span>Home</span>
       </button>
-      <button type="button" class="ws-nav-item" data-ws-tab="attendance">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        <span>Attendance</span>
+      <button type="button" class="ws-nav-item" data-ws-tab="projects">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5" stroke="currentColor" stroke-width="1.9"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="currentColor" stroke-width="1.9"/></svg>
+        <span>Projects</span>
       </button>
-      <button type="button" class="ws-nav-item" data-ws-tab="groups">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16 18v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="7" r="3.5" stroke="currentColor" stroke-width="1.8"/><path d="M22 18v-1a3.5 3.5 0 0 0-2.8-3.4M16.5 3.8a3.5 3.5 0 0 1 0 6.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        <span>Teams</span>
+      <button type="button" class="ws-nav-item" data-ws-tab="dashboard" data-ws-group="workspace">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Tools</span>
       </button>
-      <button type="button" class="ws-nav-item" data-ws-tab="quotations">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="1.8"/><path d="M14 2v6h6M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        <span>Quotes</span>
-      </button>
-      <button type="button" class="ws-nav-item" data-ws-tab="users">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4 20c0-3.3 3.6-5.5 8-5.5s8 2.2 8 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        <span>Users</span>
-      </button>
-      <button type="button" class="ws-nav-item" data-ws-tab="crm">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        <span>CRM</span>
+      <button type="button" class="ws-nav-item" data-ws-tab="support">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.9"/><path d="M4 20c0-3.4 3.6-5.5 8-5.5s8 2.1 8 5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        <span>Profile</span>
       </button>
     </nav>
 
     <!-- Main Content Viewport -->
     <main class="ws-main">
+      <!-- Staff Workspace Module Switcher (visible inside Tools/Workspace tabs when signed in) -->
+      <div class="ws-subtabs ws-workspace-subnav" id="ws-workspace-subnav" hidden>
+        <button type="button" class="ws-subtab is-active" data-jump-tab="dashboard">Attendance</button>
+        <button type="button" class="ws-subtab" data-jump-tab="crm">CRM &amp; Leads</button>
+        <button type="button" class="ws-subtab" data-jump-tab="quotations">Quotes &amp; PDF</button>
+        <button type="button" class="ws-subtab" data-jump-tab="groups">Teams</button>
+        <button type="button" class="ws-subtab" data-jump-tab="users">Users &amp; IDs</button>
+        <button type="button" class="ws-subtab" data-jump-tab="attendance">Leaves</button>
+      </div>
+
+      <!-- ==================================================================
+           SCREEN 2: HOME — Hero Banner + Our Core Services + Free Business Tools
+           ================================================================== -->
+      <section class="ws-view" data-ws-view="services">
+        <!-- Soft Icy-Blue Hero Banner -->
+        <div class="ws-home-banner">
+          <div class="ws-home-banner-copy">
+            <h2>Transform Your Business</h2>
+            <p>Build high-performance websites, mobile apps, and AI lead systems in 48 hours.</p>
+            <button type="button" class="ws-btn ws-btn-banner" id="ws-open-quote-modal-btn">
+              Get Free Quote &rarr;
+            </button>
+          </div>
+          <div class="ws-home-banner-art" aria-hidden="true">
+            <svg viewBox="0 0 130 105" fill="none">
+              <rect x="24" y="16" width="84" height="54" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+              <rect x="30" y="22" width="72" height="40" rx="4" fill="#e0f2fe" />
+              <path d="M38 52V40M49 52V33M60 52V43M71 52V28M82 52V36" stroke="#0284c7" stroke-width="4" stroke-linecap="round" />
+              <path d="M14 72h104l-8 14H22l-8-14z" fill="#bae6fd" stroke="#0284c7" stroke-width="1.8" stroke-linejoin="round" />
+              <circle cx="104" cy="24" r="11" fill="#10b981" />
+              <path d="M99 24l3.5 3.5L109 20" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Our Core Services (2x2 Grid with Fast Delivery Green Ribbon) -->
+        <div class="ws-section-head">
+          <h3>Our Core Services</h3>
+          <a href="/offer/" target="_blank" rel="noopener noreferrer" class="ws-text-link">View Prices &rarr;</a>
+        </div>
+
+        <div class="ws-service-grid" id="ws-service-grid">
+          <button type="button" class="ws-service-card is-selected" data-service-pkg="starter-web" data-service-name="48-Hr Websites" data-service-price="Rs.2,500">
+            <span class="ws-ribbon-tag">Fast Delivery</span>
+            <div class="ws-service-ico">
+              <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <rect x="6" y="10" width="30" height="22" rx="3.5" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+                <path d="M6 17H36M14 37H28M21 32V37" stroke="#0284c7" stroke-width="2" stroke-linecap="round" />
+                <circle cx="35" cy="29" r="8" fill="#ffffff" stroke="#10b981" stroke-width="2" />
+                <path d="M35 25v4.2l2.6 1.5" stroke="#10b981" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <strong>48-Hr Websites</strong>
+            <small>Starting ₹2,500</small>
+          </button>
+
+          <button type="button" class="ws-service-card" data-service-pkg="growth-crm" data-service-name="Mobile Apps" data-service-price="Rs.5,000">
+            <div class="ws-service-ico">
+              <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <rect x="14" y="6" width="20" height="36" rx="4.5" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+                <path d="M21 10h6M22 37h4" stroke="#0284c7" stroke-width="2" stroke-linecap="round" />
+                <rect x="19" y="15" width="12" height="10" rx="2.5" fill="#10b981" />
+                <path d="M22 20h6M18 30h12" stroke="#0284c7" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <strong>Mobile Apps</strong>
+            <small>Android &amp; PWA • ₹5,000+</small>
+          </button>
+
+          <button type="button" class="ws-service-card" data-service-pkg="growth-crm" data-service-name="Custom CRM" data-service-price="Rs.5,000">
+            <div class="ws-service-ico">
+              <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <ellipse cx="22" cy="14" rx="12" ry="5" fill="#bae6fd" stroke="#0284c7" stroke-width="2" />
+                <path d="M10 14v18c0 2.8 5.4 5 12 5s12-2.2 12-5V14" stroke="#0284c7" stroke-width="2" />
+                <path d="M10 23c0 2.8 5.4 5 12 5" stroke="#0284c7" stroke-width="2" />
+                <rect x="26" y="21" width="14" height="16" rx="3" fill="#ffffff" stroke="#0f766e" stroke-width="2" />
+                <path d="M30 32v-4M33 32v-6M36 32v-3" stroke="#10b981" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <strong>Custom CRM</strong>
+            <small>Leads &amp; Quotes • ₹5,000</small>
+          </button>
+
+          <button type="button" class="ws-service-card" data-service-pkg="micro-boost" data-service-name="AI Tools" data-service-price="Rs.1,250">
+            <div class="ws-service-ico">
+              <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <circle cx="24" cy="24" r="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+                <path d="M24 8v6M24 34v6M8 24h6M34 24h6M13 13l4 4M31 31l4 4M35 13l-4 4M17 31l-4 4" stroke="#0284c7" stroke-width="2" stroke-linecap="round" />
+                <circle cx="24" cy="24" r="3.5" fill="#10b981" />
+              </svg>
+            </div>
+            <strong>AI Tools</strong>
+            <small>Automation • ₹1,250+</small>
+          </button>
+        </div>
+
+        <!-- Free Business Tools (3 Horizontal Tiles) -->
+        <div class="ws-section-head">
+          <h3>Free Business Tools</h3>
+          <span class="ws-muted">100% Free</span>
+        </div>
+
+        <div class="ws-tools-strip">
+          <button type="button" class="ws-tool-tile" data-open-free-tool="qr">
+            <span class="ws-tool-ico">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM19 19h2v2h-2zM14 19h3v2h-3zM19 14h2v3h-2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            </span>
+            <strong>QR Generator</strong>
+          </button>
+          <button type="button" class="ws-tool-tile" data-open-free-tool="card">
+            <span class="ws-tool-ico">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="11" r="2" stroke="currentColor" stroke-width="1.8"/><path d="M14 10h4M14 14h4M6.5 16c.7-1.4 4.3-1.4 5 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <strong>Digital Business Card</strong>
+          </button>
+          <button type="button" class="ws-tool-tile" data-open-free-tool="walink">
+            <span class="ws-tool-ico is-green">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 9.2c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.4.5c.6 1 1.4 1.8 2.4 2.4l.5-.4c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3 0 .6-.5.8-.5.3-1.6.5-3.2-.2-1.7-.7-3.4-2.4-4.1-4.1-.7-1.6-.5-2.7-.2-3.2z" fill="currentColor"/></svg>
+            </span>
+            <strong>WhatsApp Link</strong>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SCREEN 3: PROJECTS — Client Portal (80% Donut + Milestone Timeline)
+           ================================================================== -->
+      <section class="ws-view" data-ws-view="projects" hidden>
+        <div class="ws-page-head">
+          <div>
+            <h2>Client Portal</h2>
+            <p class="ws-muted" id="ws-tracker-project-title">E-Commerce Platform</p>
+          </div>
+          <select id="ws-tracker-project-select" class="ws-input ws-input-sm" aria-label="Select Project"></select>
+        </div>
+
+        <!-- 80% Circular Completion Donut Card -->
+        <div class="ws-card ws-donut-card">
+          <div class="ws-donut-ring" id="ws-tracker-donut" style="--pct: 80;">
+            <div class="ws-donut-inner">
+              <strong id="ws-tracker-pct">80%</strong>
+              <span>Overall Completion</span>
+            </div>
+          </div>
+          <div class="ws-donut-status-pill" id="ws-tracker-status-pill">
+            <span class="ws-status-dot"></span>
+            <span id="ws-tracker-status-text">In Final QA &amp; Testing &bull; Delivery in 2 Days</span>
+          </div>
+        </div>
+
+        <!-- Milestone Timeline -->
+        <div class="ws-card">
+          <h3>Milestone Timeline</h3>
+          <div class="ws-milestones-list" id="ws-tracker-milestones">
+            <div class="ws-milestone is-done"><span class="ws-ms-icon">&#10003;</span><div><strong>UI/UX Design &amp; Prototyping</strong></div></div>
+            <div class="ws-milestone is-done"><span class="ws-ms-icon">&#10003;</span><div><strong>Core Mobile &amp; Web Development</strong></div></div>
+            <div class="ws-milestone is-current"><span class="ws-ms-icon"></span><div><strong>Quality Assurance &amp; Bug Fixes (80%)</strong><small>Active Stage</small></div></div>
+            <div class="ws-milestone"><span class="ws-ms-icon"></span><div><strong>App Store &amp; Cloud Launch</strong></div></div>
+          </div>
+        </div>
+
+        <!-- Invoice PDF Card Button -->
+        <button type="button" class="ws-invoice-btn" id="ws-tracker-pdf-btn">
+          <span class="ws-invoice-left">
+            <span class="ws-invoice-ico">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="1.9"/><path d="M14 2v6h6M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+            </span>
+            <span>Download Latest Invoice / Milestone Report (PDF)</span>
+          </span>
+          <span aria-hidden="true">&rsaquo;</span>
+        </button>
+
+        <!-- Direct WhatsApp Support Green Banner -->
+        <a
+          href="https://wa.me/919303323177?text=Hello%20SYQORVA%20Tech%20Lead%2C%20I%20would%20like%20a%20live%20project%20update."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ws-wa-support-banner"
+        >
+          <span class="ws-wa-banner-left">
+            <span class="ws-wa-circle">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5z" stroke="#ffffff" stroke-width="1.9"/></svg>
+            </span>
+            <span>
+              <strong>Direct WhatsApp Support</strong>
+              <small>Chat with Tech Lead (&lt; 5 mins)</small>
+            </span>
+          </span>
+          <span class="ws-avatar-stack" aria-hidden="true">
+            <span class="ws-av-chip">SY</span>
+            <span class="ws-av-chip is-alt">DV</span>
+          </span>
+        </a>
+
+        <!-- Track Live Order Code -->
+        <div class="ws-card">
+          <h3>Track Live Order by ID</h3>
+          <form id="ws-track-order-form" class="ws-inline-form">
+            <input type="text" id="ws-track-code" placeholder="Order Code (e.g. SYQ-...)" required />
+            <input type="email" id="ws-track-email" placeholder="Order Email" required />
+            <button type="submit" class="ws-btn ws-btn-ocean ws-btn-sm">Track Order</button>
+          </form>
+          <p class="ws-muted" id="ws-track-order-result"></p>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SCREEN 4: PROFILE & SUPPORT HUB
+           ================================================================== -->
+      <section class="ws-view" data-ws-view="support" hidden>
+        <div class="ws-page-head">
+          <div>
+            <h2>Profile &amp; Support Hub</h2>
+            <p class="ws-muted">Account overview, recent enquiries &amp; direct founder support.</p>
+          </div>
+          <button type="button" class="ws-btn ws-btn-ocean ws-btn-sm" id="ws-support-auth-action">Staff Workspace</button>
+        </div>
+
+        <div class="ws-card">
+          <div class="ws-card-head">
+            <h3>New Inquiries &amp; Leads</h3>
+            <button type="button" class="ws-btn ws-btn-outline ws-btn-sm" id="ws-support-crm-jump">Open Full CRM</button>
+          </div>
+          <div id="ws-support-leads-list" class="ws-list"></div>
+        </div>
+
+        <div class="ws-card">
+          <h3>Direct Team Support</h3>
+          <div class="ws-support-team-row">
+            <div class="ws-avatar-stack" aria-hidden="true">
+              <span class="ws-av-chip">SY</span>
+              <span class="ws-av-chip is-alt">DV</span>
+              <span class="ws-av-chip is-teal">QA</span>
+            </div>
+            <div>
+              <span class="ws-muted">Average response time:</span>
+              <strong style="display:block;">&lt; 5 mins</strong>
+            </div>
+          </div>
+          <a
+            href="https://wa.me/919303323177?text=Hello%20SYQORVA%20TECHNOLOGIES%2C%20I%20need%20help%20with%20my%20project."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ws-btn ws-btn-whatsapp ws-btn-block ws-btn-lg"
+          >
+            Direct WhatsApp Support
+          </a>
+        </div>
+
+        <div class="ws-card">
+          <h3>Quick Actions</h3>
+          <div class="ws-grid-2">
+            <a href="tel:+919303323177" class="ws-btn ws-btn-outline ws-btn-block">Call +91 9303323177</a>
+            <button type="button" class="ws-btn ws-btn-outline ws-btn-block" id="ws-support-open-profile">Account / ID Card</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           STAFF WORKSPACE MODULES (Attendance, CRM, Quotes, Teams, Users)
+           ================================================================== -->
+
       <!-- 1. DASHBOARD VIEW -->
-      <section class="ws-view" data-ws-view="dashboard">
-        <!-- Executive Dark-Teal Command Hero (Greeting + Live Attendance) -->
+      <section class="ws-view" data-ws-view="dashboard" hidden>
         <div class="ws-hero-command ws-punch-card">
           <div class="ws-punch-left">
             <div class="ws-hero-meta-row">
-              <span class="ws-hero-badge">SYQORVA COMMAND</span>
+              <span class="ws-hero-badge">SYQORVA WORKSPACE</span>
               <span class="ws-hero-date" id="ws-today-date">--</span>
             </div>
             <h2 class="ws-hero-greeting">Good Day, <span id="ws-greet-name">Team</span></h2>
             <div class="ws-hero-status-wrap">
               <span class="ws-kicker">Daily Attendance</span>
               <h3 id="ws-punch-headline">Ready to Check In</h3>
-              <p class="ws-hero-sub" id="ws-punch-subtext">Record your check-in time and work mode.</p>
+              <p class="ws-muted" id="ws-punch-subtext">Record your check-in time and work mode.</p>
             </div>
             <div class="ws-punch-timer" id="ws-punch-timer">00:00:00</div>
           </div>
@@ -150,13 +423,10 @@
               <option value="Client Site">Client Site</option>
             </select>
             <input type="text" id="ws-punch-note" class="ws-input" placeholder="Today's focus or location note" />
-            <button type="button" class="ws-btn ws-btn-emerald ws-btn-block" id="ws-punch-btn">
-              Check In
-            </button>
+            <button type="button" class="ws-btn ws-btn-ocean ws-btn-block" id="ws-punch-btn">Check In</button>
           </div>
         </div>
 
-        <!-- Real-Time KPI Summary -->
         <div class="ws-kpi-grid">
           <div class="ws-kpi ws-card"><span class="ws-kpi-label">Present Today</span><strong id="kpi-present">0</strong></div>
           <div class="ws-kpi ws-card"><span class="ws-kpi-label">Team Members</span><strong id="kpi-staff">0</strong></div>
@@ -166,46 +436,20 @@
           <div class="ws-kpi ws-card"><span class="ws-kpi-label">Enquiries</span><strong id="kpi-enquiries">0</strong></div>
         </div>
 
-        <!-- Quick Actions -->
         <div class="ws-card">
           <h3>Quick Actions</h3>
           <div class="ws-quick-grid">
-            <button type="button" class="ws-quick-btn" data-jump-tab="attendance">
-              <span class="ws-quick-left">
-                <span class="ws-quick-ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-                <span>Apply Leave / View Logs</span>
-              </span>
-              <span class="ws-quick-arrow" aria-hidden="true">&rarr;</span>
-            </button>
-            <button type="button" class="ws-quick-btn" data-jump-tab="groups">
-              <span class="ws-quick-left">
-                <span class="ws-quick-ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16 18v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="7" r="3.5" stroke="currentColor" stroke-width="1.8"/><path d="M22 18v-1a3.5 3.5 0 0 0-2.8-3.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-                <span>Team Chat &amp; Tasks</span>
-              </span>
-              <span class="ws-quick-arrow" aria-hidden="true">&rarr;</span>
-            </button>
-            <button type="button" class="ws-quick-btn" data-jump-tab="quotations">
-              <span class="ws-quick-left">
-                <span class="ws-quick-ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="1.8"/><path d="M14 2v6h6M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-                <span>Create Quotation</span>
-              </span>
-              <span class="ws-quick-arrow" aria-hidden="true">&rarr;</span>
-            </button>
-            <button type="button" class="ws-quick-btn" data-jump-tab="users">
-              <span class="ws-quick-left">
-                <span class="ws-quick-ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10" r="2.2" stroke="currentColor" stroke-width="1.8"/><path d="M14 9h4M14 13h4M6.5 16c.8-1.5 4.2-1.5 5 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-                <span>Users &amp; ID Cards</span>
-              </span>
-              <span class="ws-quick-arrow" aria-hidden="true">&rarr;</span>
-            </button>
+            <button type="button" class="ws-quick-btn" data-jump-tab="attendance">Apply Leave / View Logs &rarr;</button>
+            <button type="button" class="ws-quick-btn" data-jump-tab="groups">Team Chat &amp; Tasks &rarr;</button>
+            <button type="button" class="ws-quick-btn" data-jump-tab="quotations">Create Client Quotation &rarr;</button>
+            <button type="button" class="ws-quick-btn" data-jump-tab="users">Users &amp; ID Cards &rarr;</button>
           </div>
         </div>
 
-        <!-- Recent Leads & Enquiries Overview -->
         <div class="ws-card">
           <div class="ws-card-head">
             <h3>Recent Enquiries &amp; Leads</h3>
-            <button type="button" class="ws-btn ws-btn-ghost ws-btn-sm" data-jump-tab="crm">Open CRM</button>
+            <button type="button" class="ws-btn ws-btn-outline ws-btn-sm" data-jump-tab="crm">Open CRM</button>
           </div>
           <div id="ws-dash-leads-list" class="ws-list"></div>
         </div>
@@ -262,7 +506,7 @@
                 <span>Reason</span>
                 <textarea name="reason" rows="2" placeholder="Brief reason..." required></textarea>
               </label>
-              <button type="submit" class="ws-btn ws-btn-primary">Submit Leave Request</button>
+              <button type="submit" class="ws-btn ws-btn-ocean">Submit Leave Request</button>
             </form>
 
             <div class="ws-card">
@@ -277,96 +521,74 @@
       <section class="ws-view" data-ws-view="groups" hidden>
         <div class="ws-page-head">
           <div>
-            <h2>Team Groups &amp; Collaboration</h2>
-            <p class="ws-muted">Department channels, group members, tasks, and team chat.</p>
+            <h2>Team Groups, Tasks &amp; Chat</h2>
+            <p class="ws-muted">Create project squads, assign deliverables, and message teammates.</p>
           </div>
         </div>
 
         <div class="ws-split">
-          <!-- Left: Group Directory & Create Group (Admin) -->
           <div class="ws-stack">
-            <form id="ws-group-form" class="ws-card ws-form" data-admin-only>
+            <form id="ws-create-group-form" class="ws-card ws-form" data-admin-only>
               <h3>Create Team Group</h3>
               <label class="ws-field">
                 <span>Group Name</span>
-                <input type="text" name="name" placeholder="e.g. Web & App Dev Team" required />
+                <input type="text" name="name" placeholder="e.g., Web Delivery Squad" required />
               </label>
-              <div class="ws-grid-2">
-                <label class="ws-field">
-                  <span>Department</span>
-                  <select name="department">
-                    <option value="Engineering">Engineering</option>
-                    <option value="Design & UI/UX">Design &amp; UI/UX</option>
-                    <option value="Sales & Client Relations">Sales &amp; Client Relations</option>
-                    <option value="Marketing & SEO">Marketing &amp; SEO</option>
-                    <option value="Operations">Operations</option>
-                  </select>
-                </label>
-                <label class="ws-field">
-                  <span>Description</span>
-                  <input type="text" name="description" placeholder="Group purpose" />
-                </label>
-              </div>
-              <button type="submit" class="ws-btn ws-btn-primary">Create Group</button>
+              <label class="ws-field">
+                <span>Description</span>
+                <input type="text" name="description" placeholder="Sprint goals and scope" />
+              </label>
+              <button type="submit" class="ws-btn ws-btn-ocean">Create Group</button>
             </form>
 
             <div class="ws-card">
-              <h3>Groups</h3>
+              <h3>Your Groups</h3>
               <div id="ws-groups-list" class="ws-list"></div>
             </div>
           </div>
 
-          <!-- Right: Active Group Workspace -->
-          <div class="ws-card" id="ws-active-group-panel">
+          <div class="ws-card" id="ws-group-detail-card">
             <div class="ws-card-head">
               <div>
                 <h3 id="ws-active-group-title">Select a Team Group</h3>
-                <p class="ws-muted" id="ws-active-group-desc">Choose a group to view members, tasks, and chat.</p>
+                <p class="ws-muted" id="ws-active-group-desc">Choose a group from the list to view members, tasks, and chat.</p>
               </div>
             </div>
 
-            <div id="ws-group-workspace-body" hidden>
-              <!-- Members Row + Assign Member (Admin) -->
+            <div id="ws-group-workspace" hidden>
               <div class="ws-section-box">
                 <div class="ws-card-head">
-                  <strong>Members</strong>
+                  <h4>Members</h4>
+                  <form id="ws-add-member-form" class="ws-inline-form" data-admin-only>
+                    <select id="ws-add-member-select" required></select>
+                    <button type="submit" class="ws-btn ws-btn-outline ws-btn-sm">Add</button>
+                  </form>
                 </div>
-                <div id="ws-group-members-chips" class="ws-chips"></div>
-                <form id="ws-add-member-form" class="ws-inline-form" data-admin-only>
-                  <select id="ws-member-select" name="userId" required></select>
-                  <select name="memberRole">
-                    <option value="Member">Member</option>
-                    <option value="Lead">Lead</option>
-                  </select>
-                  <button type="submit" class="ws-btn ws-btn-primary">Add Member</button>
-                </form>
+                <div id="ws-group-members-list" class="ws-chips"></div>
               </div>
 
-              <!-- Group Tasks -->
               <div class="ws-section-box">
-                <strong>Group Tasks</strong>
-                <form id="ws-task-form" class="ws-inline-form">
-                  <input type="text" name="title" placeholder="New task title..." required />
-                  <select id="ws-task-assignee" name="assignedTo"></select>
+                <h4>Group Tasks</h4>
+                <form id="ws-create-task-form" class="ws-inline-form">
+                  <input type="text" name="title" placeholder="New task title" required />
+                  <select name="assignedTo" id="ws-task-assignee"></select>
                   <select name="priority">
                     <option value="Medium">Medium</option>
                     <option value="High">High</option>
                     <option value="Urgent">Urgent</option>
                     <option value="Low">Low</option>
                   </select>
-                  <input type="date" name="dueDate" />
-                  <button type="submit" class="ws-btn ws-btn-primary">Add Task</button>
+                  <button type="submit" class="ws-btn ws-btn-ocean ws-btn-sm">Add Task</button>
                 </form>
                 <div id="ws-group-tasks-list" class="ws-list"></div>
               </div>
 
-              <!-- Group Chat -->
               <div class="ws-section-box">
-                <strong>Group Chat</strong>
-                <div id="ws-group-chat-list" class="ws-chat-feed"></div>
+                <h4>Team Chat</h4>
+                <div id="ws-group-chat-feed" class="ws-chat-feed"></div>
                 <form id="ws-chat-form" class="ws-inline-form">
-                  <input type="text" id="ws-chat-input" name="message" placeholder="Message your team group..." autocomplete="off" required />
-                  <button type="submit" class="ws-btn ws-btn-primary">Send</button>
+                  <input type="text" id="ws-chat-input" placeholder="Write a message to team..." required />
+                  <button type="submit" class="ws-btn ws-btn-ocean ws-btn-sm">Send</button>
                 </form>
               </div>
             </div>
@@ -378,44 +600,42 @@
       <section class="ws-view" data-ws-view="users" hidden>
         <div class="ws-page-head">
           <div>
-            <h2>User &amp; Employee Management</h2>
-            <p class="ws-muted">Manage staff roles, departments, client accounts, and access status.</p>
+            <h2>User Management &amp; Employee Directory</h2>
+            <p class="ws-muted">Create employee, intern, and client accounts, assign roles, and view ID cards.</p>
           </div>
-          <input type="search" id="ws-user-search" class="ws-input ws-input-sm" placeholder="Search name or email..." />
         </div>
 
         <div class="ws-split">
           <form id="ws-create-user-form" class="ws-card ws-form" data-admin-only>
-            <h3>Add Employee / User</h3>
-            <p class="ws-muted">Creates a verified login account cleanly without signing you out.</p>
+            <h3>Add New User / Employee</h3>
             <div class="ws-grid-2">
               <label class="ws-field">
                 <span>Full Name</span>
-                <input type="text" name="fullName" placeholder="Employee name" required />
+                <input type="text" name="fullName" placeholder="Employee Name" required />
               </label>
-              <label class="ws-field">
-                <span>Email</span>
-                <input type="email" name="email" placeholder="staff@company.com" required />
-              </label>
-            </div>
-            <div class="ws-grid-2">
-              <label class="ws-field">
-                <span>Temporary Password</span>
-                <input type="password" name="password" minlength="6" placeholder="Min 6 characters" required />
-              </label>
-              <label class="ws-field">
-                <span>Phone</span>
-                <input type="tel" name="phone" placeholder="+91 ..." />
-              </label>
-            </div>
-            <div class="ws-grid-3">
               <label class="ws-field">
                 <span>Role</span>
-                <select name="role">
+                <select name="role" required>
                   <option value="employee">Employee</option>
                   <option value="admin">Admin</option>
                   <option value="client">Client</option>
                 </select>
+              </label>
+            </div>
+            <div class="ws-grid-2">
+              <label class="ws-field">
+                <span>Email</span>
+                <input type="email" name="email" placeholder="user@company.com" required />
+              </label>
+              <label class="ws-field">
+                <span>Phone</span>
+                <input type="tel" name="phone" placeholder="+91 9XXXXXXXXX" />
+              </label>
+            </div>
+            <div class="ws-grid-3">
+              <label class="ws-field">
+                <span>Employee Code</span>
+                <input type="text" name="employeeCode" placeholder="SYQ-002" />
               </label>
               <label class="ws-field">
                 <span>Department</span>
@@ -423,102 +643,97 @@
               </label>
               <label class="ws-field">
                 <span>Designation</span>
-                <input type="text" name="designation" placeholder="Web Developer" />
+                <input type="text" name="designation" placeholder="Developer" />
               </label>
             </div>
-            <div class="ws-grid-2">
-              <label class="ws-field">
-                <span>Employee Code</span>
-                <input type="text" name="employeeCode" placeholder="e.g. SYQ-EMP-01" />
-              </label>
-              <label class="ws-field">
-                <span>Joining Date</span>
-                <input type="date" name="joiningDate" />
-              </label>
-            </div>
-            <button type="submit" class="ws-btn ws-btn-primary">Create User Account</button>
+            <label class="ws-field">
+              <span>Initial Password</span>
+              <input type="password" name="password" minlength="6" placeholder="Minimum 6 characters" required />
+            </label>
+            <button type="submit" class="ws-btn ws-btn-ocean">Create Account</button>
+            <p class="ws-feedback" id="ws-user-create-feedback"></p>
           </form>
 
           <div class="ws-card">
-            <h3>Directory (<span id="ws-user-count">0</span>)</h3>
+            <div class="ws-card-head">
+              <h3>Team &amp; User Directory</h3>
+              <input type="search" id="ws-user-search" class="ws-input ws-input-sm" placeholder="Search name, email, role..." />
+            </div>
             <div id="ws-users-list" class="ws-list"></div>
           </div>
         </div>
       </section>
 
-      <!-- 5. QUOTATION BUILDER & PRINTABLE PDF VIEW -->
+      <!-- 5. ZOHO-STYLE QUOTATION SYSTEM -->
       <section class="ws-view" data-ws-view="quotations" hidden>
         <div class="ws-page-head">
           <div>
-            <h2>Quotation Management</h2>
+            <h2>Quotation &amp; Proposal Builder</h2>
             <p class="ws-muted">Create itemized client quotations, print/save PDF, and share on WhatsApp.</p>
           </div>
         </div>
 
         <div class="ws-split">
           <form id="ws-quote-form" class="ws-card ws-form">
-            <h3 id="ws-quote-form-title">New Quotation</h3>
-            <input type="hidden" id="ws-quote-id" name="id" />
+            <div class="ws-card-head">
+              <h3 id="ws-quote-form-title">New Quotation</h3>
+              <span class="ws-badge" id="ws-quote-number-badge">AUTO</span>
+            </div>
+            <input type="hidden" id="ws-quote-id" />
+            <input type="hidden" id="ws-quote-number" />
+            <input type="hidden" id="ws-quote-issue" />
+
             <div class="ws-grid-2">
               <label class="ws-field">
-                <span>Quote Number</span>
-                <input type="text" id="ws-quote-number" name="quoteNumber" required />
+                <span>Client Name</span>
+                <input type="text" id="ws-quote-client" name="clientName" placeholder="Client Full Name" required />
+              </label>
+              <label class="ws-field">
+                <span>Company / Business</span>
+                <input type="text" id="ws-quote-company" name="clientCompany" placeholder="Company Name" />
+              </label>
+            </div>
+
+            <div class="ws-grid-2">
+              <label class="ws-field">
+                <span>Client Email</span>
+                <input type="email" id="ws-quote-email" name="clientEmail" placeholder="client@company.com" />
+              </label>
+              <label class="ws-field">
+                <span>Client Phone / WhatsApp</span>
+                <input type="tel" id="ws-quote-phone" name="clientPhone" placeholder="+91 ..." />
+              </label>
+            </div>
+
+            <div class="ws-grid-3">
+              <label class="ws-field">
+                <span>Currency</span>
+                <select id="ws-quote-currency" name="currency">
+                  <option value="INR">INR (₹)</option>
+                  <option value="USD">USD ($)</option>
+                </select>
               </label>
               <label class="ws-field">
                 <span>Status</span>
                 <select id="ws-quote-status" name="status">
                   <option value="Draft">Draft</option>
                   <option value="Sent">Sent</option>
-                  <option value="Approved">Approved</option>
-                  <option value="Rejected">Rejected</option>
-                  <option value="Converted">Converted</option>
+                  <option value="Accepted">Accepted</option>
+                  <option value="Declined">Declined</option>
                 </select>
-              </label>
-            </div>
-            <div class="ws-grid-2">
-              <label class="ws-field">
-                <span>Client Name</span>
-                <input type="text" id="ws-quote-client" name="clientName" placeholder="Client full name" required />
-              </label>
-              <label class="ws-field">
-                <span>Company Name</span>
-                <input type="text" id="ws-quote-company" name="companyName" placeholder="Business / Org" />
-              </label>
-            </div>
-            <div class="ws-grid-2">
-              <label class="ws-field">
-                <span>Client Phone / WhatsApp</span>
-                <input type="tel" id="ws-quote-phone" name="clientPhone" placeholder="+91 ..." />
-              </label>
-              <label class="ws-field">
-                <span>Client Email</span>
-                <input type="email" id="ws-quote-email" name="clientEmail" placeholder="client@company.com" />
-              </label>
-            </div>
-            <div class="ws-grid-3">
-              <label class="ws-field">
-                <span>Issue Date</span>
-                <input type="date" id="ws-quote-issue" name="issueDate" required />
               </label>
               <label class="ws-field">
                 <span>Valid Until</span>
                 <input type="date" id="ws-quote-valid" name="validUntil" />
               </label>
-              <label class="ws-field">
-                <span>Currency</span>
-                <select id="ws-quote-currency" name="currency">
-                  <option value="INR">INR (&#8377;)</option>
-                  <option value="USD">USD ($)</option>
-                </select>
-              </label>
             </div>
 
             <div class="ws-section-box">
               <div class="ws-card-head">
-                <strong>Line Items</strong>
-                <button type="button" class="ws-btn ws-btn-ghost ws-btn-sm" id="ws-add-item-btn">+ Add Item</button>
+                <h4>Line Items</h4>
+                <button type="button" class="ws-btn ws-btn-outline ws-btn-sm" id="ws-add-line-item">+ Add Item</button>
               </div>
-              <div id="ws-quote-items-wrap" class="ws-list"></div>
+              <div id="ws-quote-items" class="ws-list"></div>
             </div>
 
             <div class="ws-grid-2">
@@ -543,8 +758,8 @@
             </label>
 
             <div class="ws-row-actions">
-              <button type="submit" class="ws-btn ws-btn-primary">Save Quotation</button>
-              <button type="button" class="ws-btn ws-btn-ghost" id="ws-quote-reset-btn">New Quote</button>
+              <button type="submit" class="ws-btn ws-btn-ocean">Save Quotation</button>
+              <button type="button" class="ws-btn ws-btn-outline" id="ws-quote-reset-btn">New Quote</button>
             </div>
           </form>
 
@@ -564,28 +779,16 @@
           </div>
           <div class="ws-row-actions">
             <input type="search" id="ws-crm-search" class="ws-input ws-input-sm" placeholder="Search leads, orders, prospects..." />
-            <a href="/offer/" target="_blank" rel="noopener noreferrer" class="ws-btn ws-btn-ghost">Live Offer</a>
-            <a href="/checkout/" target="_blank" rel="noopener noreferrer" class="ws-btn ws-btn-ghost">Checkout</a>
+            <a href="/offer/" target="_blank" rel="noopener noreferrer" class="ws-btn ws-btn-outline">Live Offer</a>
+            <a href="/checkout/" target="_blank" rel="noopener noreferrer" class="ws-btn ws-btn-outline">Checkout</a>
           </div>
         </div>
 
         <div class="ws-kpi-grid" style="margin-bottom: 1rem;">
-          <div class="ws-card ws-kpi">
-            <span>Verified Revenue</span>
-            <strong id="rev-kpi-actual">Rs.0</strong>
-          </div>
-          <div class="ws-card ws-kpi">
-            <span>Pending UTR Check</span>
-            <strong id="rev-kpi-pending">Rs.0</strong>
-          </div>
-          <div class="ws-card ws-kpi">
-            <span>Expected Pipeline</span>
-            <strong id="rev-kpi-pipeline">Rs.0</strong>
-          </div>
-          <div class="ws-card ws-kpi">
-            <span>Orders / Prospects</span>
-            <strong id="rev-kpi-counts">0 / 0</strong>
-          </div>
+          <div class="ws-card ws-kpi"><span class="ws-kpi-label">Verified Revenue</span><strong id="rev-kpi-actual">Rs.0</strong></div>
+          <div class="ws-card ws-kpi"><span class="ws-kpi-label">Pending UTR Check</span><strong id="rev-kpi-pending">Rs.0</strong></div>
+          <div class="ws-card ws-kpi"><span class="ws-kpi-label">Expected Pipeline</span><strong id="rev-kpi-pipeline">Rs.0</strong></div>
+          <div class="ws-card ws-kpi"><span class="ws-kpi-label">Orders / Prospects</span><strong id="rev-kpi-counts">0 / 0</strong></div>
         </div>
 
         <div class="ws-subtabs" id="ws-crm-panels">
@@ -656,7 +859,7 @@
                 <div id="ws-qr-preview-wrap" style="text-align:center;">
                   <img id="ws-qr-admin-preview" alt="Paytm UPI QR Preview" hidden style="max-width:200px; border-radius:10px; background:#fff; padding:8px;" />
                 </div>
-                <button type="submit" class="ws-btn ws-btn-primary">Save Paytm QR to Checkout</button>
+                <button type="submit" class="ws-btn ws-btn-ocean">Save Paytm QR to Checkout</button>
               </form>
             </div>
           </div>
@@ -670,17 +873,17 @@
             </div>
             <p class="ws-muted">Open live client job feeds and copy SYQORVA's verified Upwork bio or winning proposals in 1 tap:</p>
             <div class="ws-row-actions" style="margin-bottom: 0.55rem;">
-              <a href="https://www.upwork.com/freelance-jobs/website/" target="_blank" rel="noopener noreferrer" class="ws-btn ws-btn-ghost ws-btn-sm">Upwork Websites</a>
-              <a href="https://www.upwork.com/freelance-jobs/landing-page-design/" target="_blank" rel="noopener noreferrer" class="ws-btn ws-btn-ghost ws-btn-sm">Upwork Landing Pages</a>
-              <a href="https://www.upwork.com/freelance-jobs/crm/" target="_blank" rel="noopener noreferrer" class="ws-btn ws-btn-ghost ws-btn-sm">Upwork CRM Jobs</a>
-              <a href="https://www.freelancer.com/projects/website-design/" target="_blank" rel="noopener noreferrer" class="ws-btn ws-btn-ghost ws-btn-sm">Freelancer.com</a>
-              <a href="https://www.truelancer.com/freelance-web-development-jobs" target="_blank" rel="noopener noreferrer" class="ws-btn ws-btn-ghost ws-btn-sm">Truelancer India</a>
-              <a href="https://www.reddit.com/r/forhire/search/?q=%5BHiring%5D+website&restrict_sr=1&sort=new" target="_blank" rel="noopener noreferrer" class="ws-btn ws-btn-ghost ws-btn-sm">Reddit r/forhire</a>
+              <a href="https://www.upwork.com/freelance-jobs/website/" target="_blank" rel="noopener noreferrer" class="ws-btn ws-btn-outline ws-btn-sm">Upwork Websites</a>
+              <a href="https://www.upwork.com/freelance-jobs/landing-page-design/" target="_blank" rel="noopener noreferrer" class="ws-btn ws-btn-outline ws-btn-sm">Upwork Landing Pages</a>
+              <a href="https://www.upwork.com/freelance-jobs/crm/" target="_blank" rel="noopener noreferrer" class="ws-btn ws-btn-outline ws-btn-sm">Upwork CRM Jobs</a>
+              <a href="https://www.freelancer.com/projects/website-design/" target="_blank" rel="noopener noreferrer" class="ws-btn ws-btn-outline ws-btn-sm">Freelancer.com</a>
+              <a href="https://www.truelancer.com/freelance-web-development-jobs" target="_blank" rel="noopener noreferrer" class="ws-btn ws-btn-outline ws-btn-sm">Truelancer India</a>
+              <a href="https://www.reddit.com/r/forhire/search/?q=%5BHiring%5D+website&restrict_sr=1&sort=new" target="_blank" rel="noopener noreferrer" class="ws-btn ws-btn-outline ws-btn-sm">Reddit r/forhire</a>
             </div>
             <div class="ws-row-actions">
-              <button type="button" class="ws-btn ws-btn-primary ws-btn-sm" data-copy-bid="bio">Copy Upwork Profile Bio</button>
-              <button type="button" class="ws-btn ws-btn-primary ws-btn-sm" data-copy-bid="website">Copy Website Bid ($45+/Rs.2,500)</button>
-              <button type="button" class="ws-btn ws-btn-primary ws-btn-sm" data-copy-bid="crm">Copy CRM System Bid ($100+/Rs.5,000)</button>
+              <button type="button" class="ws-btn ws-btn-ocean ws-btn-sm" data-copy-bid="bio">Copy Upwork Profile Bio</button>
+              <button type="button" class="ws-btn ws-btn-ocean ws-btn-sm" data-copy-bid="website">Copy Website Bid ($45+/Rs.2,500)</button>
+              <button type="button" class="ws-btn ws-btn-ocean ws-btn-sm" data-copy-bid="crm">Copy CRM System Bid ($100+/Rs.5,000)</button>
             </div>
           </div>
 
@@ -696,7 +899,7 @@
             <div class="ws-card-head">
               <div>
                 <h3>Researched SME &amp; Local Prospects (<span id="ws-prospects-count">0</span>)</h3>
-                <p class="ws-muted">Sender WhatsApp: <strong>+91 9303323177</strong> • WA #1 sends human No-Link opener (higher reply rate)</p>
+                <p class="ws-muted">Sender WhatsApp: <strong>+91 9303323177</strong> • WA #1 sends human No-Link opener</p>
               </div>
               <select id="ws-wa-send-mode" class="ws-input ws-input-sm" aria-label="WhatsApp Open Mode">
                 <option value="wa">WhatsApp App (wa.me)</option>
@@ -712,7 +915,7 @@
           <div class="ws-card">
             <div class="ws-card-head">
               <h3>Notifications &amp; Daily Summary Log</h3>
-              <button type="button" class="ws-btn ws-btn-primary ws-btn-sm" id="ws-daily-summary-btn">Generate Daily Summary</button>
+              <button type="button" class="ws-btn ws-btn-ocean ws-btn-sm" id="ws-daily-summary-btn">Generate Daily Summary</button>
             </div>
             <div id="ws-alerts-list" class="ws-list"></div>
           </div>
@@ -721,13 +924,73 @@
     </main>
   </div>
 
+  <!-- Quick Free Quote Modal -->
+  <div class="ws-modal-backdrop" id="ws-free-quote-modal" hidden>
+    <div class="ws-modal ws-modal-sm">
+      <div class="ws-card">
+        <div class="ws-card-head">
+          <h3>Request Free Quote</h3>
+          <button type="button" class="ws-btn ws-btn-outline ws-btn-sm" id="ws-close-free-quote">Close</button>
+        </div>
+        <form id="ws-free-quote-form" class="ws-form">
+          <label class="ws-field">
+            <span>Selected Service</span>
+            <select id="ws-fq-service" name="projectType" required>
+              <option value="48-Hr Websites (Rs.2,500)">48-Hr Websites (Starting ₹2,500)</option>
+              <option value="Mobile Apps (Rs.5,000+)">Mobile Apps (₹5,000+)</option>
+              <option value="Custom CRM (Rs.5,000)">Custom CRM &amp; Admin Portal (₹5,000)</option>
+              <option value="AI Tools (Rs.1,250+)">AI Tools &amp; Automation (₹1,250+)</option>
+            </select>
+          </label>
+          <div class="ws-grid-2">
+            <label class="ws-field">
+              <span>Your Name</span>
+              <input type="text" name="name" placeholder="Full Name" required />
+            </label>
+            <label class="ws-field">
+              <span>WhatsApp / Phone</span>
+              <input type="tel" name="phone" placeholder="+91 9XXXXXXXXX" required />
+            </label>
+          </div>
+          <label class="ws-field">
+            <span>Business Name (Optional)</span>
+            <input type="text" name="businessName" placeholder="Clinic / Store / Company" />
+          </label>
+          <label class="ws-field">
+            <span>Email</span>
+            <input type="email" name="email" placeholder="you@company.com" required />
+          </label>
+          <label class="ws-field">
+            <span>Project Requirement</span>
+            <textarea name="details" rows="2" placeholder="Describe pages, features, or deadline..." required></textarea>
+          </label>
+          <button type="submit" class="ws-btn ws-btn-ocean ws-btn-block">Submit Quote Request</button>
+          <p class="ws-feedback" id="ws-fq-feedback"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Free Business Tools Modal (QR Generator / Digital Card / WhatsApp Link) -->
+  <div class="ws-modal-backdrop" id="ws-free-tool-modal" hidden>
+    <div class="ws-modal ws-modal-sm">
+      <div class="ws-card">
+        <div class="ws-card-head">
+          <h3 id="ws-ft-title">Free Business Tool</h3>
+          <button type="button" class="ws-btn ws-btn-outline ws-btn-sm" id="ws-close-free-tool">Close</button>
+        </div>
+        <div id="ws-ft-body" class="ws-form"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- User Profile Modal -->
   <div class="ws-modal-backdrop" id="ws-profile-modal" hidden>
     <div class="ws-modal ws-modal-sm">
       <div class="ws-card">
         <div class="ws-card-head">
           <h3>My Profile</h3>
-          <button type="button" class="ws-btn ws-btn-ghost ws-btn-sm" id="ws-close-profile-modal">Close</button>
+          <button type="button" class="ws-btn ws-btn-outline ws-btn-sm" id="ws-close-profile-modal">Close</button>
         </div>
 
         <div class="ws-profile-hero">
@@ -740,8 +1003,8 @@
         </div>
 
         <div class="ws-row-actions">
-          <button type="button" class="ws-btn ws-btn-primary" id="ws-open-my-idcard-btn">View My ID Card</button>
-          <button type="button" class="ws-btn ws-btn-ghost ws-btn-danger-soft" id="ws-signout-btn">Logout</button>
+          <button type="button" class="ws-btn ws-btn-ocean" id="ws-open-my-idcard-btn">View My ID Card</button>
+          <button type="button" class="ws-btn ws-btn-outline ws-btn-danger-soft" id="ws-signout-btn">Logout</button>
         </div>
 
         <form id="ws-profile-edit-form" class="ws-form">
@@ -769,13 +1032,13 @@
               <input type="text" id="ws-prof-desig" name="designation" />
             </label>
           </div>
-          <button type="submit" class="ws-btn ws-btn-primary">Save Profile</button>
+          <button type="submit" class="ws-btn ws-btn-ocean">Save Profile</button>
         </form>
 
         <form id="ws-profile-pw-form" class="ws-form">
           <div class="ws-inline-form">
             <input type="password" id="ws-prof-newpw" minlength="6" placeholder="New password (min 6 chars)" required />
-            <button type="submit" class="ws-btn ws-btn-ghost">Update Password</button>
+            <button type="submit" class="ws-btn ws-btn-outline">Update Password</button>
           </div>
         </form>
       </div>
@@ -786,20 +1049,20 @@
   <div class="ws-modal-backdrop" id="ws-idcard-modal" hidden>
     <div class="ws-modal ws-modal-id">
       <div class="ws-modal-actions no-print">
-        <button type="button" class="ws-btn ws-btn-primary" id="ws-print-idcard-btn">Print / Save ID Card</button>
-        <button type="button" class="ws-btn ws-btn-ghost" id="ws-close-idcard-modal">Close</button>
+        <button type="button" class="ws-btn ws-btn-ocean" id="ws-print-idcard-btn">Print / Save ID Card</button>
+        <button type="button" class="ws-btn ws-btn-outline" id="ws-close-idcard-modal">Close</button>
       </div>
       <div id="ws-idcard-sheet" class="ws-idcard"></div>
     </div>
   </div>
 
-  <!-- Printable Branded Quotation Modal -->
+  <!-- Printable Branded Quotation / Invoice Modal -->
   <div class="ws-modal-backdrop" id="ws-quote-modal" hidden>
     <div class="ws-modal">
       <div class="ws-modal-actions no-print">
-        <button type="button" class="ws-btn ws-btn-primary" id="ws-print-quote-btn">Print / Save PDF</button>
+        <button type="button" class="ws-btn ws-btn-ocean" id="ws-print-quote-btn">Print / Save PDF</button>
         <a href="#" target="_blank" rel="noopener noreferrer" class="ws-btn ws-btn-whatsapp" id="ws-share-quote-wa">Share on WhatsApp</a>
-        <button type="button" class="ws-btn ws-btn-ghost" id="ws-close-quote-modal">Close</button>
+        <button type="button" class="ws-btn ws-btn-outline" id="ws-close-quote-modal">Close</button>
       </div>
       <div id="ws-printable-sheet" class="ws-print-sheet"></div>
     </div>
@@ -807,6 +1070,6 @@
 
   <div class="ws-toast-box" id="ws-toast-box" aria-live="polite"></div>
 
-  <script type="module" src="/assets/js/workspace-app.js?v=20261226e"></script>
+  <script type="module" src="/assets/js/workspace-app.js?v=20261227b"></script>
 </body>
 </html>

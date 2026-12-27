@@ -26,9 +26,11 @@ import {
   fetchTeamGroups,
   fetchTeamMessages,
   fetchTeamTasks,
+  getCheckoutOrder,
   getCurrentProfile,
   getStoredSession,
   initBackendDetection,
+  insertEnquiry,
   markNotificationRead,
   postTeamMessage,
   removeTeamGroupMember,
@@ -154,8 +156,37 @@ function isNativeAndroidApp() {
     (/Android/i.test(navigator.userAgent) && /\bwv\b/i.test(navigator.userAgent));
 }
 
+const WORKSPACE_TABS = new Set(["dashboard", "attendance", "groups", "quotations", "users", "crm"]);
+
+function openAuthScreen() {
+  closeAllModals();
+  const authScreen = document.getElementById("ws-auth-screen");
+  const clientNotice = document.getElementById("ws-client-notice");
+  const appShell = document.getElementById("ws-app-shell");
+  if (authScreen) authScreen.hidden = false;
+  if (clientNotice) clientNotice.hidden = true;
+  if (appShell) appShell.hidden = true;
+}
+
+function enterGuestApp(initialTab = "services") {
+  closeAllModals();
+  document.getElementById("ws-auth-screen").hidden = true;
+  document.getElementById("ws-client-notice").hidden = true;
+  document.getElementById("ws-app-shell").hidden = false;
+  updateHeaderIdentity();
+  renderClientTracker();
+  renderSupportHub();
+  setActiveTab(initialTab, { pushHistory: false });
+}
+
 function setActiveTab(tabName, { pushHistory = true } = {}) {
-  const prevTab = state.activeTab || "dashboard";
+  if (WORKSPACE_TABS.has(tabName) && (!state.profile || (state.profile.role !== "admin" && state.profile.role !== "employee"))) {
+    toast("Sign in with a Staff or Admin account to open Workspace Tools.");
+    openAuthScreen();
+    return;
+  }
+
+  const prevTab = state.activeTab || "services";
   if (pushHistory && tabName !== prevTab) {
     state.tabHistory.push(prevTab);
     if (state.tabHistory.length > 15) state.tabHistory.shift();
@@ -170,9 +201,19 @@ function setActiveTab(tabName, { pushHistory = true } = {}) {
     }
   }
   state.activeTab = tabName;
+  const inWorkspace = WORKSPACE_TABS.has(tabName);
   document.querySelectorAll("[data-ws-tab]").forEach((btn) => {
-    btn.classList.toggle("is-active", btn.dataset.wsTab === tabName);
+    const matchesDirect = btn.dataset.wsTab === tabName;
+    const matchesGroup = inWorkspace && btn.dataset.wsGroup === "workspace";
+    btn.classList.toggle("is-active", matchesDirect || matchesGroup);
   });
+  const subnav = document.getElementById("ws-workspace-subnav");
+  if (subnav) {
+    subnav.hidden = !inWorkspace;
+    subnav.querySelectorAll("[data-jump-tab]").forEach((b) => {
+      b.classList.toggle("is-active", b.dataset.jumpTab === tabName);
+    });
+  }
   document.querySelectorAll("[data-ws-view]").forEach((view) => {
     view.hidden = view.dataset.wsView !== tabName;
   });
@@ -218,7 +259,7 @@ function setCrmPanel(target, { pushHistory = true } = {}) {
 }
 
 window.__syqorvaHandleBack = function handleInAppBack() {
-  const modalIds = ["ws-quote-modal", "ws-idcard-modal", "ws-profile-modal"];
+  const modalIds = ["ws-free-tool-modal", "ws-free-quote-modal", "ws-quote-modal", "ws-idcard-modal", "ws-profile-modal"];
   for (const id of modalIds) {
     const m = document.getElementById(id);
     if (m && !m.hidden) {
@@ -259,33 +300,9 @@ window.addEventListener("popstate", () => {
 });
 
 function initTheme() {
-  const btn = document.getElementById("ws-theme-btn");
+  document.documentElement.dataset.theme = "light";
   const metaTheme = document.querySelector('meta[name="theme-color"]');
-  const applyThemeMeta = (mode) => {
-    if (metaTheme) metaTheme.setAttribute("content", mode === "light" ? "#0b1324" : "#070b14");
-  };
-  const renderThemeIcon = (mode) => {
-    if (!btn) return;
-    btn.title = mode === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode";
-    btn.setAttribute("aria-label", btn.title);
-    btn.innerHTML =
-      mode === "dark"
-        ? '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.9"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>'
-        : '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  };
-  const saved = localStorage.getItem("syqorva_ws_theme_v2") || "light";
-  document.documentElement.dataset.theme = saved;
-  applyThemeMeta(saved);
-  renderThemeIcon(saved);
-  if (btn) {
-    btn.addEventListener("click", () => {
-      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-      document.documentElement.dataset.theme = next;
-      localStorage.setItem("syqorva_ws_theme_v2", next);
-      applyThemeMeta(next);
-      renderThemeIcon(next);
-    });
-  }
+  if (metaTheme) metaTheme.setAttribute("content", "#ffffff");
 }
 
 /* --- Attendance & Punch Clock --- */
@@ -987,7 +1004,11 @@ function openEmployeeIdCardModal(u) {
 function openProfileModal() {
   const modal = document.getElementById("ws-profile-modal");
   const u = state.profile;
-  if (!modal || !u) return;
+  if (!u) {
+    openAuthScreen();
+    return;
+  }
+  if (!modal) return;
 
   const name = getDisplayName(u);
   document.getElementById("ws-profile-avatar-lg").textContent = getInitials(name);
@@ -1623,17 +1644,161 @@ async function reloadAll() {
   renderRevenueAndOrders();
   renderProspects();
   renderNotifications();
+  renderClientTracker();
+  renderSupportHub();
+}
+
+function getTrackerItems() {
+  const realItems = [];
+  (state.projects || []).forEach((p) => {
+    const pct = p.status === "Completed" ? 100 : p.status === "Testing" ? 80 : p.status === "In Progress" ? 55 : 25;
+    realItems.push({
+      id: `proj-${p.id}`,
+      title: p.project_name || "Active Client Project",
+      pct,
+      statusText: `${p.status || "In Progress"} • Managed by SYQORVA`,
+    });
+  });
+  (state.orders || []).forEach((o) => {
+    const pct =
+      o.status === "COMPLETED" ? 100 : o.status === "IN_PROGRESS" ? 80 : o.status === "VERIFIED_PAID" ? 55 : 25;
+    realItems.push({
+      id: `ord-${o.id}`,
+      title: `${o.package_title || "Package Order"} (${o.order_code})`,
+      pct,
+      statusText: `Order Status: ${o.status || "PENDING"}`,
+    });
+  });
+  if (!realItems.length) {
+    realItems.push({
+      id: "demo-ecommerce",
+      title: "E-Commerce Platform",
+      pct: 80,
+      statusText: "In Final QA & Testing • Delivery in 2 Days",
+    });
+  }
+  return realItems;
+}
+
+function renderClientTracker() {
+  const sel = document.getElementById("ws-tracker-project-select");
+  const titleEl = document.getElementById("ws-tracker-project-title");
+  const donut = document.getElementById("ws-tracker-donut");
+  const pctEl = document.getElementById("ws-tracker-pct");
+  const statusEl = document.getElementById("ws-tracker-status-text");
+  const msList = document.getElementById("ws-tracker-milestones");
+  if (!sel || !donut || !msList) return;
+
+  const items = getTrackerItems();
+  const prevVal = sel.value;
+  sel.replaceChildren();
+  items.forEach((it) => {
+    const opt = document.createElement("option");
+    opt.value = it.id;
+    opt.textContent = it.title;
+    sel.appendChild(opt);
+  });
+  if (items.some((i) => i.id === prevVal)) sel.value = prevVal;
+
+  const active = items.find((i) => i.id === sel.value) || items[0];
+  if (titleEl) titleEl.textContent = active.title;
+  donut.style.setProperty("--pct", String(active.pct));
+  if (pctEl) pctEl.textContent = `${active.pct}%`;
+  if (statusEl) statusEl.textContent = active.statusText;
+
+  const milestones = [
+    { name: "UI/UX Design & Prototyping", threshold: 25 },
+    { name: "Core Mobile & Web Development", threshold: 55 },
+    { name: `Quality Assurance & Bug Fixes (${active.pct}%)`, threshold: 80 },
+    { name: "App Store & Cloud Launch", threshold: 100 },
+  ];
+  msList.replaceChildren();
+  milestones.forEach((m, idx) => {
+    const prevThreshold = idx === 0 ? 0 : milestones[idx - 1].threshold;
+    const isDone = active.pct >= m.threshold && !(active.pct < 100 && m.threshold === active.pct && idx === 2);
+    const isCurrent = !isDone && active.pct >= prevThreshold && active.pct <= m.threshold;
+    const row = el("div", `ws-milestone${isDone ? " is-done" : isCurrent ? " is-current" : ""}`);
+    const dot = el("span", "ws-ms-icon", isDone ? "\u2713" : "");
+    const info = document.createElement("div");
+    info.appendChild(el("strong", "", m.name));
+    if (isCurrent) info.appendChild(el("small", "", "Active Stage"));
+    row.append(dot, info);
+    msList.appendChild(row);
+  });
+}
+
+function renderSupportHub() {
+  const list = document.getElementById("ws-support-leads-list");
+  const authBtn = document.getElementById("ws-support-auth-action");
+  const crmBtn = document.getElementById("ws-support-crm-jump");
+  const isStaff = Boolean(state.profile && (state.profile.role === "admin" || state.profile.role === "employee"));
+  if (authBtn) authBtn.textContent = isStaff ? "Open Workspace" : "Staff Login";
+  if (crmBtn) crmBtn.hidden = !isStaff;
+  if (!list) return;
+
+  list.replaceChildren();
+  if (!isStaff) {
+    const c1 = el("div", "ws-list-item");
+    c1.append(
+      el("strong", "", "Fast Quote & Project Onboarding"),
+      el("p", "ws-muted", "Tap 'Get Free Quote' on Home or message directly on WhatsApp (+91 9303323177) — reply in under 5 mins.")
+    );
+    list.appendChild(c1);
+    return;
+  }
+
+  const combined = [
+    ...(state.enquiries || []).slice(0, 2).map((e) => ({
+      title: `${e.service_type || "Enquiry"} — ${e.name}`,
+      badge: e.status || "In Review",
+      sub: `${e.business_name || e.email || ""} • ${formatTime(e.created_at)}`,
+    })),
+    ...(state.prospects || []).filter((p) => p.outreach_status === "Draft Ready").slice(0, 2).map((p) => ({
+      title: `${p.business_name} (${p.city})`,
+      badge: "Ready",
+      sub: `${p.category} • ${formatInr(p.potential_inr)}`,
+    })),
+  ];
+
+  if (!combined.length) {
+    list.appendChild(el("p", "ws-muted", "No recent enquiries yet — check Sales Prospects in CRM."));
+    return;
+  }
+
+  combined.forEach((item) => {
+    const row = el("div", "ws-list-item");
+    const top = el("div", "ws-item-top");
+    top.append(el("strong", "", item.title), el("span", "ws-badge is-ok", item.badge));
+    row.append(top, el("p", "ws-muted", item.sub));
+    list.appendChild(row);
+  });
 }
 
 function updateHeaderIdentity() {
-  if (!state.profile) return;
+  const pill = document.getElementById("ws-top-punch-pill");
+  const metaEl = document.getElementById("ws-user-meta");
+  const chipLabel = document.getElementById("ws-header-chip-label");
+  const chipIni = document.getElementById("ws-avatar-mini-initials");
+  const bellDot = document.getElementById("ws-bell-dot");
+
+  if (!state.profile) {
+    if (metaEl) metaEl.textContent = "TECHNOLOGIES";
+    if (chipLabel) chipLabel.textContent = "Sign In";
+    if (chipIni) chipIni.textContent = "SY";
+    if (pill) pill.hidden = true;
+    if (bellDot) bellDot.hidden = true;
+    return;
+  }
+
   const displayName = getDisplayName(state.profile);
   const firstName = displayName.split(" ")[0] || displayName;
-  document.getElementById("ws-user-meta").textContent =
-    `${displayName} • ${state.profile.role.toUpperCase()}`;
-  document.getElementById("ws-greet-name").textContent = firstName;
-  const avatarBtn = document.getElementById("ws-profile-btn");
-  if (avatarBtn) avatarBtn.textContent = getInitials(displayName);
+  if (metaEl) metaEl.textContent = `${displayName} • ${state.profile.role.toUpperCase()}`;
+  const greetEl = document.getElementById("ws-greet-name");
+  if (greetEl) greetEl.textContent = firstName;
+  if (chipLabel) chipLabel.textContent = displayName;
+  if (chipIni) chipIni.textContent = getInitials(displayName);
+  if (pill) pill.hidden = false;
+  if (bellDot) bellDot.hidden = state.notifications.filter((n) => !n.is_read).length === 0;
 }
 
 function getLoadedAssetVersion(selector, attr) {
@@ -1683,10 +1848,8 @@ async function enterAppIfSignedIn() {
   const feedback = document.getElementById("ws-auth-feedback");
 
   if (!getStoredSession()) {
-    closeAllModals();
-    authScreen.hidden = false;
-    clientNotice.hidden = true;
-    appShell.hidden = true;
+    updateHeaderIdentity();
+    openAuthScreen();
     return;
   }
 
@@ -1694,9 +1857,8 @@ async function enterAppIfSignedIn() {
     const profile = await getCurrentProfile();
     if (!profile) {
       await signOut();
-      closeAllModals();
-      authScreen.hidden = false;
-      appShell.hidden = true;
+      updateHeaderIdentity();
+      openAuthScreen();
       return;
     }
 
@@ -1716,21 +1878,28 @@ async function enterAppIfSignedIn() {
     });
 
     updateHeaderIdentity();
-    document.getElementById("ws-today-date").textContent = new Date().toLocaleDateString(undefined, {
-      weekday: "long",
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    });
+    const todayEl = document.getElementById("ws-today-date");
+    if (todayEl) {
+      todayEl.textContent = new Date().toLocaleDateString(undefined, {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      });
+    }
 
     authScreen.hidden = true;
     clientNotice.hidden = true;
     appShell.hidden = false;
     state.tabHistory = [];
-    setActiveTab("dashboard", { pushHistory: false });
+
+    const hashTab = String(window.location.hash || "").replace(/^#/, "").split("-")[0];
+    const validTabs = new Set(["services", "projects", "support", "dashboard", "attendance", "groups", "quotations", "users", "crm"]);
+    const initialTab = validTabs.has(hashTab) ? hashTab : "services";
+    setActiveTab(initialTab, { pushHistory: false });
     if (!isNativeAndroidApp()) {
       try {
-        window.history.replaceState({ wsTab: "dashboard" }, "", "#dashboard");
+        window.history.replaceState({ wsTab: initialTab }, "", `#${initialTab}`);
       } catch {
         // Ignore
       }
@@ -2301,4 +2470,230 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
 
   await enterAppIfSignedIn();
+
+  // Guest / Client / Support App Listeners (Screens 1-4)
+  document.getElementById("ws-explore-guest-btn")?.addEventListener("click", () => enterGuestApp("services"));
+  document.getElementById("ws-client-continue-app")?.addEventListener("click", () => enterGuestApp("services"));
+  document.getElementById("ws-bell-btn")?.addEventListener("click", () => {
+    if (state.isAdmin) {
+      setActiveTab("crm");
+      setCrmPanel("alerts");
+    } else {
+      setActiveTab("support");
+    }
+  });
+
+  // Core Services Selection + Get Free Quote Modal
+  let selectedServiceName = "48-Hr Websites (Rs.2,500)";
+  document.querySelectorAll("[data-service-pkg]").forEach((card) => {
+    card.addEventListener("click", () => {
+      document.querySelectorAll("[data-service-pkg]").forEach((c) => c.classList.remove("is-selected"));
+      card.classList.add("is-selected");
+      selectedServiceName = `${card.dataset.serviceName || "48-Hr Websites"} (${card.dataset.servicePrice || "Rs.2,500"})`;
+      const fqSel = document.getElementById("ws-fq-service");
+      if (fqSel) {
+        const match = [...fqSel.options].find((o) =>
+          o.value.toLowerCase().includes(String(card.dataset.serviceName || "").toLowerCase().split(" ")[0])
+        );
+        if (match) fqSel.value = match.value;
+      }
+      toast(`Selected: ${card.dataset.serviceName}`);
+    });
+  });
+
+  document.getElementById("ws-open-quote-modal-btn")?.addEventListener("click", () => {
+    const m = document.getElementById("ws-free-quote-modal");
+    const fb = document.getElementById("ws-fq-feedback");
+    if (fb) {
+      fb.textContent = "";
+      fb.classList.remove("is-ok");
+    }
+    if (m) m.hidden = false;
+  });
+
+  document.getElementById("ws-close-free-quote")?.addEventListener("click", () => {
+    document.getElementById("ws-free-quote-modal").hidden = true;
+  });
+
+  document.getElementById("ws-free-quote-form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const fb = document.getElementById("ws-fq-feedback");
+    if (fb) {
+      fb.textContent = "Submitting...";
+      fb.classList.remove("is-ok");
+    }
+    const fd = new FormData(e.target);
+    const payload = {
+      name: String(fd.get("name") || "").trim(),
+      business_name: String(fd.get("businessName") || "").trim() || null,
+      email: String(fd.get("email") || "").trim(),
+      phone: String(fd.get("phone") || "").trim(),
+      service_type: String(fd.get("projectType") || selectedServiceName).trim(),
+      estimated_budget: "Starter / Custom Quote",
+      details: String(fd.get("details") || "").trim(),
+    };
+    try {
+      await insertEnquiry(payload);
+      if (fb) {
+        fb.classList.add("is-ok");
+        fb.textContent = `Quote request received, ${payload.name}! We will message you on WhatsApp (+91 9303323177).`;
+      }
+      e.target.reset();
+      if (state.isAdmin) await reloadAll();
+    } catch (err) {
+      if (fb) fb.textContent = err.message || "Could not submit right now — message us on WhatsApp +91 9303323177.";
+    }
+  });
+
+  // Free Business Tools (QR Generator, Digital Card, WhatsApp Link)
+  document.querySelectorAll("[data-open-free-tool]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const kind = btn.dataset.openFreeTool;
+      const modal = document.getElementById("ws-free-tool-modal");
+      const titleEl = document.getElementById("ws-ft-title");
+      const bodyEl = document.getElementById("ws-ft-body");
+      if (!modal || !titleEl || !bodyEl) return;
+      bodyEl.replaceChildren();
+
+      if (kind === "qr") {
+        titleEl.textContent = "Free QR Code Generator";
+        const inp = el("input", "ws-input");
+        inp.placeholder = "Enter website URL, phone, or UPI text";
+        inp.value = "https://syqorva-technologies.vercel.app/";
+        const box = el("div", "ws-qr-box");
+        const img = document.createElement("img");
+        img.width = 180;
+        img.height = 180;
+        img.alt = "Generated QR Code";
+        const updateQr = () => {
+          img.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(inp.value.trim() || "https://syqorva-technologies.vercel.app/")}`;
+        };
+        updateQr();
+        inp.addEventListener("input", updateQr);
+        box.append(img, el("span", "ws-muted", "Long-press or right-click QR image to save"));
+        bodyEl.append(inp, box);
+      } else if (kind === "walink") {
+        titleEl.textContent = "Free WhatsApp Link Maker";
+        const num = el("input", "ws-input");
+        num.placeholder = "Mobile number (e.g. 9303323177)";
+        num.value = "9303323177";
+        const msg = el("input", "ws-input");
+        msg.placeholder = "Pre-filled greeting message";
+        msg.value = "Hello! I would like to enquire about your services.";
+        const out = el("input", "ws-input");
+        out.readOnly = true;
+        const copyBtn = el("button", "ws-btn ws-btn-ocean ws-btn-sm", "Copy WhatsApp Link");
+        copyBtn.type = "button";
+        const openA = el("a", "ws-btn ws-btn-whatsapp ws-btn-sm", "Test Link");
+        openA.target = "_blank";
+        openA.rel = "noopener noreferrer";
+        const updateLink = () => {
+          const digits = num.value.replace(/\D+/g, "");
+          const norm = digits.length === 10 ? `91${digits}` : digits;
+          const url = `https://wa.me/${norm}?text=${encodeURIComponent(msg.value.trim())}`;
+          out.value = url;
+          openA.href = url;
+        };
+        updateLink();
+        num.addEventListener("input", updateLink);
+        msg.addEventListener("input", updateLink);
+        copyBtn.addEventListener("click", async () => {
+          await navigator.clipboard.writeText(out.value).catch(() => null);
+          toast("WhatsApp link copied!");
+        });
+        const row = el("div", "ws-row-actions");
+        row.append(copyBtn, openA);
+        bodyEl.append(num, msg, out, row);
+      } else {
+        titleEl.textContent = "Free Digital Business Card";
+        const bName = el("input", "ws-input");
+        bName.placeholder = "Your Name";
+        bName.value = state.profile ? getDisplayName(state.profile) : "Sakshi Yadav";
+        const bBiz = el("input", "ws-input");
+        bBiz.placeholder = "Business Name";
+        bBiz.value = "SYQORVA TECHNOLOGIES";
+        const bPhone = el("input", "ws-input");
+        bPhone.placeholder = "WhatsApp Number";
+        bPhone.value = "+91 9303323177";
+        const preview = el("div", "ws-section-box");
+        const shareBtn = el("a", "ws-btn ws-btn-whatsapp ws-btn-sm", "Share Card on WhatsApp");
+        shareBtn.target = "_blank";
+        shareBtn.rel = "noopener noreferrer";
+        const refreshCard = () => {
+          preview.replaceChildren(
+            el("strong", "", bBiz.value || "Your Business"),
+            el("p", "ws-muted", `${bName.value} • Phone: ${bPhone.value}`),
+            el("p", "ws-muted", "Verified Digital Card powered by SYQORVA TECHNOLOGIES")
+          );
+          shareBtn.href = `https://wa.me/?text=${encodeURIComponent(
+            `*${bBiz.value}*\n${bName.value}\nCall / WhatsApp: ${bPhone.value}\nhttps://syqorva-technologies.vercel.app/`
+          )}`;
+        };
+        refreshCard();
+        [bName, bBiz, bPhone].forEach((i) => i.addEventListener("input", refreshCard));
+        bodyEl.append(bName, bBiz, bPhone, preview, shareBtn);
+      }
+      modal.hidden = false;
+    });
+  });
+
+  document.getElementById("ws-close-free-tool")?.addEventListener("click", () => {
+    document.getElementById("ws-free-tool-modal").hidden = true;
+  });
+
+  // Client Project Tracker Select, Invoice PDF & Order Tracking
+  document.getElementById("ws-tracker-project-select")?.addEventListener("change", renderClientTracker);
+
+  document.getElementById("ws-tracker-pdf-btn")?.addEventListener("click", () => {
+    if (state.quotations && state.quotations[0]) {
+      openPrintableQuote(state.quotations[0]);
+      return;
+    }
+    const sel = document.getElementById("ws-tracker-project-title")?.textContent || "Active Project";
+    openPrintableQuote({
+      quote_number: `SYQ-TRK-${todayIso().replace(/-/g, "")}`,
+      issue_date: todayIso(),
+      client_name: state.profile ? getDisplayName(state.profile) : "SYQORVA Client",
+      company_name: "SYQORVA TECHNOLOGIES",
+      status: "Milestone Summary",
+      currency: "INR",
+      items: [{ title: `${sel} — Milestone & Delivery Report`, qty: 1, rate: 2500 }],
+      subtotal: 2500,
+      tax_percent: 0,
+      discount_amount: 0,
+      total_amount: 2500,
+      notes: "Generated from SYQORVA Client Portal Tracker • WhatsApp Support: +91 9303323177",
+    });
+  });
+
+  document.getElementById("ws-track-order-form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const out = document.getElementById("ws-track-order-result");
+    const code = document.getElementById("ws-track-code").value.trim();
+    const email = document.getElementById("ws-track-email").value.trim();
+    if (out) out.textContent = "Checking order...";
+    try {
+      const ord = await getCheckoutOrder(code, email);
+      if (!ord || (Array.isArray(ord) && !ord.length)) {
+        if (out) out.textContent = "Order not found. Double-check your Order Code and Email.";
+        return;
+      }
+      const row = Array.isArray(ord) ? ord[0] : ord;
+      if (out) {
+        out.textContent = `${row.package_title || "Order"} (${row.order_code}) — Status: ${row.status} • Amount: ${formatInr(row.amount_inr)}`;
+      }
+    } catch (err) {
+      if (out) out.textContent = err.message;
+    }
+  });
+
+  // Profile & Support Hub Actions
+  document.getElementById("ws-support-crm-jump")?.addEventListener("click", () => {
+    setActiveTab("crm");
+    setCrmPanel("prospects");
+  });
+  document.getElementById("ws-support-auth-action")?.addEventListener("click", () => {
+    setActiveTab("dashboard");
+  });
+  document.getElementById("ws-support-open-profile")?.addEventListener("click", openProfileModal);
 });
