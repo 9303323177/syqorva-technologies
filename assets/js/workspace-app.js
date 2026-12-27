@@ -2578,9 +2578,14 @@ document.addEventListener("DOMContentLoaded", async () => {
         fb.appendChild(waA);
       }
       e.target.reset();
-      if (state.isAdmin) await reloadAll();
+      if (state.isAdmin) {
+        await reloadAll().catch(() => {});
+      }
     } catch (err) {
-      if (fb) fb.textContent = err.message || "Could not submit right now — message us on WhatsApp +91 9303323177.";
+      if (fb) {
+        fb.classList.remove("is-ok");
+        fb.textContent = err.message || "Could not submit right now — message us on WhatsApp +91 9303323177.";
+      }
     }
   });
 
