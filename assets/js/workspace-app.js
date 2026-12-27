@@ -203,7 +203,7 @@ function setActiveTab(tabName, { pushHistory = true } = {}) {
   state.activeTab = tabName;
   const inWorkspace = WORKSPACE_TABS.has(tabName);
   document.querySelectorAll("[data-ws-tab]").forEach((btn) => {
-    const matchesDirect = btn.dataset.wsTab === tabName;
+    const matchesDirect = btn.dataset.wsTab === tabName || (tabName === "packages" && btn.dataset.wsTab === "services");
     const matchesGroup = inWorkspace && btn.dataset.wsGroup === "workspace";
     btn.classList.toggle("is-active", matchesDirect || matchesGroup);
   });
@@ -283,6 +283,11 @@ window.__syqorvaHandleBack = function handleInAppBack() {
       setAttPanel("logs", { pushHistory: false });
       return true;
     }
+  }
+
+  if (state.activeTab === "packages") {
+    setActiveTab("services", { pushHistory: false });
+    return true;
   }
 
   if (state.activeTab && state.activeTab !== "dashboard") {
@@ -2696,4 +2701,22 @@ document.addEventListener("DOMContentLoaded", async () => {
     setActiveTab("dashboard");
   });
   document.getElementById("ws-support-open-profile")?.addEventListener("click", openProfileModal);
+
+  // In-app Starter Packages Back + Select Plan
+  document.getElementById("ws-packages-back-btn")?.addEventListener("click", () => {
+    setActiveTab("services");
+  });
+  document.querySelectorAll("[data-select-pkg]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const fqSel = document.getElementById("ws-fq-service");
+      if (fqSel && btn.dataset.selectPkg) fqSel.value = btn.dataset.selectPkg;
+      const m = document.getElementById("ws-free-quote-modal");
+      const fb = document.getElementById("ws-fq-feedback");
+      if (fb) {
+        fb.textContent = "";
+        fb.classList.remove("is-ok");
+      }
+      if (m) m.hidden = false;
+    });
+  });
 });

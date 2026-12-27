@@ -481,6 +481,77 @@ textarea:focus-visible {
   text-decoration: none;
 }
 
+.ws-link-reset {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.ws-pkg-stack {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.ws-pkg-kicker {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(2, 132, 199, 0.25);
+  color: #0b2239;
+  background: #f1f5f9;
+  width: fit-content;
+}
+
+.ws-pkg-price {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 1.95rem;
+  font-weight: 800;
+  color: #0b2239;
+  line-height: 1.1;
+}
+
+.ws-pkg-price small {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ws-muted);
+}
+
+.ws-pkg-points {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.42rem;
+  font-size: 0.84rem;
+  color: var(--ws-ink-soft);
+}
+
+.ws-pkg-dark {
+  background: linear-gradient(155deg, #07192d 0%, #0b2642 100%);
+  border-color: rgba(56, 189, 248, 0.35);
+  color: #ffffff;
+}
+
+.ws-pkg-dark .ws-pkg-kicker {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #7dd3fc;
+}
+
+.ws-pkg-dark .ws-pkg-price,
+.ws-pkg-dark .ws-pkg-points {
+  color: #f8fafc;
+}
+
+.ws-pkg-dark .ws-pkg-price small {
+  color: #cbd5e1;
+}
+
 /* Icy-Blue Transform Banner */
 .ws-home-banner {
   display: flex;

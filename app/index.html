@@ -16,7 +16,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="/assets/css/workspace-app.css?v=20261227b" />
+  <link rel="stylesheet" href="/assets/css/workspace-app.css?v=20261227c" />
 </head>
 <body>
   <!-- Screen 1: Clean White Branded Login & Guest Entry (Matching Mockup Screen 1) -->
@@ -175,7 +175,7 @@
         <!-- Our Core Services (2x2 Grid with Fast Delivery Green Ribbon) -->
         <div class="ws-section-head">
           <h3>Our Core Services</h3>
-          <a href="/offer/" target="_blank" rel="noopener noreferrer" class="ws-text-link">View Prices &rarr;</a>
+          <button type="button" class="ws-text-link ws-link-reset" data-jump-tab="packages">View Prices &rarr;</button>
         </div>
 
         <div class="ws-service-grid" id="ws-service-grid">
@@ -258,6 +258,66 @@
             </span>
             <strong>WhatsApp Link</strong>
           </button>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           IN-APP STARTER PACKAGES VIEW (Opens from "View Prices" with Back)
+           ================================================================== -->
+      <section class="ws-view" data-ws-view="packages" hidden>
+        <div class="ws-page-head">
+          <div>
+            <button type="button" class="ws-btn ws-btn-outline ws-btn-sm ws-back-btn" id="ws-packages-back-btn">&larr; Back to Home</button>
+            <h2 style="margin-top:0.55rem;">Starter Packages</h2>
+            <p class="ws-muted">Affordable fixed-price IT solutions by SYQORVA TECHNOLOGIES</p>
+          </div>
+          <a href="/offer/" class="ws-btn ws-btn-outline ws-btn-sm">Full Offer Page</a>
+        </div>
+
+        <div class="ws-pkg-stack">
+          <div class="ws-card ws-pkg-light">
+            <span class="ws-pkg-kicker">STARTER DIGITAL PACK</span>
+            <div class="ws-pkg-price">&#8377;2,500 <small>/ One-time Payment</small></div>
+            <ul class="ws-pkg-points">
+              <li>&#10003; Responsive Business Website (HTTPS Cloud Live)</li>
+              <li>&#10003; Services, Gallery &amp; Contact Enquiry Form</li>
+              <li>&#10003; Direct WhatsApp Lead &amp; Click-to-Call Integration</li>
+              <li>&#10003; 48-Hour Fast Delivery &amp; On-Page SEO Ready</li>
+            </ul>
+            <div class="ws-grid-2">
+              <button type="button" class="ws-btn ws-btn-ocean" data-select-pkg="48-Hr Websites (Rs.2,500)">Select Plan &rarr;</button>
+              <a href="/checkout/?pkg=starter-web" class="ws-btn ws-btn-outline">Pay via UPI</a>
+            </div>
+          </div>
+
+          <div class="ws-card ws-pkg-dark">
+            <span class="ws-pkg-kicker">GROWTH APP + CRM PACK</span>
+            <div class="ws-pkg-price">&#8377;5,000 <small>/ Complete System</small></div>
+            <ul class="ws-pkg-points">
+              <li>&#10003; Multi-Page Website / App + Responsive Portal</li>
+              <li>&#10003; Live Supabase Lead Capture &amp; Admin CRM</li>
+              <li>&#10003; Interactive Cost / Quotation Request Flow</li>
+              <li>&#10003; Google Search Console + 30 Days Support</li>
+            </ul>
+            <div class="ws-grid-2">
+              <button type="button" class="ws-btn ws-btn-ocean" data-select-pkg="Custom CRM (Rs.5,000)">Book Now &rarr;</button>
+              <a href="/checkout/?pkg=growth-crm" class="ws-btn ws-btn-whatsapp">Pay via UPI</a>
+            </div>
+          </div>
+
+          <div class="ws-card ws-pkg-light">
+            <span class="ws-pkg-kicker">24-HR EXPRESS BOOSTER</span>
+            <div class="ws-pkg-price">&#8377;1,250 <small>/ One-time Payment</small></div>
+            <ul class="ws-pkg-points">
+              <li>&#10003; Mobile Digital Visiting Card + Shareable Web Link</li>
+              <li>&#10003; Clickable PDF + QR Code for WhatsApp &amp; Print</li>
+              <li>&#10003; Google Business Profile Setup Checklist</li>
+            </ul>
+            <div class="ws-grid-2">
+              <button type="button" class="ws-btn ws-btn-ocean" data-select-pkg="AI Tools (Rs.1,250+)">Select Plan &rarr;</button>
+              <a href="/checkout/?pkg=micro-boost" class="ws-btn ws-btn-outline">Pay via UPI</a>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -779,8 +839,8 @@
           </div>
           <div class="ws-row-actions">
             <input type="search" id="ws-crm-search" class="ws-input ws-input-sm" placeholder="Search leads, orders, prospects..." />
-            <a href="/offer/" target="_blank" rel="noopener noreferrer" class="ws-btn ws-btn-outline">Live Offer</a>
-            <a href="/checkout/" target="_blank" rel="noopener noreferrer" class="ws-btn ws-btn-outline">Checkout</a>
+            <button type="button" class="ws-btn ws-btn-outline" data-jump-tab="packages">Packages</button>
+            <a href="/checkout/" class="ws-btn ws-btn-outline">Checkout</a>
           </div>
         </div>
 
@@ -1070,6 +1130,6 @@
 
   <div class="ws-toast-box" id="ws-toast-box" aria-live="polite"></div>
 
-  <script type="module" src="/assets/js/workspace-app.js?v=20261227b"></script>
+  <script type="module" src="/assets/js/workspace-app.js?v=20261227c"></script>
 </body>
 </html>
