@@ -259,7 +259,7 @@ function setCrmPanel(target, { pushHistory = true } = {}) {
 }
 
 window.__syqorvaHandleBack = function handleInAppBack() {
-  const modalIds = ["ws-notif-modal", "ws-free-tool-modal", "ws-free-quote-modal", "ws-quote-modal", "ws-idcard-modal", "ws-profile-modal"];
+  const modalIds = ["ws-service-detail-modal", "ws-notif-modal", "ws-free-tool-modal", "ws-free-quote-modal", "ws-quote-modal", "ws-idcard-modal", "ws-profile-modal"];
   for (const id of modalIds) {
     const m = document.getElementById(id);
     if (m && !m.hidden) {
@@ -2558,22 +2558,122 @@ document.addEventListener("DOMContentLoaded", async () => {
     setCrmPanel("alerts");
   });
 
-  // Core Services Selection + Get Free Quote Modal
+  // Core Services Selection -> Open Service Details Modal + Get Free Quote Modal
+  const SERVICE_DETAILS = {
+    "48-Hr Websites": {
+      badge: "Fast Delivery • 48 Hours",
+      subtitle: "Starting ₹2,500 • Live Mobile-Responsive Website",
+      desc: "High-converting business website or landing page launched in 48 hours with WhatsApp lead capture, Google-ready SEO, and free cloud hosting setup.",
+      features: [
+        "Mobile-first responsive design (5 sections / pages)",
+        "Direct WhatsApp button (+91) & lead enquiry form",
+        "Google SEO meta tags, fast load & SSL cloud hosting",
+        "UPI QR / payment inquiry & Google Business alignment",
+      ],
+    },
+    "Mobile Apps": {
+      badge: "Android APK & PWA",
+      subtitle: "Starting ₹5,000+ • Live Cloud Sync & Installable App",
+      desc: "Custom Android & PWA business app for client portals, staff attendance, quotations, billing, and real-time Supabase database sync.",
+      features: [
+        "Custom Android APK + mobile-ready Progressive Web App",
+        "Live data sync without needing constant Play Store updates",
+        "Customer login, role-based access & digital ID / portal",
+        "Push alerts, WhatsApp integration & PDF invoice export",
+      ],
+    },
+    "Custom CRM": {
+      badge: "Leads, Orders & Billing",
+      subtitle: "Starting ₹5,000 • Complete Business Control Panel",
+      desc: "All-in-one CRM built for Indian SMEs to manage incoming enquiries, prospects, team tasks, branded quotations PDF, and Paytm UPI order tracking.",
+      features: [
+        "Lead pipeline with WhatsApp 1-click follow-up templates",
+        "Branded Quotation & Invoice PDF generator",
+        "Team groups, employee attendance & digital ID cards",
+        "Order & manual Paytm UPI UTR verification dashboard",
+      ],
+    },
+    "AI Tools": {
+      badge: "Smart Business Automation",
+      subtitle: "Starting ₹1,250+ • Daily Lead & Workflow Automation",
+      desc: "Practical AI chatbots, automated lead research lists, daily reporting tools, and WhatsApp/email workflow automation built with zero recurring bloat.",
+      features: [
+        "Custom AI assistant / customer FAQ reply bot",
+        "Automated daily prospect & lead discovery pipelines",
+        "WhatsApp message generators & quote drafting helpers",
+        "Scheduled notifications & business summary reports",
+      ],
+    },
+  };
+
   let selectedServiceName = "48-Hr Websites (Rs.2,500)";
+  function openServiceDetailModal(serviceName, servicePrice) {
+    const info = SERVICE_DETAILS[serviceName] || SERVICE_DETAILS["48-Hr Websites"];
+    const modal = document.getElementById("ws-service-detail-modal");
+    const badgeEl = document.getElementById("ws-sd-badge");
+    const titleEl = document.getElementById("ws-sd-title");
+    const subEl = document.getElementById("ws-sd-subtitle");
+    const descEl = document.getElementById("ws-sd-desc");
+    const featEl = document.getElementById("ws-sd-features");
+    const waBtn = document.getElementById("ws-sd-wa-btn");
+
+    if (badgeEl) badgeEl.textContent = info.badge;
+    if (titleEl) titleEl.textContent = serviceName;
+    if (subEl) subEl.textContent = info.subtitle || `${servicePrice || ""}`;
+    if (descEl) descEl.textContent = info.desc;
+    if (featEl) {
+      featEl.replaceChildren(...info.features.map((f) => el("li", "", f)));
+    }
+    if (waBtn) {
+      waBtn.href = `https://wa.me/919303323177?text=${encodeURIComponent(
+        `Hello SYQORVA TECHNOLOGIES, I want details & pricing for: ${serviceName} (${info.subtitle}).`
+      )}`;
+    }
+    if (modal) modal.hidden = false;
+  }
+
   document.querySelectorAll("[data-service-pkg]").forEach((card) => {
     card.addEventListener("click", () => {
       document.querySelectorAll("[data-service-pkg]").forEach((c) => c.classList.remove("is-selected"));
       card.classList.add("is-selected");
-      selectedServiceName = `${card.dataset.serviceName || "48-Hr Websites"} (${card.dataset.servicePrice || "Rs.2,500"})`;
+      const sName = card.dataset.serviceName || "48-Hr Websites";
+      const sPrice = card.dataset.servicePrice || "Rs.2,500";
+      selectedServiceName = `${sName} (${sPrice})`;
       const fqSel = document.getElementById("ws-fq-service");
       if (fqSel) {
         const match = [...fqSel.options].find((o) =>
-          o.value.toLowerCase().includes(String(card.dataset.serviceName || "").toLowerCase().split(" ")[0])
+          o.value.toLowerCase().includes(String(sName).toLowerCase().split(" ")[0])
         );
         if (match) fqSel.value = match.value;
       }
-      toast(`Selected: ${card.dataset.serviceName}`);
+      openServiceDetailModal(sName, sPrice);
     });
+  });
+
+  document.getElementById("ws-close-service-detail")?.addEventListener("click", () => {
+    const m = document.getElementById("ws-service-detail-modal");
+    if (m) m.hidden = true;
+  });
+  document.getElementById("ws-service-detail-modal")?.addEventListener("click", (e) => {
+    if (e.target && e.target.id === "ws-service-detail-modal") {
+      e.target.hidden = true;
+    }
+  });
+  document.getElementById("ws-sd-quote-btn")?.addEventListener("click", () => {
+    const sdModal = document.getElementById("ws-service-detail-modal");
+    if (sdModal) sdModal.hidden = true;
+    const fqModal = document.getElementById("ws-free-quote-modal");
+    const fb = document.getElementById("ws-fq-feedback");
+    if (fb) {
+      fb.textContent = "";
+      fb.classList.remove("is-ok");
+    }
+    if (fqModal) fqModal.hidden = false;
+  });
+  document.getElementById("ws-sd-packages-btn")?.addEventListener("click", () => {
+    const sdModal = document.getElementById("ws-service-detail-modal");
+    if (sdModal) sdModal.hidden = true;
+    setActiveTab("packages");
   });
 
   document.getElementById("ws-open-quote-modal-btn")?.addEventListener("click", () => {

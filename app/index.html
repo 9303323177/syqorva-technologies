@@ -984,6 +984,31 @@
     </main>
   </div>
 
+  <!-- Service Details Modal (Opened on Core Service Card Tap) -->
+  <div class="ws-modal-backdrop" id="ws-service-detail-modal" hidden>
+    <div class="ws-modal ws-modal-sm">
+      <div class="ws-card">
+        <div class="ws-card-head">
+          <div>
+            <span class="ws-badge is-ok" id="ws-sd-badge">Fast Delivery</span>
+            <h3 id="ws-sd-title">48-Hr Websites</h3>
+            <p class="ws-muted" id="ws-sd-subtitle">Starting ₹2,500 • Delivery in 48 Hours</p>
+          </div>
+          <button type="button" class="ws-btn ws-btn-outline ws-btn-sm" id="ws-close-service-detail">Close</button>
+        </div>
+        <p class="ws-muted" id="ws-sd-desc"></p>
+        <ul class="ws-pkg-features" id="ws-sd-features"></ul>
+        <div class="ws-form">
+          <button type="button" class="ws-btn ws-btn-ocean ws-btn-block" id="ws-sd-quote-btn">Get Free Quote &rarr;</button>
+          <div class="ws-row-actions">
+            <button type="button" class="ws-btn ws-btn-outline" id="ws-sd-packages-btn">View Starter Packages</button>
+            <a href="https://wa.me/919303323177" target="_blank" rel="noopener noreferrer" class="ws-btn ws-btn-whatsapp" id="ws-sd-wa-btn">WhatsApp Us</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Quick Free Quote Modal -->
   <div class="ws-modal-backdrop" id="ws-free-quote-modal" hidden>
     <div class="ws-modal ws-modal-sm">
@@ -1150,6 +1175,6 @@
 
   <div class="ws-toast-box" id="ws-toast-box" aria-live="polite"></div>
 
-  <script type="module" src="/assets/js/workspace-app.js?v=20261227i"></script>
+  <script type="module" src="/assets/js/workspace-app.js?v=20261227j"></script>
 </body>
 </html>
