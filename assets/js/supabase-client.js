@@ -54,20 +54,28 @@ export function isSupabaseConfigured() {
   return Boolean(getBaseUrl() && getAnonKey());
 }
 
-export function getStoredSession() {
+let refreshInFlight = null;
+
+function readRawStoredSession() {
   try {
     const raw = localStorage.getItem(SESSION_STORAGE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     if (!parsed || !parsed.access_token) return null;
-    if (parsed.expires_at && Date.now() > parsed.expires_at * 1000) {
-      localStorage.removeItem(SESSION_STORAGE_KEY);
-      return null;
-    }
     return parsed;
   } catch {
     return null;
   }
+}
+
+export function getStoredSession() {
+  const parsed = readRawStoredSession();
+  if (!parsed) return null;
+  if (parsed.expires_at && Date.now() > parsed.expires_at * 1000 && !parsed.refresh_token) {
+    localStorage.removeItem(SESSION_STORAGE_KEY);
+    return null;
+  }
+  return parsed;
 }
 
 function saveSession(session) {
@@ -84,12 +92,61 @@ function saveSession(session) {
   );
 }
 
+async function refreshStoredSession() {
+  if (refreshInFlight) return refreshInFlight;
+  const current = readRawStoredSession();
+  if (!current || !current.refresh_token || !isSupabaseConfigured()) return null;
+
+  refreshInFlight = fetch(`${getBaseUrl()}/auth/v1/token?grant_type=refresh_token`, {
+    method: "POST",
+    headers: {
+      apikey: getAnonKey(),
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ refresh_token: current.refresh_token }),
+  })
+    .then(async (res) => {
+      if (!res.ok) {
+        saveSession(null);
+        return null;
+      }
+      const fresh = await res.json();
+      if (fresh && fresh.access_token) {
+        const nextExpires = Math.floor(Date.now() / 1000) + Number(fresh.expires_in || 3600);
+        const merged = { ...fresh, expires_at: nextExpires };
+        saveSession(merged);
+        return merged;
+      }
+      return null;
+    })
+    .catch(() => null)
+    .finally(() => {
+      refreshInFlight = null;
+    });
+
+  return refreshInFlight;
+}
+
 async function sbFetch(path, options = {}) {
   if (!isSupabaseConfigured()) {
     throw new Error("SUPABASE_NOT_CONFIGURED");
   }
 
-  const session = getStoredSession();
+  let session = readRawStoredSession();
+  if (options.useUserToken && session) {
+    const expiresMs = Number(session.expires_at || 0) * 1000;
+    if (expiresMs && Date.now() > expiresMs - 45_000) {
+      session = await refreshStoredSession();
+    }
+  }
+
+  if (options.useUserToken && (!session || !session.access_token)) {
+    const err = new Error("Session expired — please sign in again.");
+    err.status = 401;
+    err.code = "SESSION_EXPIRED";
+    throw err;
+  }
+
   const token =
     options.useUserToken && session ? session.access_token : getAnonKey();
 
@@ -102,7 +159,7 @@ async function sbFetch(path, options = {}) {
     ...(options.headers || {}),
   };
 
-  const response = await fetch(`${getBaseUrl()}${path}`, {
+  let response = await fetch(`${getBaseUrl()}${path}`, {
     method: options.method || "GET",
     headers,
     body: options.isBinary
@@ -111,6 +168,24 @@ async function sbFetch(path, options = {}) {
         ? JSON.stringify(options.body)
         : undefined,
   });
+
+  if (response.status === 401 && options.useUserToken) {
+    const refreshed = await refreshStoredSession();
+    if (refreshed && refreshed.access_token) {
+      headers.Authorization = `Bearer ${refreshed.access_token}`;
+      response = await fetch(`${getBaseUrl()}${path}`, {
+        method: options.method || "GET",
+        headers,
+        body: options.isBinary
+          ? options.body
+          : options.body
+            ? JSON.stringify(options.body)
+            : undefined,
+      });
+    } else {
+      saveSession(null);
+    }
+  }
 
   const text = await response.text();
   let data = null;

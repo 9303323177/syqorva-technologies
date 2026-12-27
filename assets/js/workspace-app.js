@@ -47,7 +47,7 @@ import {
   upsertProject,
   upsertQuotation,
   upsertTeamTask,
-} from "./supabase-client.js?v=20261227d";
+} from "./supabase-client.js?v=20261227f";
 
 const OFFICIAL_WHATSAPP_DISPLAY = "+91 9303323177";
 
@@ -1574,19 +1574,33 @@ function renderNotifications() {
 
 /* --- Load All Live Workspace Data --- */
 async function reloadAll() {
+  let authFailed = false;
+  const trackAuth = (fallback) => (err) => {
+    if (err && (err.status === 401 || err.code === "SESSION_EXPIRED")) authFailed = true;
+    return fallback;
+  };
   const [profiles, attendance, leaves, groups, members, tasks, quotations, orders, prospects, notifications] =
     await Promise.all([
-      fetchAllProfiles().catch(() => [state.profile].filter(Boolean)),
-      fetchAttendanceLogs().catch(() => []),
-      fetchLeaveRequests().catch(() => []),
-      fetchTeamGroups().catch(() => []),
-      fetchTeamGroupMembers().catch(() => []),
-      fetchTeamTasks().catch(() => []),
-      fetchQuotations().catch(() => []),
-      fetchOrders().catch(() => []),
-      fetchSalesProspects().catch(() => []),
-      fetchNotificationsLog().catch(() => []),
+      fetchAllProfiles().catch(trackAuth([state.profile].filter(Boolean))),
+      fetchAttendanceLogs().catch(trackAuth([])),
+      fetchLeaveRequests().catch(trackAuth([])),
+      fetchTeamGroups().catch(trackAuth([])),
+      fetchTeamGroupMembers().catch(trackAuth([])),
+      fetchTeamTasks().catch(trackAuth([])),
+      fetchQuotations().catch(trackAuth([])),
+      fetchOrders().catch(trackAuth([])),
+      fetchSalesProspects().catch(trackAuth([])),
+      fetchNotificationsLog().catch(trackAuth([])),
     ]);
+
+  if (authFailed) {
+    state.profile = null;
+    state.isAdmin = false;
+    updateHeaderIdentity();
+    toast("Session expired — please sign in again to load CRM & Orders.");
+    openAuthScreen();
+    return;
+  }
 
   let enquiries = [];
   let projects = [];
