@@ -17,7 +17,7 @@ import {
   prefersReducedMotion,
   safeViewTransition,
   showToast,
-} from "./features.js?v=20261213b";
+} from "./features.js?v=20261227d";
 import {
   initCardTiltAndSpotlight,
   initNavigation,
@@ -33,7 +33,7 @@ import {
   fetchPublishedServices,
   initBackendDetection,
   isSupabaseConfigured,
-} from "./supabase-client.js?v=20261213b";
+} from "./supabase-client.js?v=20261227d";
 
 const FILTER_LABELS = {
   all: "all",

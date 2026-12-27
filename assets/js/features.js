@@ -24,7 +24,7 @@ import {
   insertNewsletterSubscriber,
   isSupabaseConfigured,
   uploadPrivateFile,
-} from "./supabase-client.js?v=20261213b";
+} from "./supabase-client.js?v=20261227d";
 
 const THEME_STORAGE_KEY = "syqorva_theme";
 const CHAT_HISTORY_KEY = "syqorva_ai_history";

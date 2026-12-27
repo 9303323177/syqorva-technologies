@@ -221,7 +221,7 @@ export async function fetchSiteSettings() {
 export async function insertEnquiry(payload) {
   return sbFetch("/rest/v1/enquiries", {
     method: "POST",
-    headers: { Prefer: "return=representation" },
+    headers: { Prefer: "return=minimal" },
     body: payload,
   });
 }
@@ -229,7 +229,7 @@ export async function insertEnquiry(payload) {
 export async function insertContactMessage(payload) {
   return sbFetch("/rest/v1/contact_messages", {
     method: "POST",
-    headers: { Prefer: "return=representation" },
+    headers: { Prefer: "return=minimal" },
     body: payload,
   });
 }

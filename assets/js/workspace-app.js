@@ -47,7 +47,7 @@ import {
   upsertProject,
   upsertQuotation,
   upsertTeamTask,
-} from "./supabase-client.js?v=20261219f";
+} from "./supabase-client.js?v=20261227d";
 
 const OFFICIAL_WHATSAPP_DISPLAY = "+91 9303323177";
 
@@ -2541,7 +2541,19 @@ document.addEventListener("DOMContentLoaded", async () => {
       await insertEnquiry(payload);
       if (fb) {
         fb.classList.add("is-ok");
-        fb.textContent = `Quote request received, ${payload.name}! We will message you on WhatsApp (+91 9303323177).`;
+        fb.replaceChildren(
+          document.createTextNode(`Quote request saved for ${payload.name}! `),
+        );
+        const waA = el("a", "", "Continue on WhatsApp (+91 9303323177)");
+        waA.href = `https://wa.me/919303323177?text=${encodeURIComponent(
+          `Hello SYQORVA TECHNOLOGIES,\nName: ${payload.name}\nBusiness: ${payload.business_name || "-"}\nPhone: ${payload.phone}\nService: ${payload.service_type}\nDetails: ${payload.details}`
+        )}`;
+        waA.target = "_blank";
+        waA.rel = "noopener noreferrer";
+        waA.style.fontWeight = "700";
+        waA.style.textDecoration = "underline";
+        waA.style.color = "#0077c8";
+        fb.appendChild(waA);
       }
       e.target.reset();
       if (state.isAdmin) await reloadAll();
