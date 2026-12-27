@@ -588,7 +588,7 @@
 
         <div class="ws-split">
           <div class="ws-stack">
-            <form id="ws-create-group-form" class="ws-card ws-form" data-admin-only>
+            <form id="ws-group-form" class="ws-card ws-form" data-admin-only>
               <h3>Create Team Group</h3>
               <label class="ws-field">
                 <span>Group Name</span>
@@ -615,7 +615,7 @@
               </div>
             </div>
 
-            <div id="ws-group-workspace" hidden>
+            <div id="ws-group-workspace-body" hidden>
               <div class="ws-section-box">
                 <div class="ws-card-head">
                   <h4>Members</h4>
@@ -624,12 +624,12 @@
                     <button type="submit" class="ws-btn ws-btn-outline ws-btn-sm">Add</button>
                   </form>
                 </div>
-                <div id="ws-group-members-list" class="ws-chips"></div>
+                <div id="ws-group-members-chips" class="ws-chips"></div>
               </div>
 
               <div class="ws-section-box">
                 <h4>Group Tasks</h4>
-                <form id="ws-create-task-form" class="ws-inline-form">
+                <form id="ws-task-form" class="ws-inline-form">
                   <input type="text" name="title" placeholder="New task title" required />
                   <select name="assignedTo" id="ws-task-assignee"></select>
                   <select name="priority">
@@ -645,7 +645,7 @@
 
               <div class="ws-section-box">
                 <h4>Team Chat</h4>
-                <div id="ws-group-chat-feed" class="ws-chat-feed"></div>
+                <div id="ws-group-chat-list" class="ws-chat-feed"></div>
                 <form id="ws-chat-form" class="ws-inline-form">
                   <input type="text" id="ws-chat-input" placeholder="Write a message to team..." required />
                   <button type="submit" class="ws-btn ws-btn-ocean ws-btn-sm">Send</button>
@@ -716,7 +716,7 @@
 
           <div class="ws-card">
             <div class="ws-card-head">
-              <h3>Team &amp; User Directory</h3>
+              <h3>Team &amp; User Directory (<span id="ws-user-count">0</span>)</h3>
               <input type="search" id="ws-user-search" class="ws-input ws-input-sm" placeholder="Search name, email, role..." />
             </div>
             <div id="ws-users-list" class="ws-list"></div>
@@ -791,9 +791,9 @@
             <div class="ws-section-box">
               <div class="ws-card-head">
                 <h4>Line Items</h4>
-                <button type="button" class="ws-btn ws-btn-outline ws-btn-sm" id="ws-add-line-item">+ Add Item</button>
+                <button type="button" class="ws-btn ws-btn-outline ws-btn-sm" id="ws-add-item-btn">+ Add Item</button>
               </div>
-              <div id="ws-quote-items" class="ws-list"></div>
+              <div id="ws-quote-items-wrap" class="ws-list"></div>
             </div>
 
             <div class="ws-grid-2">
@@ -1130,6 +1130,6 @@
 
   <div class="ws-toast-box" id="ws-toast-box" aria-live="polite"></div>
 
-  <script type="module" src="/assets/js/workspace-app.js?v=20261227f"></script>
+  <script type="module" src="/assets/js/workspace-app.js?v=20261227g"></script>
 </body>
 </html>
