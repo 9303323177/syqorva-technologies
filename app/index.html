@@ -1128,8 +1128,28 @@
     </div>
   </div>
 
+  <!-- Notifications Modal -->
+  <div class="ws-modal-backdrop" id="ws-notif-modal" hidden>
+    <div class="ws-modal ws-modal-sm">
+      <div class="ws-card">
+        <div class="ws-card-head">
+          <div>
+            <h3>Notifications (<span id="ws-notif-modal-count">0</span> New)</h3>
+            <p class="ws-muted">Live leads, Paytm QR orders &amp; system alerts</p>
+          </div>
+          <button type="button" class="ws-btn ws-btn-outline ws-btn-sm" id="ws-close-notif-modal">Close</button>
+        </div>
+        <div class="ws-row-actions" id="ws-notif-modal-actions">
+          <button type="button" class="ws-btn ws-btn-ocean ws-btn-sm" id="ws-notif-refresh-btn">Refresh</button>
+          <button type="button" class="ws-btn ws-btn-outline ws-btn-sm" id="ws-notif-open-crm-btn" data-admin-only>Open CRM Alerts</button>
+        </div>
+        <div id="ws-notif-modal-list" class="ws-list"></div>
+      </div>
+    </div>
+  </div>
+
   <div class="ws-toast-box" id="ws-toast-box" aria-live="polite"></div>
 
-  <script type="module" src="/assets/js/workspace-app.js?v=20261227h"></script>
+  <script type="module" src="/assets/js/workspace-app.js?v=20261227i"></script>
 </body>
 </html>

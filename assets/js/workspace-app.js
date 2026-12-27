@@ -259,7 +259,7 @@ function setCrmPanel(target, { pushHistory = true } = {}) {
 }
 
 window.__syqorvaHandleBack = function handleInAppBack() {
-  const modalIds = ["ws-free-tool-modal", "ws-free-quote-modal", "ws-quote-modal", "ws-idcard-modal", "ws-profile-modal"];
+  const modalIds = ["ws-notif-modal", "ws-free-tool-modal", "ws-free-quote-modal", "ws-quote-modal", "ws-idcard-modal", "ws-profile-modal"];
   for (const id of modalIds) {
     const m = document.getElementById(id);
     if (m && !m.hidden) {
@@ -1538,16 +1538,29 @@ function renderProspects() {
   });
 }
 
-function renderNotifications() {
-  const unread = state.notifications.filter((n) => !n.is_read).length;
-  const unreadEl = document.getElementById("ws-alert-unread");
-  if (unreadEl) unreadEl.textContent = String(unread);
+function buildNotificationItems(targetList) {
+  if (!targetList) return;
+  targetList.replaceChildren();
+  if (!state.profile) {
+    const emptyCard = el("div", "ws-list-item");
+    emptyCard.append(
+      el("strong", "", "Staff Sign-In Required for Live Alerts"),
+      el("p", "ws-muted", "Sign in with your SYQORVA Admin / Staff account to view incoming quote enquiries, Paytm QR orders, and daily summaries.")
+    );
+    const loginBtn = el("button", "ws-btn ws-btn-ocean ws-btn-sm", "Sign In to View Alerts");
+    loginBtn.type = "button";
+    loginBtn.addEventListener("click", () => {
+      const m = document.getElementById("ws-notif-modal");
+      if (m) m.hidden = true;
+      openAuthScreen();
+    });
+    emptyCard.appendChild(loginBtn);
+    targetList.appendChild(emptyCard);
+    return;
+  }
 
-  const list = document.getElementById("ws-alerts-list");
-  if (!list) return;
-  list.replaceChildren();
   if (!state.notifications.length) {
-    list.appendChild(el("p", "ws-muted", "No notifications logged yet."));
+    targetList.appendChild(el("p", "ws-muted", "No notifications logged yet."));
     return;
   }
 
@@ -1558,7 +1571,9 @@ function renderNotifications() {
       el("strong", "", `${n.event_type}: ${n.title}`),
       el("span", n.is_read ? "ws-badge" : "ws-badge is-ok", n.is_read ? "Read" : "New")
     );
-    card.append(top, el("p", "ws-muted", n.body));
+    const when = n.created_at ? new Date(n.created_at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) : "";
+    card.append(top, el("p", "ws-muted", n.body || ""));
+    if (when) card.append(el("small", "ws-muted", when));
     if (!n.is_read) {
       const markBtn = el("button", "ws-btn ws-btn-ghost ws-btn-sm", "Mark Read");
       markBtn.type = "button";
@@ -1568,8 +1583,19 @@ function renderNotifications() {
       });
       card.appendChild(markBtn);
     }
-    list.appendChild(card);
+    targetList.appendChild(card);
   });
+}
+
+function renderNotifications() {
+  const unread = state.notifications.filter((n) => !n.is_read).length;
+  const unreadEl = document.getElementById("ws-alert-unread");
+  if (unreadEl) unreadEl.textContent = String(unread);
+  const modalCountEl = document.getElementById("ws-notif-modal-count");
+  if (modalCountEl) modalCountEl.textContent = String(unread);
+
+  buildNotificationItems(document.getElementById("ws-alerts-list"));
+  buildNotificationItems(document.getElementById("ws-notif-modal-list"));
 }
 
 /* --- Load All Live Workspace Data --- */
@@ -1663,6 +1689,7 @@ async function reloadAll() {
   renderRevenueAndOrders();
   renderProspects();
   renderNotifications();
+  updateHeaderIdentity();
   renderClientTracker();
   renderSupportHub();
 }
@@ -2493,13 +2520,42 @@ document.addEventListener("DOMContentLoaded", async () => {
   // Guest / Client / Support App Listeners (Screens 1-4)
   document.getElementById("ws-explore-guest-btn")?.addEventListener("click", () => enterGuestApp("services"));
   document.getElementById("ws-client-continue-app")?.addEventListener("click", () => enterGuestApp("services"));
-  document.getElementById("ws-bell-btn")?.addEventListener("click", () => {
-    if (state.isAdmin) {
-      setActiveTab("crm");
-      setCrmPanel("alerts");
-    } else {
-      setActiveTab("support");
+  document.getElementById("ws-bell-btn")?.addEventListener("click", async () => {
+    const modal = document.getElementById("ws-notif-modal");
+    renderNotifications();
+    if (modal) modal.hidden = false;
+    if (state.profile) {
+      try {
+        await reloadAll();
+      } catch {
+        // Keep cached alerts visible if offline
+      }
     }
+  });
+  document.getElementById("ws-close-notif-modal")?.addEventListener("click", () => {
+    const m = document.getElementById("ws-notif-modal");
+    if (m) m.hidden = true;
+  });
+  document.getElementById("ws-notif-modal")?.addEventListener("click", (e) => {
+    if (e.target && e.target.id === "ws-notif-modal") {
+      e.target.hidden = true;
+    }
+  });
+  document.getElementById("ws-notif-refresh-btn")?.addEventListener("click", async () => {
+    if (!state.profile) {
+      const m = document.getElementById("ws-notif-modal");
+      if (m) m.hidden = true;
+      openAuthScreen();
+      return;
+    }
+    await reloadAll();
+    toast("Notifications refreshed.");
+  });
+  document.getElementById("ws-notif-open-crm-btn")?.addEventListener("click", () => {
+    const m = document.getElementById("ws-notif-modal");
+    if (m) m.hidden = true;
+    setActiveTab("crm");
+    setCrmPanel("alerts");
   });
 
   // Core Services Selection + Get Free Quote Modal
