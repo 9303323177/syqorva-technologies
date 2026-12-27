@@ -531,7 +531,7 @@ textarea:focus-visible {
   color: var(--ws-ink-soft);
 }
 
-.ws-pkg-dark {
+.ws-card.ws-pkg-dark {
   background: linear-gradient(155deg, #07192d 0%, #0b2642 100%);
   border-color: rgba(56, 189, 248, 0.35);
   color: #ffffff;
