@@ -2528,14 +2528,22 @@ document.addEventListener("DOMContentLoaded", async () => {
       fb.classList.remove("is-ok");
     }
     const fd = new FormData(e.target);
+    const cleanName = String(fd.get("name") || "").trim();
+    if (cleanName.length < 2) {
+      if (fb) fb.textContent = "Please enter your full name (at least 2 characters).";
+      return;
+    }
+    const chosenService = String(fd.get("projectType") || selectedServiceName).trim();
+    const rawDetails = String(fd.get("details") || "").trim();
+    const safeDetails = rawDetails.length >= 5 ? rawDetails : `${rawDetails || "Quote"} — ${chosenService}`;
     const payload = {
-      name: String(fd.get("name") || "").trim(),
-      business_name: String(fd.get("businessName") || "").trim() || null,
+      name: cleanName,
+      business_name: String(fd.get("businessName") || "").trim() || "Individual / Direct",
       email: String(fd.get("email") || "").trim(),
       phone: String(fd.get("phone") || "").trim(),
-      service_type: String(fd.get("projectType") || selectedServiceName).trim(),
+      service_type: chosenService,
       estimated_budget: "Starter / Custom Quote",
-      details: String(fd.get("details") || "").trim(),
+      details: safeDetails,
     };
     try {
       await insertEnquiry(payload);
